@@ -310,7 +310,7 @@
     .yorum-form button { border: none; background: var(--pri); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.38rem 0.75rem; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 
     #haritaAlani { width: 100%; height: 62vh; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
-    #secimHarita { width: 100%; height: 220px; border-radius: 12px; border: 1px solid var(--line); margin-top: 0.45rem; overflow: hidden; }
+    #secimHarita { width: 100%; height: 240px; border-radius: 12px; border: 1px solid var(--line); margin-top: 0.45rem; overflow: hidden; }
 
     .alt-nav {
       position: fixed; bottom: 0.6rem; left: 50%; transform: translateX(-50%);
@@ -325,6 +325,37 @@
       display: inline-flex; align-items: center; gap: 0.2rem; white-space: nowrap;
     }
     .alt-nav button.aktif { background: var(--grad); color: #fff; }
+    .bildirim-rozet {
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.05rem 0.36rem;
+      border-radius: 999px;
+      margin-left: 0.15rem;
+      line-height: 1.25;
+    }
+    .notif-kart {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--pri);
+      border-radius: 14px;
+      padding: 0.65rem 0.78rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.82rem;
+      box-shadow: var(--shadow);
+    }
+    .notif-kart.cozuldu { border-left-color: #22c55e; }
+    .notif-kart.inceleniyor { border-left-color: #eab308; }
+    .notif-ust {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-bottom: 0.2rem;
+    }
+    .notif-alt { font-size: 0.74rem; color: var(--mute); margin-top: 0.18rem; }
 
     .lightbox {
       position: fixed;
@@ -382,10 +413,61 @@
     .bildir-ust h3 { margin: 0; font-size: 1rem; font-weight: 800; }
     .bildir-ust p { margin: 0.12rem 0 0; font-size: 0.75rem; opacity: 0.9; }
     .bildir-govde { padding: 0.95rem; background: var(--card); }
-    .iki-kolon { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 0.5rem; margin-bottom: 0.15rem; }
-    .konum-satir { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; background: rgba(13, 148, 136, 0.06); border: 1px solid var(--line); border-radius: 13px; padding: 0.45rem 0.55rem; margin-bottom: 0.4rem; }
+    .iki-kolon { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+    .konum-satir { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; background: rgba(13, 148, 136, 0.06); border: 1px solid var(--line); border-radius: 13px; padding: 0.45rem 0.55rem; margin-bottom: 0.45rem; }
     .konum-satir button { width: auto; padding: 0.46rem 0.7rem; font-size: 0.78rem; border-radius: 10px; margin: 0; white-space: nowrap; flex-shrink: 0; }
     .konum-durum { font-size: 0.75rem; color: var(--mute); font-weight: 600; width: 100%; }
+
+    .adres-secici {
+      background: rgba(13, 148, 136, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .adres-secici input,
+    .adres-secici select {
+      margin-bottom: 0.4rem;
+      font-size: 0.84rem;
+      padding: 0.55rem 0.7rem;
+    }
+    .adres-ozet {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--pri-d);
+      background: rgba(13, 148, 136, 0.1);
+      padding: 0.35rem 0.6rem;
+      border-radius: 10px;
+      margin-top: 0.15rem;
+      word-break: break-word;
+    }
+    body.dark-mode .adres-ozet { color: #5eead4; }
+
+    /* Özel kaydırılabilir cadde öneri kutusu */
+    .cadde-wrap { position: relative; }
+    .cadde-oneriler {
+      position: absolute;
+      top: calc(100% - 0.35rem);
+      left: 0;
+      right: 0;
+      max-height: 210px;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--pri);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      z-index: 60;
+    }
+    .cadde-oneri-item {
+      padding: 0.55rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .cadde-oneri-item:last-child { border-bottom: none; }
+    .cadde-oneri-item:active, .cadde-oneri-item:hover { background: rgba(13, 148, 136, 0.12); }
 
     .foto-alan { border: 1.5px dashed rgba(13, 148, 136, 0.45); border-radius: 16px; padding: 0.75rem; margin: 0.65rem 0 0.75rem; background: rgba(13, 148, 136, 0.04); text-align: center; }
     .foto-sec-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; width: 100%; padding: 0.85rem 0.6rem; border-radius: 12px; border: none; background: transparent; color: var(--ink); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
@@ -610,16 +692,64 @@
             <button type="button" class="onem-btn" data-val="🔴 Acil">🔴 Acil</button>
           </div>
 
-          <label class="alan-etiket">Konum</label>
+          <label class="alan-etiket">Konum (Balıkesir)</label>
           <div class="konum-satir">
             <button id="gpsBtn" class="btn" type="button">📍 Konumumu Bul</button>
             <button id="haritadanSecBtn" class="btn ikincil" type="button">🗺️ Haritadan Seç</button>
-            <div id="gpsBilgi" class="konum-durum">Konum henüz alınmadı</div>
+            <div id="gpsBilgi" class="konum-durum">Adresi seçtiğinde harita aşağıda otomatik açılır</div>
           </div>
-          <input id="bYer" type="text" placeholder="📍 Adres otomatik dolar (istersen düzelt)" style="margin-bottom:0.35rem;">
+
+          <div class="adres-secici">
+            <label class="alan-etiket" for="bIlce">1. İlçe Seçin</label>
+            <select id="bIlce">
+              <option value="">-- İlçe Seçin --</option>
+              <option value="Altıeylül">Altıeylül</option>
+              <option value="Karesi">Karesi</option>
+              <option value="Ayvalık">Ayvalık</option>
+              <option value="Balya">Balya</option>
+              <option value="Bandırma">Bandırma</option>
+              <option value="Bigadiç">Bigadiç</option>
+              <option value="Burhaniye">Burhaniye</option>
+              <option value="Dursunbey">Dursunbey</option>
+              <option value="Edremit">Edremit</option>
+              <option value="Erdek">Erdek</option>
+              <option value="Gömeç">Gömeç</option>
+              <option value="Gönen">Gönen</option>
+              <option value="Havran">Havran</option>
+              <option value="İvrindi">İvrindi</option>
+              <option value="Kepsut">Kepsut</option>
+              <option value="Manyas">Manyas</option>
+              <option value="Marmara">Marmara</option>
+              <option value="Savaştepe">Savaştepe</option>
+              <option value="Sındırgı">Sındırgı</option>
+              <option value="Susurluk">Susurluk</option>
+            </select>
+
+            <label class="alan-etiket" for="bMahalle">2. Mahalle</label>
+            <input id="bMahalle" list="mahalleListesi" type="text" placeholder="Örn: Hasan Basri Çantay Mah.">
+            <datalist id="mahalleListesi"></datalist>
+
+            <div class="iki-kolon">
+              <div class="cadde-wrap">
+                <label class="alan-etiket" for="bCadde">3. Cadde / Sokak</label>
+                <input id="bCadde" type="text" autocomplete="off" placeholder="Ara veya seç...">
+                <div id="caddeOneriler" class="cadde-oneriler gizli"></div>
+              </div>
+              <div>
+                <label class="alan-etiket" for="bKapi">4. No / Bina</label>
+                <input id="bKapi" type="text" placeholder="Örn: No: 12">
+              </div>
+            </div>
+
+            <button id="adrestenHaritaBtn" class="btn ikincil" type="button" style="font-size:0.8rem;padding:0.5rem;">🗺️ Bu Adresi Haritada Göster ve Nokta İşaretle</button>
+            <div id="adresOzet" class="adres-ozet gizli"></div>
+          </div>
+
+          <input id="bYer" type="hidden">
+
           <div id="secimHaritaWrap" class="gizli">
             <div id="secimHarita"></div>
-            <div style="font-size:0.72rem;color:var(--mute);margin-top:0.25rem;text-align:center;">Haritada kusurun olduğu noktaya dokunun.</div>
+            <div style="font-size:0.74rem;color:var(--pri-d);font-weight:700;margin-top:0.3rem;text-align:center;">👆 Hasarın tam olduğu noktaya dokunarak işaretleyin.</div>
           </div>
 
           <div class="foto-alan">
@@ -693,6 +823,14 @@
 
         <button id="cikisBtn2" class="btn tehlike" type="button" style="margin-top:0.35rem;">🚪 Çıkış Yap</button>
       </div>
+
+      <div id="gorBildirimler" class="kutu gizli">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.7rem;">
+          <h3 style="margin:0;font-size:1rem;font-weight:900;">🔔 Bildirimler & Güncellemeler</h3>
+          <button id="notifOkunduBtn" class="k-btn" type="button">✓ Tümünü Okundu Say</button>
+        </div>
+        <div id="notifListe"></div>
+      </div>
     </section>
   </main>
 
@@ -700,8 +838,9 @@
     <button id="navAkis" class="aktif" type="button">📋 Akış</button>
     <button id="navHarita" type="button">🗺️ Harita</button>
     <button id="navBildir" type="button">➕ Bildir</button>
-    <button id="navAyar" type="button">⚙️ Ayarlar</button>
-    <button id="navCikis" type="button">🚪 Çıkış</button>
+    <button id="navBildirimler" type="button">🔔<span id="notifRozet" class="bildirim-rozet gizli">0</span></button>
+    <button id="navAyar" type="button">⚙️</button>
+    <button id="navCikis" type="button">🚪</button>
   </nav>
 
   <div id="lightbox" class="lightbox gizli">
@@ -715,6 +854,29 @@
     const SUPABASE_URL = 'https://qcsxnjvnlswwvwccfdng.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_XaQ-tv_Y82Tg0wZj7CTbNw_smXsziTi';
     const YETKILI_EMAIL = 'smartibhakki@gmail.com';
+
+    const BALIKESIR_MAHALLELER = {
+      'Altıeylül': ['1. Gündoğan Mah.', '2. Gündoğan Mah.', 'Altıeylül Mah.', 'Ayşebacı Mah.', 'Bahçelievler Mah.', 'Dinkçiler Mah.', 'Gaziosmanpaşa Mah.', 'Gümüşçeşme Mah.', 'Gündoğan Mah.', 'Hasan Basri Çantay Mah.', 'Kasaplar Mah.', 'Kızpınar Mah.', 'Köylüköyü Mah.', 'Paşaköy Mah.', 'Plevne Mah.', 'Sütlüce Mah.', 'Yakupköy Mah.', 'Yıldız Mah.'],
+      'Karesi': ['1. Sakarya Mah.', '2. Sakarya Mah.', 'Adnan Menderes Mah.', 'Akpınar Mah.', 'Ali Hikmet Paşa Mah.', 'Atatürk Mah.', 'Dumlupınar Mah.', 'Ege Mah.', 'Eski Kuyumcular Mah.', 'Hacı İsmail Mah.', 'Hisariçi Mah.', 'Karesi Mah.', 'Kayabey Mah.', 'Kuvayi Milliye Mah.', 'Maltepe Mah.', 'Mirzabey Mah.', 'Oruçgazi Mah.', 'Paşaalanı Mah.', 'Şamlı Mah.', 'Toygar Mah.', 'Yıldırım Mah.'],
+      'Ayvalık': ['150 Evler Mah.', 'Ali Çetinkaya Mah.', 'Altınova Mah.', 'Cunda (Alibey) Mah.', 'Fevzipaşa-Vehbibey Mah.', 'Gazi Kemal Paşa Mah.', 'Hayrettinpaşa Mah.', 'İsmetpaşa Mah.', 'Kazım Karabekir Mah.', 'Küçükköy (Sarımsaklı) Mah.', 'Sakarya Mah.', 'Sefa Çamlık Mah.', 'Yeni Mah.'],
+      'Balya': ['Atatürk Mah.', 'Çiğdem Mah.', 'Enverpaşa Mah.', 'Kocacami Mah.', 'Müdürlü Mah.', 'Pınarlık Mah.'],
+      'Bandırma': ['17 Eylül Mah.', '600 Evler Mah.', 'Ayyıldız Mah.', 'Bentbaşı Mah.', 'Çınarlı Mah.', 'Dere Mah.', 'Günaydın Mah.', 'Hacı Yusuf Mah.', 'Haydarçavuş Mah.', 'İhsaniye Mah.', 'Kayacık Mah.', 'Levent Mah.', 'Paşabayır Mah.', 'Paşakent Mah.', 'Paşakonak Mah.', 'Paşamescit Mah.', 'Sunullah Mah.', 'Yeni Mah.'],
+      'Bigadiç': ['Abacı Mah.', 'Camicedit Mah.', 'Çavuş Mah.', 'Emek Mah.', 'Fethibey Mah.', 'İskele Mah.', 'Kavakbaşı Mah.', 'Orta Mah.', 'Servi Mah.', 'Yeni Mah.'],
+      'Burhaniye': ['Atatürk Mah.', 'Bahçelievler Mah.', 'Cumhuriyet Mah.', 'Geriş Mah.', 'Hürriyet Mah.', 'Kocacami Mah.', 'Mahkeme Mah.', 'Memiş Mah.', 'Ören Mah.', 'Öğretmenler Mah.', 'Yunus Mah.'],
+      'Dursunbey': ['Bozyokuş Mah.', 'Cebeci Mah.', 'Çakmak Mah.', 'Ferah Mah.', 'İstasyon Mah.', 'Mollaoğlu Mah.', 'Üçeylül Mah.', 'Vakıf Mah.'],
+      'Edremit': ['Akçay Mah.', 'Altınoluk Mah.', 'Camivasat Mah.', 'Cennetayağı Mah.', 'Darsofa Mah.', 'Eroğlan Mah.', 'Gazicelal Mah.', 'Güre Mah.', 'Hamidiye Mah.', 'İbrahimce Mah.', 'Kadıköy Mah.', 'Sarıyaz Mah.', 'Soğanyemez Mah.', 'Tuzcumurat Mah.', 'Yolören Mah.', 'Zeytinli Mah.'],
+      'Erdek': ['Alaettin Mah.', 'Atatürk Mah.', 'Halitpaşa Mah.', 'Sahil Mah.', 'Yalı Mah.', 'Zeytinli Mah.'],
+      'Gömeç': ['Kemalpaşa Mah.', 'Mithatpaşa Mah.', 'Yaya Mah.'],
+      'Gönen': ['Akçaali Mah.', 'Altay Mah.', 'Gündoğdu Mah.', 'Karşıyaka Mah.', 'Kurtuluş Mah.', 'Malkoç Mah.', 'Plevne Mah.', 'Reşadiye Mah.', 'Rüstem Mah.', 'Tırnova Mah.'],
+      'Havran': ['Camikebir Mah.', 'Camicedit Mah.', 'Ebubekir Mah.', 'Hamambaşı Mah.', 'Mescit Mah.', 'Tekke Mah.'],
+      'İvrindi': ['Bedrettin Mah.', 'Kurtuluş Mah.', 'Sakarya Mah.', '7 Eylül Mah.'],
+      'Kepsut': ['Camicedit Mah.', 'Camikebir Mah.', 'İhsaniye Mah.', 'Kasapzade Mah.', 'Yenice Mah.'],
+      'Manyas': ['Atatürk Mah.', 'Çarşı Mah.', 'Kalebayırı Mah.', 'Maltepe Mah.', 'Yeni Mah.'],
+      'Marmara': ['Abroz Mah.', 'Avşa Mah.', 'Cumhuriyet Mah.', 'Hürriyet Mah.', 'Saraylar Mah.'],
+      'Savaştepe': ['Cumhuriyet Mah.', 'Fatih Mah.', 'Hürriyet Mah.', 'İstiklal Mah.', 'Zafer Mah.'],
+      'Sındırgı': ['Camikebir Mah.', 'Camicedit Mah.', 'Kurtuluş Mah.', 'Rızaiye Mah.', 'Yeni Mah.'],
+      'Susurluk': ['Burhaniye Mah.', 'Han Mah.', 'Karşıyaka Mah.', 'Kışla Mah.', 'Orta Mah.', 'Sultaniye Mah.', 'Yeni Mah.']
+    };
 
     let sb = null;
     try {
@@ -740,16 +902,342 @@
     let yuklenenResim = null;
     let bekleyenEmail = '';
     let bekleyenTelefon = '';
+    let haritaAraTimer = null;
+    let caddeAraTimer = null;
+    let tumCaddeler = [];
     const begenilenSet = new Set(JSON.parse(localStorage.getItem('yb_begen') || '[]'));
 
-    const toast = (m) => {
+    function bildirimleriHesapla() {
+      const uid = kullanici?.id;
+      const ogeler = [];
+      kayitlar.forEach(k => {
+        const ilgiliMi = yetkili || (uid && k.kullanici === uid);
+        if (!ilgiliMi) return;
+        if (k.durum === 'İnceleniyor') {
+          ogeler.push({
+            id: `durum_${k.id}_inc`,
+            tip: 'inceleniyor',
+            baslik: '🔍 Bildirim İnceleniyor',
+            metin: `${k.tur}${k.yer ? ' · ' + k.yer : ''} kaydı ekipler tarafından incelemeye alındı.`,
+            z: k.z
+          });
+        }
+        if (k.bitti || k.durum === 'Çözüldü') {
+          ogeler.push({
+            id: `durum_${k.id}_coz`,
+            tip: 'cozuldu',
+            baslik: '✅ Sorun Çözüldü!',
+            metin: `${k.tur}${k.yer ? ' · ' + k.yer : ''} bildirimi onarıldı olarak işaretlendi.`,
+            z: k.z
+          });
+        }
+        if (k.yanit) {
+          ogeler.push({
+            id: `yanit_${k.id}_${k.yanit.length}`,
+            tip: 'yanit',
+            baslik: '🏛️ Yetkili Yanıtı',
+            metin: k.yanit,
+            alt: k.tur,
+            z: k.z
+          });
+        }
+        if (Array.isArray(k.yorumlar) && k.yorumlar.length > 0) {
+          const son = k.yorumlar[k.yorumlar.length - 1];
+          ogeler.push({
+            id: `yorum_${k.id}_${k.yorumlar.length}`,
+            tip: 'yorum',
+            baslik: `💬 Yeni Yorum (${son.ad || 'Üye'})`,
+            metin: son.metin || '',
+            alt: k.tur,
+            z: son.z || k.z
+          });
+        }
+      });
+      return ogeler.sort((a, b) => (b.z || 0) - (a.z || 0));
+    }
+
+    function okunanNotifAl() {
+      try { return new Set(JSON.parse(localStorage.getItem('yb_okunan_notif') || '[]')); } catch { return new Set(); }
+    }
+
+    function notifRozetGuncelle() {
+      const ogeler = bildirimleriHesapla();
+      const okunan = okunanNotifAl();
+      const okunmamis = ogeler.filter(o => !okunan.has(o.id)).length;
+      const rozet = $('notifRozet');
+      if (!rozet) return;
+      if (okunmamis > 0) {
+        rozet.textContent = okunmamis > 9 ? '9+' : String(okunmamis);
+        rozet.classList.remove('gizli');
+      } else {
+        rozet.classList.add('gizli');
+      }
+    }
+
+    function bildirimleriCiz() {
+      const alan = $('notifListe');
+      if (!alan) return;
+      const ogeler = bildirimleriHesapla();
+      alan.innerHTML = '';
+      if (!ogeler.length) {
+        const bos = el('div', 'Henüz yeni bir bildirim veya güncelleme yok.');
+        bos.style.cssText = 'padding:1.2rem;text-align:center;color:var(--mute);font-size:0.84rem;';
+        alan.append(bos);
+        return;
+      }
+      ogeler.forEach(o => {
+        const kart = el('div');
+        kart.className = 'notif-kart ' + (o.tip || '');
+        const ust = el('div');
+        ust.className = 'notif-ust';
+        ust.append(el('span', o.baslik));
+        const metin = el('div', o.metin);
+        kart.append(ust, metin);
+        if (o.alt) {
+          const alt = el('div', '📌 ' + o.alt);
+          alt.className = 'notif-alt';
+          kart.append(alt);
+        }
+        alan.append(kart);
+      });
+    }
+
+    function toast(msg) {
       const t = $('toast');
       if (!t) return;
-      t.textContent = m;
+      t.textContent = msg;
       t.classList.add('goster');
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => t.classList.remove('goster'), 2600);
-    };
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => t.classList.remove('goster'), 2400);
+    }
+
+    function mahalleListesiGuncelle() {
+      const ilce = $('bIlce')?.value || '';
+      const datalist = $('mahalleListesi');
+      if (!datalist) return;
+      datalist.innerHTML = '';
+      const optList = BALIKESIR_MAHALLELER[ilce] || [];
+      optList.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        datalist.appendChild(opt);
+      });
+      tumCaddeler = [];
+      caddeOnerileriniCiz('');
+      adresBirlestir();
+    }
+
+    function caddeOnerileriniCiz(filtre = '') {
+      const kutu = $('caddeOneriler');
+      if (!kutu) return;
+      if (!tumCaddeler.length) {
+        kutu.classList.add('gizli');
+        kutu.innerHTML = '';
+        return;
+      }
+      const q = filtre.trim().toLocaleLowerCase('tr');
+      const eslesen = q ? tumCaddeler.filter(ad => ad.toLocaleLowerCase('tr').includes(q)) : tumCaddeler;
+      if (!eslesen.length) {
+        kutu.classList.add('gizli');
+        kutu.innerHTML = '';
+        return;
+      }
+      kutu.innerHTML = '';
+      eslesen.forEach(ad => {
+        const item = document.createElement('div');
+        item.className = 'cadde-oneri-item';
+        item.textContent = ad;
+        item.onclick = () => {
+          if ($('bCadde')) $('bCadde').value = ad;
+          kutu.classList.add('gizli');
+          adresBirlestir();
+          adrestenHaritaBul();
+        };
+        kutu.appendChild(item);
+      });
+      kutu.classList.remove('gizli');
+    }
+
+    async function caddeListesiGetir() {
+      const ilce = ($('bIlce')?.value || '').trim();
+      const mahalle = ($('bMahalle')?.value || '').trim();
+      if (!ilce || mahalle.length < 3) return;
+
+      const nMah = mahalle.replace(/\bMah\.?\b/gi, 'Mahallesi').trim();
+      const sorgu = `${nMah}, ${ilce}, Balıkesir, Türkiye`;
+
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=tr&limit=1&q=${encodeURIComponent(sorgu)}`);
+        const arr = await res.json();
+        if (!Array.isArray(arr) || !arr.length) return;
+        const lat = parseFloat(arr[0].lat);
+        const lon = parseFloat(arr[0].lon);
+
+        const overpassQuery = `[out:json][timeout:15];way(around:1800,${lat},${lon})["highway"]["name"];out tags;`;
+        const ovRes = await fetch('https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(overpassQuery));
+        const ovData = await ovRes.json();
+
+        tumCaddeler = [...new Set((ovData.elements || []).map(el => el.tags && el.tags.name).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
+        if (tumCaddeler.length) {
+          toast(`🛣️ ${tumCaddeler.length} cadde/sokak yüklendi!`);
+          if (document.activeElement === $('bCadde')) {
+            caddeOnerileriniCiz($('bCadde')?.value || '');
+          }
+        }
+      } catch (e) {}
+    }
+
+    function caddeOtomatikPlanla() {
+      clearTimeout(caddeAraTimer);
+      caddeAraTimer = setTimeout(caddeListesiGetir, 700);
+    }
+
+    function adresBirlestir() {
+      const ilce = ($('bIlce')?.value || '').trim();
+      const mahalle = ($('bMahalle')?.value || '').trim();
+      const cadde = ($('bCadde')?.value || '').trim();
+      const kapi = ($('bKapi')?.value || '').trim();
+      const parcalar = ['Balıkesir', ilce, mahalle, cadde, kapi].filter(Boolean);
+      const tam = parcalar.length > 1 ? parcalar.join(', ') : '';
+      if ($('bYer')) $('bYer').value = tam;
+      const ozet = $('adresOzet');
+      if (ozet) {
+        if (tam) {
+          ozet.textContent = '📍 ' + tam;
+          ozet.classList.remove('gizli');
+        } else {
+          ozet.textContent = '';
+          ozet.classList.add('gizli');
+        }
+      }
+    }
+
+    function secimHaritaHazirla(lat, lng, zoom = 16, otoPin = false) {
+      const wrap = $('secimHaritaWrap');
+      if (!wrap) return;
+      wrap.classList.remove('gizli');
+      wrap.style.display = 'block';
+      if (!window.L) {
+        if ($('gpsBilgi')) $('gpsBilgi').textContent = '⚠️ Harita kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin.';
+        toast('⚠️ Harita yüklenemedi');
+        return;
+      }
+
+      const pinKoy = (pLat, pLng) => {
+        seciliGps = `${pLat.toFixed(5)}, ${pLng.toFixed(5)}`;
+        if (secMarker) {
+          secMarker.setLatLng([pLat, pLng]);
+        } else {
+          secMarker = L.circleMarker([pLat, pLng], {
+            radius: 10,
+            color: '#ffffff',
+            weight: 3,
+            fillColor: '#ef4444',
+            fillOpacity: 1
+          }).addTo(secMap);
+        }
+        if ($('gpsBilgi')) $('gpsBilgi').textContent = `📍 İşaretlenen nokta: ${seciliGps}`;
+      };
+
+      setTimeout(() => {
+        try {
+          if (!secMap) {
+            secMap = L.map('secimHarita').setView([lat, lng], zoom);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(secMap);
+            secMap.on('click', (e) => {
+              pinKoy(e.latlng.lat, e.latlng.lng);
+              toast('📍 Hasar noktası işaretlendi!');
+            });
+          } else {
+            secMap.setView([lat, lng], zoom);
+          }
+          if (otoPin) pinKoy(lat, lng);
+          secMap.invalidateSize(true);
+          setTimeout(() => secMap && secMap.invalidateSize(true), 250);
+        } catch (err) {
+          toast('⚠️ Harita hatası: ' + (err?.message || err));
+        }
+      }, 150);
+    }
+
+    async function adrestenHaritaBul() {
+      const ilce = ($('bIlce')?.value || '').trim();
+      const mahalle = ($('bMahalle')?.value || '').trim();
+      const cadde = ($('bCadde')?.value || '').trim();
+
+      if (!ilce && !mahalle && !cadde) {
+        toast('⚠️ Önce İlçe, Mahalle veya Cadde girin.');
+        secimHaritaHazirla(39.6484, 27.8826, 13);
+        $('secimHaritaWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const norm = (s) => s
+        .replace(/\bMah\.?\b/gi, 'Mahallesi')
+        .replace(/\bCad\.?\b/gi, 'Caddesi')
+        .replace(/\bSk\.?\b|\bSok\.?\b/gi, 'Sokak')
+        .replace(/\bBlv\.?\b/gi, 'Bulvarı')
+        .trim();
+
+      const nCadde = norm(cadde);
+      const nMahalle = norm(mahalle);
+      const nIlce = norm(ilce);
+      const nKapi = ($('bKapi')?.value || '').replace(/[^0-9a-zA-Z\/]/g, '').trim();
+
+      const araNominatim = async (q) => {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=tr&limit=5&addressdetails=1&q=${encodeURIComponent(q)}`);
+        const arr = await res.json();
+        if (!Array.isArray(arr) || !arr.length) return null;
+        return arr.find(x => (x.display_name || '').toLowerCase().includes('balıkesir')) || arr[0];
+      };
+
+      if ($('gpsBilgi')) $('gpsBilgi').textContent = '🗺️ Adres haritada aranıyor...';
+      toast('🗺️ Harita açılıyor...');
+
+      secimHaritaHazirla(39.6484, 27.8826, 13);
+      $('secimHaritaWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      try {
+        // 1. Aşama: Cadde + No + Mahalle + İlçe
+        let sonuc = null;
+        if (nCadde && nKapi) {
+          sonuc = await araNominatim([`${nCadde} ${nKapi}`, nMahalle, nIlce, 'Balıkesir', 'Türkiye'].filter(Boolean).join(', '));
+        }
+        // 2. Aşama: Cadde + Mahalle + İlçe
+        if (!sonuc && nCadde) {
+          sonuc = await araNominatim([nCadde, nMahalle, nIlce, 'Balıkesir', 'Türkiye'].filter(Boolean).join(', '));
+        }
+        // 3. Aşama: Mahalle olmadan direkt Cadde + İlçe (OSM mahalle sınırı uyuşmazlığını aşar)
+        if (!sonuc && nCadde) {
+          sonuc = await araNominatim([nCadde, nIlce, 'Balıkesir', 'Türkiye'].filter(Boolean).join(', '));
+        }
+        // 4. Aşama: Son çare sadece Mahalle + İlçe
+        if (!sonuc && nMahalle) {
+          sonuc = await araNominatim([nMahalle, nIlce, 'Balıkesir', 'Türkiye'].filter(Boolean).join(', '));
+        }
+
+        if (sonuc) {
+          const lat = parseFloat(sonuc.lat);
+          const lng = parseFloat(sonuc.lon);
+          const zoom = nCadde ? 17 : (nMahalle ? 15 : 13);
+          secimHaritaHazirla(lat, lng, zoom, true);
+          if ($('gpsBilgi')) $('gpsBilgi').textContent = '👆 Kırmızı nokta kondu. İsterseniz başka yere dokunup taşıyın.';
+        } else {
+          if ($('gpsBilgi')) $('gpsBilgi').textContent = '⚠️ Tam sokak bulunamadı, haritadan elle işaretleyebilirsiniz.';
+        }
+      } catch {
+        if ($('gpsBilgi')) $('gpsBilgi').textContent = '⚠️ Haritadan elle nokta işaretleyebilirsiniz.';
+      }
+    }
+
+    function haritaOtomatikPlanla() {
+      clearTimeout(haritaAraTimer);
+      const cadde = ($('bCadde')?.value || '').trim();
+      const mahalle = ($('bMahalle')?.value || '').trim();
+      if (cadde.length >= 3 || mahalle.length >= 4) {
+        haritaAraTimer = setTimeout(adrestenHaritaBul, 900);
+      }
+    }
 
     const telTemizle = (t) => String(t || '').replace(/\D/g, '');
     const wpNumaraUret = (hamTel) => {
@@ -812,11 +1300,12 @@
     }
 
     function gorunumAc(id) {
-      ['gorAkis', 'gorHarita', 'gorBildir', 'gorAyar'].forEach(g => $(g)?.classList.toggle('gizli', g !== id));
-      const eslesme = { gorAkis: 'navAkis', gorHarita: 'navHarita', gorBildir: 'navBildir', gorAyar: 'navAyar' };
+      ['gorAkis', 'gorHarita', 'gorBildir', 'gorBildirimler', 'gorAyar'].forEach(g => $(g)?.classList.toggle('gizli', g !== id));
+      const eslesme = { gorAkis: 'navAkis', gorHarita: 'navHarita', gorBildir: 'navBildir', gorBildirimler: 'navBildirimler', gorAyar: 'navAyar' };
       Object.values(eslesme).forEach(n => $(n)?.classList.remove('aktif'));
       if (eslesme[id]) $(eslesme[id])?.classList.add('aktif');
       if (id === 'gorHarita') haritaCiz();
+      if (id === 'gorBildirimler') bildirimleriCiz();
       if (id === 'gorAyar') ayarGuncelle();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -845,12 +1334,21 @@
         const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=tr`);
         const d = await res.json();
         const a = d?.address || {};
-        const parcalar = [
-          a.road || a.pedestrian || a.neighbourhood || a.suburb || '',
-          a.town || a.city_district || a.county || a.city || ''
-        ].filter(Boolean);
-        const adres = parcalar.join(', ') || (d?.display_name ? d.display_name.split(',').slice(0, 3).join(',').trim() : '');
-        if (adres && $('bYer')) $('bYer').value = adres;
+        const ilceAday = a.town || a.city_district || a.county || '';
+        const mahAday = a.neighbourhood || a.suburb || a.quarter || '';
+        const cadAday = a.road || a.pedestrian || '';
+        const kapiAday = a.house_number || '';
+
+        if ($('bIlce') && ilceAday) {
+          const opt = [...$('bIlce').options].find(o => o.value && ilceAday.toLowerCase().includes(o.value.toLowerCase()));
+          if (opt) { $('bIlce').value = opt.value; mahalleListesiGuncelle(); }
+        }
+        if ($('bMahalle') && mahAday) $('bMahalle').value = mahAday;
+        if ($('bCadde') && cadAday) $('bCadde').value = cadAday;
+        if ($('bKapi') && kapiAday) $('bKapi').value = 'No: ' + kapiAday;
+        adresBirlestir();
+        secimHaritaHazirla(lat, lng, 16);
+
         if ($('gpsBilgi')) $('gpsBilgi').textContent = `📍 Konum bulundu: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
         toast('📍 Adres otomatik dolduruldu!');
       } catch {
@@ -880,8 +1378,7 @@
           for (let i = 0; i < data.length; i += 4) {
             rTop += data[i]; gTop += data[i + 1]; bTop += data[i + 2]; cnt++;
           }
-          const ortR = rTop / cnt, ortG = gTop / cnt, ortB = bTop / cnt;
-          const parlaklik = (ortR + ortG + ortB) / 3;
+          const parlaklik = ((rTop / cnt) + (gTop / cnt) + (bTop / cnt)) / 3;
           if (parlaklik < 70) { tur = '💡 Aydınlatma arızası'; onem = '🟠 Orta'; }
         } catch (e) {}
       }
@@ -895,27 +1392,6 @@
         document.querySelectorAll('#onemGrid .onem-btn').forEach(b => b.classList.toggle('aktif', b.dataset.val === onem));
       }
       if (tur) toast(`🤖 Otomatik seçildi: ${tur}`);
-    }
-
-    function secimHaritaAc() {
-      const wrap = $('secimHaritaWrap');
-      if (!wrap || !window.L) return;
-      wrap.classList.toggle('gizli');
-      if (wrap.classList.contains('gizli')) return;
-      setTimeout(() => {
-        if (!secMap) {
-          secMap = L.map('secimHarita').setView([39.6484, 27.8826], 12);
-          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(secMap);
-          secMap.on('click', (e) => {
-            const { lat, lng } = e.latlng;
-            seciliGps = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-            if (secMarker) secMarker.setLatLng([lat, lng]);
-            else secMarker = L.marker([lat, lng]).addTo(secMap);
-            adresGetir(lat, lng);
-          });
-        }
-        secMap.invalidateSize();
-      }, 120);
     }
 
     async function yukle() {
@@ -953,6 +1429,7 @@
         }
         setDurum('bagli', 'Supabase bağlı');
         ciz();
+        notifRozetGuncelle();
       } catch (err) {
         setDurum('hata', 'Supabase bağlı değil');
         toast('⚠️ Bağlantı kurulamadı');
@@ -1192,6 +1669,25 @@
 
     const bind = (id, ev, fn) => { const node = $(id); if (node) node[ev] = fn; };
 
+    bind('bIlce', 'onchange', mahalleListesiGuncelle);
+    bind('bMahalle', 'oninput', () => { adresBirlestir(); caddeOtomatikPlanla(); haritaOtomatikPlanla(); });
+    bind('bCadde', 'onfocus', () => {
+      if (!tumCaddeler.length) caddeListesiGetir();
+      else caddeOnerileriniCiz($('bCadde')?.value || '');
+    });
+    bind('bCadde', 'oninput', () => {
+      adresBirlestir();
+      caddeOnerileriniCiz($('bCadde')?.value || '');
+      haritaOtomatikPlanla();
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest?.('.cadde-wrap')) {
+        $('caddeOneriler')?.classList.add('gizli');
+      }
+    });
+    bind('bKapi', 'oninput', adresBirlestir);
+    bind('adrestenHaritaBtn', 'onclick', adrestenHaritaBul);
+
     bind('lightboxKapat', 'onclick', () => $('lightbox')?.classList.add('gizli'));
     bind('lightbox', 'onclick', (e) => { if (e.target === $('lightbox')) $('lightbox')?.classList.add('gizli'); });
 
@@ -1216,6 +1712,13 @@
     bind('navAkis', 'onclick', () => gorunumAc('gorAkis'));
     bind('navHarita', 'onclick', () => gorunumAc('gorHarita'));
     bind('navBildir', 'onclick', () => gorunumAc('gorBildir'));
+    bind('navBildirimler', 'onclick', () => gorunumAc('gorBildirimler'));
+    bind('notifOkunduBtn', 'onclick', () => {
+      const ids = bildirimleriHesapla().map(o => o.id);
+      localStorage.setItem('yb_okunan_notif', JSON.stringify(ids));
+      notifRozetGuncelle();
+      toast('✓ Tüm bildirimler okundu sayıldı');
+    });
     bind('navAyar', 'onclick', () => gorunumAc('gorAyar'));
     bind('navCikis', 'onclick', cikisYap);
     bind('cikisBtn2', 'onclick', cikisYap);
@@ -1346,14 +1849,22 @@
           adresGetir(latitude, longitude);
         },
         () => {
-          if ($('gpsBilgi')) $('gpsBilgi').textContent = '⚠️ Konum izni verilmedi. Haritadan seçebilirsiniz.';
-          toast('⚠️ GPS iznini açın veya haritadan seçin.');
+          if ($('gpsBilgi')) $('gpsBilgi').textContent = '⚠️ Konum izni verilmedi. Aşağıdan ilçe/mahalle seçebilirsin.';
+          toast('⚠️ GPS iznini açın veya aşağıdan adres seçin.');
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
       );
     });
 
-    bind('haritadanSecBtn', 'onclick', secimHaritaAc);
+    bind('haritadanSecBtn', 'onclick', () => {
+      const wrap = $('secimHaritaWrap');
+      if (!wrap) return;
+      if (wrap.classList.contains('gizli')) {
+        secimHaritaHazirla(39.6484, 27.8826, 13);
+      } else {
+        wrap.classList.add('gizli');
+      }
+    });
 
     document.querySelectorAll('#turGrid .secim-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1434,6 +1945,7 @@
     bind('fotoKaldirBtn', 'onclick', () => { yuklenenResim = null; if ($('bFoto')) $('bFoto').value = ''; $('fotoOnizlemeKutu')?.classList.add('gizli'); });
 
     bind('bGonder', 'onclick', async () => {
+      adresBirlestir();
       let fotoData = '';
       if (yuklenenResim && blurCanvas) fotoData = blurCanvas.toDataURL('image/jpeg', 0.78);
       const payload = {
@@ -1452,11 +1964,17 @@
       };
       const { error } = await sb.from('bildirimler').insert([payload]);
       if (error) return toast('⚠️ ' + error.message);
+      if ($('bIlce')) $('bIlce').value = '';
+      if ($('bMahalle')) $('bMahalle').value = '';
+      if ($('bCadde')) $('bCadde').value = '';
+      if ($('bKapi')) $('bKapi').value = '';
       if ($('bYer')) $('bYer').value = '';
+      $('adresOzet')?.classList.add('gizli');
+      $('caddeOneriler')?.classList.add('gizli');
       if ($('bFoto')) $('bFoto').value = '';
       yuklenenResim = null; $('fotoOnizlemeKutu')?.classList.add('gizli');
       $('secimHaritaWrap')?.classList.add('gizli');
-      seciliGps = ''; if ($('gpsBilgi')) $('gpsBilgi').textContent = 'Henüz konum alınmadı';
+      seciliGps = ''; if ($('gpsBilgi')) $('gpsBilgi').textContent = 'Adresi seçtiğinde harita aşağıda otomatik açılır';
       toast('✅ Bildirim paylaşıldı!');
       gorunumAc('gorAkis');
       yukle();
@@ -1464,7 +1982,6 @@
 
     captchaUret();
 
-    // Oturum açık tut seçiliyse uygulama açılışında direkt ana sayfaya yönlendir
     (async () => {
       if (sb && localStorage.getItem('yb_oturum_acik') === '1') {
         try {
