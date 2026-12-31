@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -407,6 +406,58 @@
     .ayar-satir { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 13px; margin-bottom: 0.45rem; background: var(--card); }
     .ayar-satir-bilgi b { display: block; font-size: 0.84rem; }
     .ayar-satir-bilgi span { font-size: 0.72rem; color: var(--mute); }
+
+    .secim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+    .secim-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 0.65rem 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+    .secim-btn.tam { grid-column: span 2; }
+    .secim-btn.aktif {
+      background: rgba(13, 148, 136, 0.12);
+      border-color: var(--pri);
+      color: var(--pri-d);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.18);
+    }
+    body.dark-mode .secim-btn.aktif { color: #5eead4; }
+
+    .onem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+    .onem-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 0.55rem 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .onem-btn.aktif[data-val*="Acil"] { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    .onem-btn.aktif[data-val*="Orta"] { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+    .onem-btn.aktif[data-val*="Düşük"] { background: #e0f2fe; border-color: #0ea5e9; color: #0369a1; }
   </style>
 </head>
 <body>
@@ -540,39 +591,32 @@
         </div>
 
         <div class="bildir-govde">
-          <div class="iki-kolon">
-            <div>
-              <label class="alan-etiket" for="bTur">Kusur Türü</label>
-              <select id="bTur">
-                <option value="🕳️ Asfalt çukuru">🕳️ Asfalt çukuru</option>
-                <option value="🛑 Hasarlı tabela / bariyer">🛑 Hasarlı tabela</option>
-                <option value="💡 Aydınlatma arızası">💡 Aydınlatma</option>
-                <option value="🌊 Su birikintisi / rögar">🌊 Su / Rögar</option>
-                <option value="🚧 Kaldırım / yol engeli">🚧 Yol engeli</option>
-              </select>
-            </div>
-            <div>
-              <label class="alan-etiket" for="bOnem">Önem</label>
-              <select id="bOnem">
-                <option value="🟠 Orta">🟠 Orta</option>
-                <option value="🔴 Acil">🔴 Acil</option>
-                <option value="🔵 Düşük">🔵 Düşük</option>
-              </select>
-            </div>
+          <input id="bTur" type="hidden" value="🕳️ Asfalt çukuru">
+          <input id="bOnem" type="hidden" value="🟠 Orta">
+
+          <label class="alan-etiket">Ne Gördün?</label>
+          <div class="secim-grid" id="turGrid">
+            <button type="button" class="secim-btn aktif" data-val="🕳️ Asfalt çukuru">🕳️ Asfalt Çukuru</button>
+            <button type="button" class="secim-btn" data-val="🛑 Hasarlı tabela / bariyer">🛑 Hasarlı Tabela</button>
+            <button type="button" class="secim-btn" data-val="💡 Aydınlatma arızası">💡 Aydınlatma</button>
+            <button type="button" class="secim-btn" data-val="🌊 Su birikintisi / rögar">🌊 Su / Rögar</button>
+            <button type="button" class="secim-btn tam" data-val="🚧 Kaldırım / yol engeli">🚧 Kaldırım / Yol Engeli</button>
           </div>
 
-          <label class="alan-etiket" for="bYer">Adres / Konum Tarifi</label>
-          <input id="bYer" type="text" placeholder="📍 GPS veya haritadan otomatik dolar...">
+          <label class="alan-etiket">Aciliyet Durumu</label>
+          <div class="onem-grid" id="onemGrid">
+            <button type="button" class="onem-btn" data-val="🔵 Düşük">🔵 Düşük</button>
+            <button type="button" class="onem-btn aktif" data-val="🟠 Orta">🟠 Orta</button>
+            <button type="button" class="onem-btn" data-val="🔴 Acil">🔴 Acil</button>
+          </div>
 
-          <label class="alan-etiket" for="bNot">Kısa Açıklama (İsteğe Bağlı)</label>
-          <textarea id="bNot" rows="2" placeholder="Eklemek istediğiniz bir detay varsa yazabilirsiniz..."></textarea>
-
-          <label class="alan-etiket">Harita Konumu</label>
+          <label class="alan-etiket">Konum</label>
           <div class="konum-satir">
             <button id="gpsBtn" class="btn" type="button">📍 Konumumu Bul</button>
             <button id="haritadanSecBtn" class="btn ikincil" type="button">🗺️ Haritadan Seç</button>
             <div id="gpsBilgi" class="konum-durum">Konum henüz alınmadı</div>
           </div>
+          <input id="bYer" type="text" placeholder="📍 Adres otomatik dolar (istersen düzelt)" style="margin-bottom:0.35rem;">
           <div id="secimHaritaWrap" class="gizli">
             <div id="secimHarita"></div>
             <div style="font-size:0.72rem;color:var(--mute);margin-top:0.25rem;text-align:center;">Haritada kusurun olduğu noktaya dokunun.</div>
@@ -734,6 +778,49 @@
       $('lightbox')?.classList.remove('gizli');
     }
 
+    function ayarGuncelle() {
+      const toplam = kayitlar.length;
+      const cozulen = kayitlar.filter(k => k.bitti || k.durum === 'Çözüldü').length;
+      const acik = toplam - cozulen;
+      if ($('statToplam')) $('statToplam').textContent = toplam;
+      if ($('statAcik')) $('statAcik').textContent = acik;
+      if ($('statCozulen')) $('statCozulen').textContent = cozulen;
+    }
+
+    function haritaCiz() {
+      if (!window.L || !$('haritaAlani')) return;
+      setTimeout(() => {
+        if (!map) {
+          map = L.map('haritaAlani').setView([39.6484, 27.8826], 12);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(map);
+        }
+        markers.forEach(m => map.removeLayer(m));
+        markers = [];
+        kayitlar.forEach(k => {
+          if (!k.gps) return;
+          const parts = k.gps.split(',').map(x => parseFloat(x.trim()));
+          if (parts.length !== 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return;
+          const renk = k.bitti ? '#22c55e' : (k.durum === 'İnceleniyor' ? '#eab308' : '#ef4444');
+          const mk = L.circleMarker([parts[0], parts[1]], {
+            radius: 8, color: '#fff', weight: 2, fillColor: renk, fillOpacity: 0.9
+          }).addTo(map);
+          mk.bindPopup(`<b>${k.tur}</b><br>${k.yer || ''}<br><small>${k.durum || 'Bekliyor'}</small>`);
+          markers.push(mk);
+        });
+        map.invalidateSize();
+      }, 120);
+    }
+
+    function gorunumAc(id) {
+      ['gorAkis', 'gorHarita', 'gorBildir', 'gorAyar'].forEach(g => $(g)?.classList.toggle('gizli', g !== id));
+      const eslesme = { gorAkis: 'navAkis', gorHarita: 'navHarita', gorBildir: 'navBildir', gorAyar: 'navAyar' };
+      Object.values(eslesme).forEach(n => $(n)?.classList.remove('aktif'));
+      if (eslesme[id]) $(eslesme[id])?.classList.add('aktif');
+      if (id === 'gorHarita') haritaCiz();
+      if (id === 'gorAyar') ayarGuncelle();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function captchaUret() {
       const a = Math.floor(Math.random() * 9) + 1;
       const b = Math.floor(Math.random() * 9) + 1;
@@ -796,14 +883,17 @@
           const ortR = rTop / cnt, ortG = gTop / cnt, ortB = bTop / cnt;
           const parlaklik = (ortR + ortG + ortB) / 3;
           if (parlaklik < 70) { tur = '💡 Aydınlatma arızası'; onem = '🟠 Orta'; }
-          else if (ortB > ortR + 22 && ortB > ortG + 10) { tur = '🌊 Su birikintisi / rögar'; onem = '🟠 Orta'; }
-          else if (ortR > ortG + 45 && ortR > ortB + 45) { tur = '🛑 Hasarlı tabela / bariyer'; onem = '🟠 Orta'; }
-          else { tur = '🕳️ Asfalt çukuru'; onem = '🟠 Orta'; }
-        } catch {}
+        } catch (e) {}
       }
 
-      if (tur && $('bTur')) $('bTur').value = tur;
-      if (onem && $('bOnem')) $('bOnem').value = onem;
+      if (tur && $('bTur')) {
+        $('bTur').value = tur;
+        document.querySelectorAll('#turGrid .secim-btn').forEach(b => b.classList.toggle('aktif', b.dataset.val === tur));
+      }
+      if (onem && $('bOnem')) {
+        $('bOnem').value = onem;
+        document.querySelectorAll('#onemGrid .onem-btn').forEach(b => b.classList.toggle('aktif', b.dataset.val === onem));
+      }
       if (tur) toast(`🤖 Otomatik seçildi: ${tur}`);
     }
 
@@ -1265,6 +1355,22 @@
 
     bind('haritadanSecBtn', 'onclick', secimHaritaAc);
 
+    document.querySelectorAll('#turGrid .secim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#turGrid .secim-btn').forEach(b => b.classList.remove('aktif'));
+        btn.classList.add('aktif');
+        if ($('bTur')) $('bTur').value = btn.dataset.val;
+      });
+    });
+
+    document.querySelectorAll('#onemGrid .onem-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#onemGrid .onem-btn').forEach(b => b.classList.remove('aktif'));
+        btn.classList.add('aktif');
+        if ($('bOnem')) $('bOnem').value = btn.dataset.val;
+      });
+    });
+
     const blurCanvas = $('blurCanvas');
     const bCtx = blurCanvas ? blurCanvas.getContext('2d') : null;
     function resmiCanvasaCiz(img) {
@@ -1347,7 +1453,6 @@
       const { error } = await sb.from('bildirimler').insert([payload]);
       if (error) return toast('⚠️ ' + error.message);
       if ($('bYer')) $('bYer').value = '';
-      if ($('bNot')) $('bNot').value = '';
       if ($('bFoto')) $('bFoto').value = '';
       yuklenenResim = null; $('fotoOnizlemeKutu')?.classList.add('gizli');
       $('secimHaritaWrap')?.classList.add('gizli');
