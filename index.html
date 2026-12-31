@@ -445,13 +445,18 @@
             <input id="gTel" type="tel" placeholder="📱 05xx xxx xx xx">
           </div>
 
-          <div id="mailWrap" class="gizli">
-            <label class="alan-etiket" for="gMail">E-posta Adresi</label>
+          <div id="mailWrap">
+            <label class="alan-etiket" for="gMail">E-posta Adresi (Başka cihazdan giriş için)</label>
             <input id="gMail" type="email" placeholder="ornek@mail.com">
           </div>
 
           <label class="alan-etiket" for="gSifre">Şifre</label>
           <input id="gSifre" type="password" placeholder="••••••••">
+
+          <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.84rem;font-weight:700;margin:0.15rem 0 0.65rem;cursor:pointer;color:var(--ink);">
+            <input id="oturumAcikTut" type="checkbox" checked style="width:1.05rem;height:1.05rem;margin:0;accent-color:var(--pri);cursor:pointer;">
+            <span>🔒 Oturumu açık tut (Bir sonraki girişte otomatik aç)</span>
+          </label>
 
           <div class="captcha-kutu">
             <div class="captcha-ust">
@@ -832,7 +837,6 @@
             kullanici: r.kullanici || null,
             ad: r.ad || 'Vatandaş',
             telefon: r.telefon || r.tel || r.phone || '',
-            eposta: r.eposta || r.email || '',
             tur: r.tur || 'Yol kusuru',
             onem: r.onem || '🟠 Orta',
             yer: r.yer || '',
@@ -942,21 +946,32 @@
             k.bitti = c ? 1 : 0; k.durum = yeniDurum; ciz(); toast(c ? '✅ Çözüldü' : '↩️ Yeniden açıldı');
           }, 'ok');
 
-          const wpTel = wpNumaraUret(k.telefon || '');
           const temizTur = (k.tur || '').replace(/[^\p{L}\p{N}\s\/,-]/gu, '').trim();
           const msg = k.bitti
             ? `Yol Bildir: Bildirdiginiz ${temizTur} kusuru onarilmistir. Tesekkur ederiz.`
             : `Yol Bildir: Bildirdiginiz ${temizTur} kusuru onaylanmistir ve isleme alinmistir. Tesekkur ederiz.`;
 
+          const numaraAl = (kayit) => {
+            let wpTel = wpNumaraUret(kayit.telefon || '');
+            if (!wpTel) {
+              const girilen = prompt('Bu bildirimde telefon numarası kayıtlı değil. Gönderilecek numarayı yazın (Örn: 05xxxxxxxxx):');
+              if (!girilen) return '';
+              wpTel = wpNumaraUret(girilen);
+            }
+            return wpTel;
+          };
+
           btn('💬 WhatsApp', () => {
-            if (!wpTel) return toast('⚠️ Bu bildirimde telefon numarası kayıtlı değil.');
+            const wpTel = numaraAl(k);
+            if (!wpTel) return;
             navigator.clipboard?.writeText(msg).catch(() => {});
             toast('💬 WhatsApp açılıyor...');
             window.location.href = `https://wa.me/${wpTel}?text=${encodeURIComponent(msg)}`;
           }, 'ok');
 
           btn('📲 SMS Gönder', () => {
-            if (!wpTel) return toast('⚠️ Bu bildirimde telefon numarası kayıtlı değil.');
+            const wpTel = numaraAl(k);
+            if (!wpTel) return;
             const smsTel = '+' + wpTel;
             const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
             navigator.clipboard?.writeText(`${smsTel}\n${msg}`).catch(() => {});
@@ -1037,6 +1052,16 @@
       kullanici = user;
       const mail = (user?.email || '').toLowerCase();
       yetkili = Boolean(yetkiliGiris && mail === YETKILI_EMAIL);
+      if (user?.user_metadata?.telefon && mail) {
+        telMapKaydet(user.user_metadata.telefon, mail);
+      }
+      if ($('oturumAcikTut')?.checked) {
+        localStorage.setItem('yb_oturum_acik', '1');
+        localStorage.setItem('yb_yetkili_mod', yetkili ? '1' : '0');
+      } else {
+        localStorage.removeItem('yb_oturum_acik');
+        localStorage.removeItem('yb_yetkili_mod');
+      }
       $('girisAlani')?.classList.add('gizli');
       $('girisFormAlani')?.classList.remove('gizli');
       $('otpAlani')?.classList.add('gizli');
@@ -1054,6 +1079,8 @@
 
     async function cikisYap() {
       await sb?.auth.signOut();
+      localStorage.removeItem('yb_oturum_acik');
+      localStorage.removeItem('yb_yetkili_mod');
       kullanici = null; yetkili = false;
       $('uygAlani')?.classList.add('gizli');
       $('altNav')?.classList.add('gizli');
@@ -1099,7 +1126,7 @@
       $('sekmeYetkili')?.classList.remove('aktif');
       $('adWrap')?.classList.add('gizli');
       $('telWrap')?.classList.remove('gizli');
-      $('mailWrap')?.classList.add('gizli');
+      $('mailWrap')?.classList.remove('gizli');
       $('girisBtn')?.classList.remove('gizli');
       $('yetkiliGirisBtn')?.classList.add('gizli');
       $('kayitBtn')?.classList.add('gizli');
@@ -1132,13 +1159,24 @@
     bind('girisBtn', 'onclick', async () => {
       if (!captchaKontrol()) return;
       const tel = telTemizle($('gTel')?.value);
+      const girilenMail = ($('gMail')?.value || '').trim().toLowerCase();
       const password = $('gSifre')?.value || '';
-      if (tel.length < 10) return toast('⚠️ Geçerli bir telefon numarası girin.');
-      const email = telMapAl()[tel];
-      if (!email) { captchaUret(); return toast('⚠️ Bu telefon numarası bu cihazda kayıtlı değil. Önce Kayıt Ol sekmesini kullanın.'); }
+
+      let email = girilenMail;
+      if (!email) {
+        if (tel.length < 10) return toast('⚠️ Lütfen E-posta veya geçerli bir Telefon Numarası girin.');
+        email = telMapAl()[tel];
+        if (!email) {
+          captchaUret();
+          return toast('⚠️ Bu cihazda telefon kaydı bulunamadı. Lütfen E-posta adresinizi yazarak giriş yapın.');
+        }
+      }
+      if (!password) return toast('⚠️ Lütfen şifrenizi girin.');
+
       try {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) { captchaUret(); return toast('⚠️ ' + error.message); }
+        if (tel.length >= 10) telMapKaydet(tel, email);
         oturumAc(data.user, false);
       } catch (err) { captchaUret(); toast('⚠️ Bağlantı hatası: ' + (err?.message || err)); }
     });
@@ -1272,12 +1310,9 @@
       const payload = {
         kullanici: kullanici?.id || null,
         ad: kullanici?.user_metadata?.ad || kullanici?.email?.split('@')[0] || 'Vatandaş',
-        telefon: kullanici?.user_metadata?.telefon || '',
-        eposta: kullanici?.email || '',
         tur: $('bTur')?.value || 'Yol kusuru',
         onem: $('bOnem')?.value || '🟠 Orta',
         yer: ($('bYer')?.value || '').trim(),
-        not: ($('bNot')?.value || '').trim(),
         gps: seciliGps,
         foto: fotoData,
         durum: 'Bekliyor',
@@ -1299,6 +1334,19 @@
     });
 
     captchaUret();
+
+    // Oturum açık tut seçiliyse uygulama açılışında direkt ana sayfaya yönlendir
+    (async () => {
+      if (sb && localStorage.getItem('yb_oturum_acik') === '1') {
+        try {
+          const { data } = await sb.auth.getSession();
+          if (data?.session?.user) {
+            const yetkiliKayit = localStorage.getItem('yb_yetkili_mod') === '1';
+            oturumAc(data.session.user, yetkiliKayit);
+          }
+        } catch (e) {}
+      }
+    })();
   </script>
 </body>
 </html>
