@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -561,16 +562,16 @@
           </div>
 
           <label class="alan-etiket" for="bYer">Adres / Konum Tarifi</label>
-          <input id="bYer" type="text" placeholder="Örn: Altıeylül, Atatürk Cad. No: 12">
+          <input id="bYer" type="text" placeholder="📍 GPS veya haritadan otomatik dolar...">
 
-          <label class="alan-etiket" for="bNot">Kısa Açıklama</label>
-          <textarea id="bNot" rows="2" placeholder="İsteğe bağlı detay yazabilirsin..."></textarea>
+          <label class="alan-etiket" for="bNot">Kısa Açıklama (İsteğe Bağlı)</label>
+          <textarea id="bNot" rows="2" placeholder="Eklemek istediğiniz bir detay varsa yazabilirsiniz..."></textarea>
 
           <label class="alan-etiket">Harita Konumu</label>
           <div class="konum-satir">
-            <button id="gpsBtn" class="btn" type="button">📍 GPS ile Al</button>
+            <button id="gpsBtn" class="btn" type="button">📍 Konumumu Bul</button>
             <button id="haritadanSecBtn" class="btn ikincil" type="button">🗺️ Haritadan Seç</button>
-            <div id="gpsBilgi" class="konum-durum">Henüz konum alınmadı</div>
+            <div id="gpsBilgi" class="konum-durum">Konum henüz alınmadı</div>
           </div>
           <div id="secimHaritaWrap" class="gizli">
             <div id="secimHarita"></div>
@@ -742,59 +743,68 @@
     }
 
     function captchaKontrol() {
-      const girilen = String($('capCevap')?.value || '').trim();
-      if (!girilen || parseInt(girilen, 10) !== capSonuc) {
-        toast('⚠️ Robot doğrulaması hatalı.');
+      const girilen = Number($('capCevap')?.value);
+      if (Number.isNaN(girilen) || girilen !== capSonuc) {
+        toast('⚠️ Robot Değilim işleminin sonucunu doğru girin.');
         captchaUret();
         return false;
       }
       return true;
     }
 
-    function gorunumAc(id) {
-      ['gorAkis', 'gorHarita', 'gorBildir', 'gorAyar'].forEach(k => $(k)?.classList.toggle('gizli', k !== id));
-      $('navAkis')?.classList.toggle('aktif', id === 'gorAkis');
-      $('navHarita')?.classList.toggle('aktif', id === 'gorHarita');
-      $('navBildir')?.classList.toggle('aktif', id === 'gorBildir');
-      $('navAyar')?.classList.toggle('aktif', id === 'gorAyar');
-      if (id === 'gorHarita') setTimeout(haritaGuncelle, 120);
-      if (id === 'gorAyar') ayarGuncelle();
-    }
-
-    function ayarGuncelle() {
-      const toplam = kayitlar.length;
-      const cozulen = kayitlar.filter(k => k.bitti || k.durum === 'Çözüldü').length;
-      const acik = toplam - cozulen;
-      if ($('statToplam')) $('statToplam').textContent = toplam;
-      if ($('statAcik')) $('statAcik').textContent = acik;
-      if ($('statCozulen')) $('statCozulen').textContent = cozulen;
-    }
-
-    function haritaGuncelle() {
-      if (!window.L || !$('haritaAlani')) return;
-      if (!map) {
-        map = L.map('haritaAlani').setView([39.6484, 27.8826], 11);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(map);
+    async function adresGetir(lat, lng) {
+      if ($('gpsBilgi')) $('gpsBilgi').textContent = '📍 Adres çözümleniyor...';
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=tr`);
+        const d = await res.json();
+        const a = d?.address || {};
+        const parcalar = [
+          a.road || a.pedestrian || a.neighbourhood || a.suburb || '',
+          a.town || a.city_district || a.county || a.city || ''
+        ].filter(Boolean);
+        const adres = parcalar.join(', ') || (d?.display_name ? d.display_name.split(',').slice(0, 3).join(',').trim() : '');
+        if (adres && $('bYer')) $('bYer').value = adres;
+        if ($('gpsBilgi')) $('gpsBilgi').textContent = `📍 Konum bulundu: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        toast('📍 Adres otomatik dolduruldu!');
+      } catch {
+        if ($('gpsBilgi')) $('gpsBilgi').textContent = `📍 Koordinat: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
       }
-      map.invalidateSize();
-      markers.forEach(mk => map.removeLayer(mk));
-      markers = [];
-      kayitlar.forEach(k => {
-        if (!k.gps || !k.gps.includes(',')) return;
-        const [lat, lng] = k.gps.split(',').map(Number);
-        if (isNaN(lat) || isNaN(lng)) return;
-        let renk = '#ef4444';
-        let durumYazi = 'Yeni / Bekliyor';
-        if (k.bitti || k.durum === 'Çözüldü') { renk = '#22c55e'; durumYazi = 'Çözüldü'; }
-        else if (k.durum === 'İnceleniyor') { renk = '#eab308'; durumYazi = 'İnceleniyor'; }
-        const ikon = L.divIcon({
-          className: '',
-          html: `<div style="width:18px;height:18px;border-radius:50% 50% 50% 0;background:${renk};transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
-          iconSize: [18, 18], iconAnchor: [9, 18], popupAnchor: [0, -18]
-        });
-        const mk = L.marker([lat, lng], { icon: ikon }).addTo(map).bindPopup(`<b>${k.tur}</b><br><span style="color:${renk};font-weight:700;">● ${durumYazi}</span><br>${k.yer || k.gps}`);
-        markers.push(mk);
-      });
+    }
+
+    function fotoKategoriTahmin(img, dosyaAdi) {
+      const ad = (dosyaAdi || '').toLowerCase();
+      let tur = '';
+      let onem = '';
+      if (/lamba|isik|ışık|aydin|aydın|direk|gece|karanlik/.test(ad)) { tur = '💡 Aydınlatma arızası'; onem = '🟠 Orta'; }
+      else if (/su|rogar|rögar|baskın|baskin|göl|gol|mazgal/.test(ad)) { tur = '🌊 Su birikintisi / rögar'; onem = '🔴 Acil'; }
+      else if (/tabela|levha|bariyer|refuj|refüj/.test(ad)) { tur = '🛑 Hasarlı tabela / bariyer'; onem = '🟠 Orta'; }
+      else if (/kaldirim|kaldırım|engel|tas|taş|yaya/.test(ad)) { tur = '🚧 Kaldırım / yol engeli'; onem = '🟠 Orta'; }
+      else if (/cukur|çukur|asfalt|yol|yarik|yarık/.test(ad)) { tur = '🕳️ Asfalt çukuru'; onem = '🔴 Acil'; }
+
+      if (!tur && blurCanvas && bCtx) {
+        try {
+          const w = Math.min(80, blurCanvas.width), h = Math.min(80, blurCanvas.height);
+          const tmp = document.createElement('canvas');
+          tmp.width = w; tmp.height = h;
+          const tctx = tmp.getContext('2d');
+          tctx.drawImage(img, 0, 0, w, h);
+          const data = tctx.getImageData(0, 0, w, h).data;
+          let rTop = 0, gTop = 0, bTop = 0, cnt = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            rTop += data[i]; gTop += data[i + 1]; bTop += data[i + 2]; cnt++;
+          }
+          const ortR = rTop / cnt, ortG = gTop / cnt, ortB = bTop / cnt;
+          const parlaklik = (ortR + ortG + ortB) / 3;
+          if (parlaklik < 70) { tur = '💡 Aydınlatma arızası'; onem = '🟠 Orta'; }
+          else if (ortB > ortR + 22 && ortB > ortG + 10) { tur = '🌊 Su birikintisi / rögar'; onem = '🟠 Orta'; }
+          else if (ortR > ortG + 45 && ortR > ortB + 45) { tur = '🛑 Hasarlı tabela / bariyer'; onem = '🟠 Orta'; }
+          else { tur = '🕳️ Asfalt çukuru'; onem = '🟠 Orta'; }
+        } catch {}
+      }
+
+      if (tur && $('bTur')) $('bTur').value = tur;
+      if (onem && $('bOnem')) $('bOnem').value = onem;
+      if (tur) toast(`🤖 Otomatik seçildi: ${tur}`);
     }
 
     function secimHaritaAc() {
@@ -809,9 +819,9 @@
           secMap.on('click', (e) => {
             const { lat, lng } = e.latlng;
             seciliGps = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-            if ($('gpsBilgi')) $('gpsBilgi').textContent = '📍 Seçildi: ' + seciliGps;
             if (secMarker) secMarker.setLatLng([lat, lng]);
             else secMarker = L.marker([lat, lng]).addTo(secMap);
+            adresGetir(lat, lng);
           });
         }
         secMap.invalidateSize();
@@ -1238,11 +1248,19 @@
 
     bind('gpsBtn', 'onclick', () => {
       if (!navigator.geolocation) return toast('⚠️ Cihaz konum desteklemiyor.');
-      if ($('gpsBilgi')) $('gpsBilgi').textContent = 'Konum alınıyor...';
-      navigator.geolocation.getCurrentPosition(pos => {
-        seciliGps = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
-        if ($('gpsBilgi')) $('gpsBilgi').textContent = '📍 ' + seciliGps;
-      }, () => { if ($('gpsBilgi')) $('gpsBilgi').textContent = 'Konum alınamadı.'; });
+      if ($('gpsBilgi')) $('gpsBilgi').textContent = '📍 Konumunuz aranıyor...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const { latitude, longitude } = pos.coords;
+          seciliGps = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+          adresGetir(latitude, longitude);
+        },
+        () => {
+          if ($('gpsBilgi')) $('gpsBilgi').textContent = '⚠️ Konum izni verilmedi. Haritadan seçebilirsiniz.';
+          toast('⚠️ GPS iznini açın veya haritadan seçin.');
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
     });
 
     bind('haritadanSecBtn', 'onclick', secimHaritaAc);
@@ -1291,7 +1309,12 @@
       const r = new FileReader();
       r.onload = () => {
         const img = new Image();
-        img.onload = () => { yuklenenResim = img; resmiCanvasaCiz(img); $('fotoOnizlemeKutu')?.classList.remove('gizli'); };
+        img.onload = () => {
+          yuklenenResim = img;
+          resmiCanvasaCiz(img);
+          $('fotoOnizlemeKutu')?.classList.remove('gizli');
+          fotoKategoriTahmin(img, f.name);
+        };
         img.src = String(r.result || '');
       };
       r.readAsDataURL(f);
