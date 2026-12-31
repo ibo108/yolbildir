@@ -185,14 +185,6 @@
     }
     .otp-aksiyon { display: flex; gap: 0.45rem; margin-top: 0.55rem; }
 
-    #sirala {
-      border-radius: 14px;
-      font-weight: 600;
-      padding: 0.62rem 0.85rem;
-      margin-bottom: 0;
-      box-shadow: var(--shadow);
-    }
-
     .akis-ust-bar {
       display: flex;
       align-items: center;
@@ -239,7 +231,27 @@
     }
 
     .yenile-btn:active { transform: scale(0.97); }
-    .sirala-wrap { margin-bottom: 0.65rem; }
+
+    .filtre-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+    .filtre-panel input,
+    .filtre-panel select {
+      border-radius: 14px;
+      font-weight: 600;
+      padding: 0.56rem 0.8rem;
+      margin-bottom: 0;
+      box-shadow: var(--shadow);
+      font-size: 0.84rem;
+    }
+    .filtre-iki {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
 
     #liste { display: flex; flex-direction: column; gap: 0.6rem; }
 
@@ -273,7 +285,11 @@
 
     .kart-tur { font-weight: 800; font-size: 0.88rem; margin-bottom: 0.18rem; }
     .kart-metin { margin: 0.1rem 0 0.28rem; font-size: 0.82rem; word-break: break-word; }
-    .kart-foto { width: 100%; max-height: 11rem; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); margin: 0.3rem 0 0.4rem; display: block; }
+    .kart-foto {
+      width: 100%; max-height: 11rem; object-fit: cover; border-radius: 14px;
+      border: 1px solid var(--line); margin: 0.3rem 0 0.4rem; display: block;
+      cursor: zoom-in;
+    }
     .kart-konum { font-size: 0.74rem; color: var(--mute); margin-bottom: 0.3rem; }
 
     .aksiyonlar { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.2rem 0 0.32rem; }
@@ -284,15 +300,17 @@
     }
     .k-btn.aktif { background: #ccfbf1; border-color: var(--pri); color: #0f766e; }
     .k-btn.ok { background: #dcfce7; border-color: #86efac; color: #15803d; }
+    .k-btn.sil { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
 
     .yorum-kutu { background: rgba(148, 163, 184, 0.08); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.5rem; margin-top: 0.3rem; }
     .yorum-satir { font-size: 0.76rem; margin-bottom: 0.2rem; }
-    .yetkili-yanit { font-size: 0.76rem; font-weight: 700; color: var(--ink); background: rgba(13, 148, 136, 0.08); border-radius: 8px; padding: 0.22rem 0.42rem; margin-bottom: 0.25rem; }
+    .yetkili-yanit { font-size: 0.76rem; font-weight: 700; color: var(--ink); background: rgba(13, 148, 136, 0.12); border-left: 3px solid var(--pri); border-radius: 8px; padding: 0.28rem 0.5rem; margin-bottom: 0.3rem; }
     .yorum-form { display: flex; gap: 0.3rem; align-items: center; margin-top: 0.25rem; }
     .yorum-form input { margin: 0; padding: 0.36rem 0.62rem; font-size: 0.76rem; border-radius: 999px; flex: 1; }
     .yorum-form button { border: none; background: var(--pri); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.38rem 0.75rem; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 
     #haritaAlani { width: 100%; height: 62vh; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+    #secimHarita { width: 100%; height: 220px; border-radius: 12px; border: 1px solid var(--line); margin-top: 0.45rem; overflow: hidden; }
 
     .alt-nav {
       position: fixed; bottom: 0.6rem; left: 50%; transform: translateX(-50%);
@@ -307,6 +325,37 @@
       display: inline-flex; align-items: center; gap: 0.2rem; white-space: nowrap;
     }
     .alt-nav button.aktif { background: var(--grad); color: #fff; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 86vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-kapat {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
 
     .toast {
       position: fixed; top: 4rem; left: 50%; transform: translateX(-50%);
@@ -334,11 +383,11 @@
     .bildir-ust p { margin: 0.12rem 0 0; font-size: 0.75rem; opacity: 0.9; }
     .bildir-govde { padding: 0.95rem; background: var(--card); }
     .iki-kolon { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 0.5rem; margin-bottom: 0.15rem; }
-    .konum-satir { display: flex; align-items: center; gap: 0.45rem; background: rgba(13, 148, 136, 0.06); border: 1px solid var(--line); border-radius: 13px; padding: 0.45rem 0.55rem; margin-bottom: 0.6rem; }
-    .konum-satir button { width: auto; padding: 0.48rem 0.75rem; font-size: 0.8rem; border-radius: 10px; margin: 0; white-space: nowrap; flex-shrink: 0; }
-    .konum-durum { font-size: 0.76rem; color: var(--mute); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .konum-satir { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; background: rgba(13, 148, 136, 0.06); border: 1px solid var(--line); border-radius: 13px; padding: 0.45rem 0.55rem; margin-bottom: 0.4rem; }
+    .konum-satir button { width: auto; padding: 0.46rem 0.7rem; font-size: 0.78rem; border-radius: 10px; margin: 0; white-space: nowrap; flex-shrink: 0; }
+    .konum-durum { font-size: 0.75rem; color: var(--mute); font-weight: 600; width: 100%; }
 
-    .foto-alan { border: 1.5px dashed rgba(13, 148, 136, 0.45); border-radius: 16px; padding: 0.75rem; margin-bottom: 0.75rem; background: rgba(13, 148, 136, 0.04); text-align: center; }
+    .foto-alan { border: 1.5px dashed rgba(13, 148, 136, 0.45); border-radius: 16px; padding: 0.75rem; margin: 0.65rem 0 0.75rem; background: rgba(13, 148, 136, 0.04); text-align: center; }
     .foto-sec-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; width: 100%; padding: 0.85rem 0.6rem; border-radius: 12px; border: none; background: transparent; color: var(--ink); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
     .foto-sec-btn .foto-alt { font-size: 0.72rem; color: var(--mute); font-weight: 500; }
     .foto-onizleme-kutu { margin-top: 0.55rem; }
@@ -443,12 +492,24 @@
           <button id="yenileBtn" class="yenile-btn" type="button">🔄 Yenile</button>
         </div>
 
-        <div class="sirala-wrap">
-          <select id="sirala">
-            <option value="yeni">🕒 En Yeniler</option>
-            <option value="acik">⏳ Sadece Açık Bildirimler</option>
-            <option value="cok">🔥 En Çok Desteklenenler</option>
-          </select>
+        <div class="filtre-panel">
+          <input id="araKutu" type="search" placeholder="🔍 Mahalle, sokak veya açıklama ara...">
+          <div class="filtre-iki">
+            <select id="sirala">
+              <option value="yeni">🕒 En Yeniler</option>
+              <option value="acik">⏳ Sadece Açıklar</option>
+              <option value="cok">🔥 En Desteklenen</option>
+              <option value="benim">👤 Bildirimlerim</option>
+            </select>
+            <select id="kategoriFiltre">
+              <option value="tumu">📋 Tüm Kategoriler</option>
+              <option value="Asfalt">🕳️ Asfalt çukuru</option>
+              <option value="tabela">🛑 Hasarlı tabela</option>
+              <option value="Aydınlatma">💡 Aydınlatma</option>
+              <option value="Su">🌊 Su / Rögar</option>
+              <option value="Kaldırım">🚧 Yol engeli</option>
+            </select>
+          </div>
         </div>
 
         <div id="liste"></div>
@@ -502,8 +563,13 @@
 
           <label class="alan-etiket">Harita Konumu</label>
           <div class="konum-satir">
-            <button id="gpsBtn" class="btn" type="button">📍 Konum Al</button>
+            <button id="gpsBtn" class="btn" type="button">📍 GPS ile Al</button>
+            <button id="haritadanSecBtn" class="btn ikincil" type="button">🗺️ Haritadan Seç</button>
             <div id="gpsBilgi" class="konum-durum">Henüz konum alınmadı</div>
+          </div>
+          <div id="secimHaritaWrap" class="gizli">
+            <div id="secimHarita"></div>
+            <div style="font-size:0.72rem;color:var(--mute);margin-top:0.25rem;text-align:center;">Haritada kusurun olduğu noktaya dokunun.</div>
           </div>
 
           <div class="foto-alan">
@@ -545,6 +611,14 @@
 
         <div class="ayar-satir">
           <div class="ayar-satir-bilgi">
+            <b>👤 Bildirimlerim</b>
+            <span>Sadece kendi gönderdiğin kayıtları gör</span>
+          </div>
+          <button id="ayarBenimBtn" class="k-btn" type="button">Göster</button>
+        </div>
+
+        <div class="ayar-satir">
+          <div class="ayar-satir-bilgi">
             <b>🌙 Görünüm Teması</b>
             <span>Açık / koyu mod arasında geçiş yap</span>
           </div>
@@ -580,6 +654,11 @@
     <button id="navCikis" type="button">🚪 Çıkış</button>
   </nav>
 
+  <div id="lightbox" class="lightbox gizli">
+    <button id="lightboxKapat" class="lightbox-kapat" type="button">✕</button>
+    <img id="lightboxImg" src="" alt="Büyük fotoğraf">
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -604,6 +683,8 @@
     let seciliGps = '';
     let map = null;
     let markers = [];
+    let secMap = null;
+    let secMarker = null;
     let blurModu = true;
     let ciziyor = false;
     let yuklenenResim = null;
@@ -621,6 +702,16 @@
     };
 
     const telTemizle = (t) => String(t || '').replace(/\D/g, '');
+    const wpNumaraUret = (hamTel) => {
+      let d = telTemizle(hamTel);
+      if (!d) return '';
+      if (d.startsWith('0090')) d = d.slice(2);
+      else if (d.startsWith('90') && d.length >= 12) return d;
+      else if (d.startsWith('0') && d.length >= 10) return '9' + d;
+      else if (d.length === 10) return '90' + d;
+      return d.startsWith('90') ? d : ('90' + d);
+    };
+
     const telMapAl = () => { try { return JSON.parse(localStorage.getItem('yb_tel_mail') || '{}'); } catch { return {}; } };
     const telMapKaydet = (tel, mail) => {
       const t = telTemizle(tel);
@@ -630,6 +721,12 @@
       localStorage.setItem('yb_tel_mail', JSON.stringify(m));
     };
     const begenilenSakla = () => localStorage.setItem('yb_begen', JSON.stringify([...begenilenSet]));
+
+    function lightboxAc(src) {
+      if (!src) return;
+      if ($('lightboxImg')) $('lightboxImg').src = src;
+      $('lightbox')?.classList.remove('gizli');
+    }
 
     function captchaUret() {
       const a = Math.floor(Math.random() * 9) + 1;
@@ -695,6 +792,27 @@
       });
     }
 
+    function secimHaritaAc() {
+      const wrap = $('secimHaritaWrap');
+      if (!wrap || !window.L) return;
+      wrap.classList.toggle('gizli');
+      if (wrap.classList.contains('gizli')) return;
+      setTimeout(() => {
+        if (!secMap) {
+          secMap = L.map('secimHarita').setView([39.6484, 27.8826], 12);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(secMap);
+          secMap.on('click', (e) => {
+            const { lat, lng } = e.latlng;
+            seciliGps = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+            if ($('gpsBilgi')) $('gpsBilgi').textContent = '📍 Seçildi: ' + seciliGps;
+            if (secMarker) secMarker.setLatLng([lat, lng]);
+            else secMarker = L.marker([lat, lng]).addTo(secMap);
+          });
+        }
+        secMap.invalidateSize();
+      }, 120);
+    }
+
     async function yukle() {
       const sbDurum = $('sbDurum');
       const sbDurumMetin = $('sbDurumMetin');
@@ -710,10 +828,21 @@
         if (error) { setDurum('hata', 'Bağlantı hatası'); toast('⚠️ ' + error.message); return; }
         if (Array.isArray(data)) {
           kayitlar = data.map(r => ({
-            id: r.id, ad: r.ad || 'Vatandaş', telefon: r.telefon || '', eposta: r.eposta || r.email || '',
-            tur: r.tur || 'Yol kusuru', onem: r.onem || '🟠 Orta', yer: r.yer || '', gps: r.gps || '',
-            not: r.not || '', foto: r.foto || '', yanit: r.yanit || r.yetkili_yanit || '',
-            durum: r.durum || 'Bekliyor', bitti: r.bitti ? 1 : 0, destek: Number(r.destek || 0),
+            id: r.id,
+            kullanici: r.kullanici || null,
+            ad: r.ad || 'Vatandaş',
+            telefon: r.telefon || r.tel || r.phone || '',
+            eposta: r.eposta || r.email || '',
+            tur: r.tur || 'Yol kusuru',
+            onem: r.onem || '🟠 Orta',
+            yer: r.yer || '',
+            gps: r.gps || '',
+            not: r.not || '',
+            foto: r.foto || '',
+            yanit: r.yanit || r.yetkili_yanit || '',
+            durum: r.durum || 'Bekliyor',
+            bitti: r.bitti ? 1 : 0,
+            destek: Number(r.destek || 0),
             yorumlar: Array.isArray(r.yorumlar) ? r.yorumlar : [],
             z: r.created_at ? new Date(r.created_at).getTime() : Date.now()
           }));
@@ -728,8 +857,22 @@
 
     function ciz() {
       const s = $('sirala')?.value || 'yeni';
+      const kat = $('kategoriFiltre')?.value || 'tumu';
+      const ara = ($('araKutu')?.value || '').trim().toLowerCase();
+
       let liste = [...kayitlar];
       if (s === 'acik') liste = liste.filter(k => !k.bitti && k.durum !== 'Çözüldü');
+      if (s === 'benim') liste = liste.filter(k => kullanici?.id && k.kullanici === kullanici.id);
+      if (kat !== 'tumu') liste = liste.filter(k => (k.tur || '').toLowerCase().includes(kat.toLowerCase()));
+      if (ara) {
+        liste = liste.filter(k =>
+          (k.yer || '').toLowerCase().includes(ara) ||
+          (k.not || '').toLowerCase().includes(ara) ||
+          (k.tur || '').toLowerCase().includes(ara) ||
+          (k.ad || '').toLowerCase().includes(ara)
+        );
+      }
+
       if (s === 'cok') liste.sort((a, b) => (b.destek || 0) - (a.destek || 0));
       else liste.sort((a, b) => b.z - a.z);
 
@@ -737,11 +880,12 @@
       if (!d) return;
       d.innerHTML = '';
       if (!liste.length) {
-        const bos = el('div', 'Henüz bildirim yok.');
+        const bos = el('div', 'Aranan kritere uygun bildirim bulunamadı.');
         bos.style.cssText = 'padding:1.2rem;text-align:center;color:var(--mute);background:var(--card);border-radius:16px;border:1px solid var(--line);';
         d.append(bos);
         return;
       }
+
       liste.forEach(k => {
         const m = el('article');
         const ust = el('div'); ust.className = 'kart-ust';
@@ -763,7 +907,13 @@
         const turEl = el('div', k.tur); turEl.className = 'kart-tur';
         m.append(turEl);
         if (k.not) { const nEl = el('p', k.not); nEl.className = 'kart-metin'; m.append(nEl); }
-        if (k.foto && k.foto.startsWith('data:image/')) { const img = el('img'); img.src = k.foto; img.className = 'kart-foto'; m.append(img); }
+        if (k.foto && k.foto.startsWith('data:image/')) {
+          const img = el('img');
+          img.src = k.foto;
+          img.className = 'kart-foto';
+          img.onclick = () => lightboxAc(k.foto);
+          m.append(img);
+        }
         if (k.yer || k.gps) { const kEl = el('div', '📍 ' + [k.yer, k.gps].filter(Boolean).join(' · ')); kEl.className = 'kart-konum'; m.append(kEl); }
 
         const act = el('div'); act.className = 'aksiyonlar';
@@ -792,43 +942,64 @@
             k.bitti = c ? 1 : 0; k.durum = yeniDurum; ciz(); toast(c ? '✅ Çözüldü' : '↩️ Yeniden açıldı');
           }, 'ok');
 
-          const temizTel = telTemizle(k.telefon || '');
-          const wpTel = temizTel ? (temizTel.startsWith('0') ? ('9' + temizTel) : ('90' + temizTel)) : '';
+          const wpTel = wpNumaraUret(k.telefon || '');
           const temizTur = (k.tur || '').replace(/[^\p{L}\p{N}\s\/,-]/gu, '').trim();
           const msg = k.bitti
             ? `Yol Bildir: Bildirdiginiz ${temizTur} kusuru onarilmistir. Tesekkur ederiz.`
             : `Yol Bildir: Bildirdiginiz ${temizTur} kusuru onaylanmistir ve isleme alinmistir. Tesekkur ederiz.`;
-          const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-          const wp = el('a', '💬 WhatsApp'); wp.className = 'k-btn ok'; wp.target = '_blank'; wp.rel = 'noopener';
-          if (wpTel) {
-            wp.href = isMobile ? `https://wa.me/${wpTel}?text=${encodeURIComponent(msg)}` : `https://web.whatsapp.com/send?phone=${wpTel}&text=${encodeURIComponent(msg)}`;
-            wp.onclick = () => { navigator.clipboard?.writeText(msg).catch(() => {}); toast('📋 Mesaj kopyalandı'); };
-          } else {
-            wp.href = '#';
-            wp.onclick = (e) => { e.preventDefault(); toast('⚠️ Bu bildirimde telefon numarası yok.'); };
-          }
-          act.append(wp);
+          btn('💬 WhatsApp', () => {
+            if (!wpTel) return toast('⚠️ Bu bildirimde telefon numarası kayıtlı değil.');
+            navigator.clipboard?.writeText(msg).catch(() => {});
+            toast('💬 WhatsApp açılıyor...');
+            window.location.href = `https://wa.me/${wpTel}?text=${encodeURIComponent(msg)}`;
+          }, 'ok');
 
-          const sms = el('a', '📲 SMS Gönder'); sms.className = 'k-btn ok';
-          if (wpTel) {
+          btn('📲 SMS Gönder', () => {
+            if (!wpTel) return toast('⚠️ Bu bildirimde telefon numarası kayıtlı değil.');
             const smsTel = '+' + wpTel;
             const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-            sms.href = `sms:${smsTel}${isIOS ? '&' : '?'}body=${encodeURIComponent(msg)}`;
-            sms.onclick = () => {
-              navigator.clipboard?.writeText(`${smsTel}\n${msg}`).catch(() => {});
-              toast(isMobile ? '📲 SMS uygulaması açılıyor...' : '📋 Numara ve mesaj kopyalandı');
-            };
-          } else {
-            sms.href = '#';
-            sms.onclick = (e) => { e.preventDefault(); toast('⚠️ Bu bildirimde telefon numarası yok.'); };
-          }
-          act.append(sms);
+            navigator.clipboard?.writeText(`${smsTel}\n${msg}`).catch(() => {});
+            toast('📲 SMS uygulaması açılıyor...');
+            window.location.href = `sms:${smsTel}${isIOS ? '&' : '?'}body=${encodeURIComponent(msg)}`;
+          }, 'ok');
+        }
+
+        const sahibiMi = Boolean(kullanici?.id && k.kullanici === kullanici.id);
+        if (yetkili || sahibiMi) {
+          btn('🗑️ Sil', async () => {
+            if (!confirm('Bu bildirimi silmek istediğinize emin misiniz?')) return;
+            const { error } = await sb.from('bildirimler').delete().eq('id', k.id);
+            if (error) return toast('⚠️ Silinemedi: ' + error.message);
+            kayitlar = kayitlar.filter(x => x.id !== k.id);
+            ciz();
+            ayarGuncelle();
+            toast('🗑️ Bildirim silindi');
+          }, 'sil');
         }
         m.append(act);
 
         const yk = el('div'); yk.className = 'yorum-kutu';
         if (k.yanit) { const yy = el('div', '🏛️ Yetkili Yanıtı: ' + k.yanit); yy.className = 'yetkili-yanit'; yk.append(yy); }
+
+        if (yetkili) {
+          const yntForm = el('div'); yntForm.className = 'yorum-form'; yntForm.style.marginBottom = '0.35rem';
+          const yntInput = el('input'); yntInput.type = 'text'; yntInput.placeholder = '🏛️ Yetkili yanıtı / notu yaz...'; yntInput.value = k.yanit || '';
+          const yntBtn = el('button', 'Kaydet'); yntBtn.type = 'button'; yntBtn.style.background = '#0f172a';
+          const yanitKaydet = async () => {
+            const yeniYanit = yntInput.value.trim();
+            const { error } = await sb.from('bildirimler').update({ yanit: yeniYanit }).eq('id', k.id);
+            if (error) return toast('⚠️ Yanıt kaydedilemedi: ' + error.message);
+            k.yanit = yeniYanit;
+            ciz();
+            toast('🏛️ Yetkili yanıtı kaydedildi');
+          };
+          yntBtn.onclick = yanitKaydet;
+          yntInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); yanitKaydet(); } });
+          yntForm.append(yntInput, yntBtn);
+          yk.append(yntForm);
+        }
+
         (k.yorumlar || []).forEach(y => {
           const ys = el('div'); ys.className = 'yorum-satir';
           const yb = el('b', (y.ad || 'Üye') + ': ');
@@ -894,9 +1065,17 @@
 
     const bind = (id, ev, fn) => { const node = $(id); if (node) node[ev] = fn; };
 
+    bind('lightboxKapat', 'onclick', () => $('lightbox')?.classList.add('gizli'));
+    bind('lightbox', 'onclick', (e) => { if (e.target === $('lightbox')) $('lightbox')?.classList.add('gizli'); });
+
     bind('temaBtn', 'onclick', () => {
       document.body.classList.toggle('dark-mode');
       if ($('temaBtn')) $('temaBtn').textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    });
+    bind('ayarBenimBtn', 'onclick', () => {
+      if ($('sirala')) $('sirala').value = 'benim';
+      gorunumAc('gorAkis');
+      ciz();
     });
     bind('ayarTemaBtn', 'onclick', () => $('temaBtn')?.click());
     bind('ayarYenileBtn', 'onclick', () => { toast('🔄 Veriler yenileniyor...'); yukle(); setTimeout(ayarGuncelle, 500); });
@@ -904,6 +1083,8 @@
 
     bind('capYenile', 'onclick', captchaUret);
     bind('sirala', 'onchange', ciz);
+    bind('kategoriFiltre', 'onchange', ciz);
+    bind('araKutu', 'oninput', ciz);
     bind('yenileBtn', 'onclick', () => { toast('🔄 Akış yenileniyor...'); yukle(); });
     bind('navAkis', 'onclick', () => gorunumAc('gorAkis'));
     bind('navHarita', 'onclick', () => gorunumAc('gorHarita'));
@@ -1026,6 +1207,8 @@
       }, () => { if ($('gpsBilgi')) $('gpsBilgi').textContent = 'Konum alınamadı.'; });
     });
 
+    bind('haritadanSecBtn', 'onclick', secimHaritaAc);
+
     const blurCanvas = $('blurCanvas');
     const bCtx = blurCanvas ? blurCanvas.getContext('2d') : null;
     function resmiCanvasaCiz(img) {
@@ -1089,9 +1272,12 @@
       const payload = {
         kullanici: kullanici?.id || null,
         ad: kullanici?.user_metadata?.ad || kullanici?.email?.split('@')[0] || 'Vatandaş',
+        telefon: kullanici?.user_metadata?.telefon || '',
+        eposta: kullanici?.email || '',
         tur: $('bTur')?.value || 'Yol kusuru',
         onem: $('bOnem')?.value || '🟠 Orta',
         yer: ($('bYer')?.value || '').trim(),
+        not: ($('bNot')?.value || '').trim(),
         gps: seciliGps,
         foto: fotoData,
         durum: 'Bekliyor',
@@ -1105,7 +1291,8 @@
       if ($('bNot')) $('bNot').value = '';
       if ($('bFoto')) $('bFoto').value = '';
       yuklenenResim = null; $('fotoOnizlemeKutu')?.classList.add('gizli');
-      seciliGps = ''; if ($('gpsBilgi')) $('gpsBilgi').textContent = '';
+      $('secimHaritaWrap')?.classList.add('gizli');
+      seciliGps = ''; if ($('gpsBilgi')) $('gpsBilgi').textContent = 'Henüz konum alınmadı';
       toast('✅ Bildirim paylaşıldı!');
       gorunumAc('gorAkis');
       yukle();
