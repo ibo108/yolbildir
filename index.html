@@ -1310,6 +1310,7 @@
       const payload = {
         kullanici: kullanici?.id || null,
         ad: kullanici?.user_metadata?.ad || kullanici?.email?.split('@')[0] || 'Vatandaş',
+        telefon: kullanici?.user_metadata?.telefon || '',
         tur: $('bTur')?.value || 'Yol kusuru',
         onem: $('bOnem')?.value || '🟠 Orta',
         yer: ($('bYer')?.value || '').trim(),
