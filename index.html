@@ -1,5 +1,3 @@
-
-</html>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -11,15 +9,15 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
-      --bg: #e6f7f8;
+      --bg: #f3f5f9;
       --card: #ffffff;
       --ink: #0f172a;
       --mute: #64748b;
-      --line: #dbeafe;
-      --pri: #0d9488;
-      --pri-d: #0f766e;
-      --grad: linear-gradient(135deg, #06b6d4, #0d9488);
-      --shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+      --line: #e2e8f0;
+      --pri: #ff6a00;
+      --pri-d: #e25b00;
+      --grad: #ff6a00;
+      --shadow: 0 4px 16px -8px rgba(15, 23, 42, .16);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -27,7 +25,7 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #dff6f7 0%, #eff6ff 100%);
+      background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
       padding-bottom: 5.2rem;
@@ -64,6 +62,8 @@
       align-items: center;
       gap: 0.4rem;
     }
+    .logo svg { width: 1.7rem; height: 1.7rem; }
+    .logo b { color: var(--pri); font-size: 1.25rem; }
 
     .kap {
       max-width: 540px;
@@ -82,7 +82,7 @@
 
     input, select, textarea {
       width: 100%;
-      padding: 0.65rem 0.8rem;
+      padding: .8rem .9rem;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--card);
@@ -93,16 +93,18 @@
       outline: none;
     }
 
+    textarea { resize: vertical; min-height: 76px; }
+
     input:focus, select:focus, textarea:focus {
       border-color: var(--pri);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+      box-shadow: 0 0 0 3px rgba(255, 106, 0, .18);
     }
 
     .btn {
       width: 100%;
       border: none;
       border-radius: 12px;
-      padding: 0.7rem 1rem;
+      padding: .85rem 1rem;
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
@@ -114,16 +116,23 @@
       gap: 0.35rem;
       text-decoration: none;
     }
-
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn.ikincil { background: transparent; color: var(--ink); border: 1px solid var(--line); }
     .btn.tehlike { background: #fee2e2; color: #b91c1c; }
-    .btn.yetkili-btn { background: linear-gradient(135deg, #0f172a, #334155); margin-top: 0.45rem; }
+    .btn.yetkili-btn { background: #0f1d33; border: 1.5px solid var(--pri); margin-top: 0.45rem; }
+    .btn.admin-btn { background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; margin-top: 0.45rem; color: #fff; }
+    .admin-rozet { display: inline-flex; align-items: center; gap: 0.25rem; background: #ede9fe; color: #5b21b6; font-size: 0.72rem; font-weight: 800; padding: 0.18rem 0.55rem; border-radius: 999px; }
+    body.dark-mode .admin-rozet { background: rgba(124, 58, 237, .22); color: #ddd6fe; }
+    .admin-kart-satir { display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 13px; margin-bottom: 0.45rem; background: var(--card); }
+    .admin-kart-bilgi b { display: block; font-size: 0.84rem; word-break: break-all; }
+    .admin-kart-bilgi span { font-size: 0.72rem; color: var(--mute); }
 
     .sekmeler {
       display: flex;
-      background: var(--line);
-      padding: 0.22rem;
-      border-radius: 12px;
+      background: none;
+      border-radius: 0;
+      padding: 0;
+      border-bottom: 2px solid var(--line);
       margin-bottom: 0.8rem;
       gap: 0.2rem;
     }
@@ -133,26 +142,30 @@
       border: none;
       background: transparent;
       color: var(--mute);
-      padding: 0.48rem;
-      border-radius: 9px;
+      padding: .65rem;
+      border-radius: 0;
+      margin-bottom: -2px;
+      border-bottom: 3px solid transparent;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.95rem;
       cursor: pointer;
     }
 
     .sekmeler button.aktif {
-      background: var(--card);
-      color: var(--ink);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      background: none;
+      box-shadow: none;
+      color: var(--pri);
+      border-bottom-color: var(--pri);
     }
 
     .captcha-kutu {
-      background: rgba(13, 148, 136, 0.08);
+      background: #fff7ed;
       border: 1px dashed var(--pri);
       border-radius: 12px;
       padding: 0.6rem 0.7rem;
       margin-bottom: 0.55rem;
     }
+    body.dark-mode .captcha-kutu { background: #1e293b; }
 
     .captcha-ust {
       display: flex;
@@ -182,7 +195,7 @@
       text-align: center;
       padding: 0.75rem !important;
       border: 2px solid var(--pri) !important;
-      background: rgba(13, 148, 136, 0.05) !important;
+      background: rgba(255, 106, 0, 0.05) !important;
       margin: 0.75rem 0 !important;
     }
     .otp-aksiyon { display: flex; gap: 0.45rem; margin-top: 0.55rem; }
@@ -273,8 +286,8 @@
       background: var(--grad); color: #fff; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .surucu-rozet { background: #e0f2fe; color: #0369a1; font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.42rem; border-radius: 999px; }
-    .yetkili-tel { font-size: 0.69rem; font-weight: 700; color: #0f766e; background: #ccfbf1; padding: 0.08rem 0.4rem; border-radius: 999px; margin-left: auto; }
+    .surucu-rozet { background: #fff1e6; color: #c2540a; font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.42rem; border-radius: 999px; }
+    .yetkili-tel { font-size: 0.69rem; font-weight: 700; color: #c2540a; background: #fff1e6; padding: 0.08rem 0.4rem; border-radius: 999px; margin-left: auto; }
 
     .sira { display: flex; flex-wrap: wrap; gap: 0.28rem; align-items: center; margin-bottom: 0.28rem; }
     .rozet { display: inline-flex; align-items: center; padding: 0.1rem 0.46rem; border-radius: 999px; font-size: 0.69rem; font-weight: 700; }
@@ -288,7 +301,7 @@
     .kart-tur { font-weight: 800; font-size: 0.88rem; margin-bottom: 0.18rem; }
     .kart-metin { margin: 0.1rem 0 0.28rem; font-size: 0.82rem; word-break: break-word; }
     .kart-foto {
-      width: 100%; max-height: 11rem; object-fit: cover; border-radius: 14px;
+      width: 100%; max-height: 13rem; object-fit: cover; border-radius: 14px;
       border: 1px solid var(--line); margin: 0.3rem 0 0.4rem; display: block;
       cursor: zoom-in;
     }
@@ -300,33 +313,43 @@
       font-size: 0.74rem; font-weight: 700; padding: 0.3rem 0.6rem; border-radius: 999px;
       cursor: pointer; display: inline-flex; align-items: center; gap: 0.22rem; text-decoration: none;
     }
-    .k-btn.aktif { background: #ccfbf1; border-color: var(--pri); color: #0f766e; }
+    .k-btn.aktif { background: #fff1e6; border-color: var(--pri); color: #c2540a; }
     .k-btn.ok { background: #dcfce7; border-color: #86efac; color: #15803d; }
     .k-btn.sil { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
 
     .yorum-kutu { background: rgba(148, 163, 184, 0.08); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.5rem; margin-top: 0.3rem; }
     .yorum-satir { font-size: 0.76rem; margin-bottom: 0.2rem; }
-    .yetkili-yanit { font-size: 0.76rem; font-weight: 700; color: var(--ink); background: rgba(13, 148, 136, 0.12); border-left: 3px solid var(--pri); border-radius: 8px; padding: 0.28rem 0.5rem; margin-bottom: 0.3rem; }
+    .yetkili-yanit { font-size: 0.76rem; font-weight: 700; color: var(--ink); background: rgba(255, 106, 0, .1); border-left: 3px solid var(--pri); border-radius: 8px; padding: 0.28rem 0.5rem; margin-bottom: 0.3rem; }
     .yorum-form { display: flex; gap: 0.3rem; align-items: center; margin-top: 0.25rem; }
     .yorum-form input { margin: 0; padding: 0.36rem 0.62rem; font-size: 0.76rem; border-radius: 999px; flex: 1; }
     .yorum-form button { border: none; background: var(--pri); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.38rem 0.75rem; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 
-    #haritaAlani { width: 100%; height: 62vh; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+    #gorHarita { padding: 0; overflow: hidden; }
+    #haritaAlani { width: 100%; height: 46vh; border: none; border-radius: 0; overflow: hidden; }
     #secimHarita { width: 100%; height: 240px; border-radius: 12px; border: 1px solid var(--line); margin-top: 0.45rem; overflow: hidden; }
 
+    .alt-sayfa { padding: 1rem; text-align: center; }
+    .alt-sayfa h3 { margin: 0 0 .7rem; }
+    .cipler { display: flex; gap: .4rem; overflow-x: auto; margin: .8rem 0; }
+    .cipler button { white-space: nowrap; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: .4rem .75rem; font-size: .78rem; cursor: pointer; }
+    .yakin { width: 100%; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px; padding: .8rem; font-weight: 800; cursor: pointer; }
+
     .alt-nav {
-      position: fixed; bottom: 0.6rem; left: 50%; transform: translateX(-50%);
-      width: min(96%, 520px); background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
-      border: 1px solid var(--line); border-radius: 999px; padding: 0.28rem;
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: min(100%, 540px); background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      border: 1px solid var(--line); border-radius: 18px 18px 0 0; padding: 0.28rem;
       display: flex; justify-content: space-between; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14); z-index: 50;
     }
     body.dark-mode .alt-nav { background: rgba(30, 41, 59, 0.94); }
     .alt-nav button {
-      border: none; background: transparent; color: var(--mute); font-weight: 700; font-size: 0.72rem;
+      flex: 1; flex-direction: column; border: none; background: transparent; color: var(--mute); font-weight: 700; font-size: 0.7rem;
       padding: 0.42rem 0.56rem; border-radius: 999px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 0.2rem; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 0.1rem; white-space: nowrap;
     }
-    .alt-nav button.aktif { background: var(--grad); color: #fff; }
+    .alt-nav button i { font-style: normal; font-size: 1.15rem; }
+    .alt-nav button.aktif { background: none; color: var(--pri); }
+    #navCikis { display: none; }
+
     .bildirim-rozet {
       background: #ef4444;
       color: #fff;
@@ -349,14 +372,7 @@
     }
     .notif-kart.cozuldu { border-left-color: #22c55e; }
     .notif-kart.inceleniyor { border-left-color: #eab308; }
-    .notif-ust {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 0.8rem;
-      margin-bottom: 0.2rem;
-    }
+    .notif-ust { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.8rem; margin-bottom: 0.2rem; }
     .notif-alt { font-size: 0.74rem; color: var(--mute); margin-top: 0.18rem; }
 
     .lightbox {
@@ -369,12 +385,7 @@
       justify-content: center;
       padding: 1rem;
     }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 86vh;
-      border-radius: 14px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
+    .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
     .lightbox-kapat {
       position: fixed;
       top: 1rem;
@@ -399,230 +410,121 @@
     .toast.goster { opacity: 1; }
     .gizli { display: none !important; }
 
-    .giris-kart { padding: 0; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(13, 148, 136, 0.28); }
-    .giris-hero { background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #06b6d4 100%); color: #fff; padding: 1.5rem 1.2rem 1.25rem; text-align: center; }
-    .giris-ikon { width: 3.4rem; height: 3.4rem; margin: 0 auto 0.6rem; border-radius: 16px; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 1.7rem; }
-    .giris-hero h2 { margin: 0; font-size: 1.35rem; font-weight: 900; }
-    .giris-hero p { margin: 0.28rem 0 0.7rem; font-size: 0.82rem; opacity: 0.92; line-height: 1.35; }
-    .giris-ozellikler { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.35rem; }
-    .giris-ozellikler span { background: rgba(255, 255, 255, 0.18); font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; }
-    .giris-govde { padding: 1.1rem 1rem 1.15rem; background: var(--card); }
+    .giris-kart { padding: 0; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .karsilama { text-align: center; padding: 1.6rem 1.1rem 1.1rem; background: linear-gradient(180deg, #fdeee0, #fff8f2); color: #0f172a; }
+    .uyg-ikon { width: 5.2rem; height: 5.2rem; margin: 0 auto .7rem; background: #fff; border-radius: 22px; box-shadow: var(--shadow); padding: .5rem; }
+    .karsilama h1 { margin: 0; font-size: 2.2rem; }
+    .karsilama p { margin: .4rem 0 .6rem; line-height: 1.4; }
+    .karsilama .sahne { width: 100%; display: block; margin-bottom: .8rem; }
+    .karsilama .btn.ikincil { margin-top: .55rem; color: #0f172a; border-color: #334155; background: #fff; }
+    .link { background: none; border: none; color: var(--pri); font-weight: 800; cursor: pointer; font-size: inherit; padding: 0; }
+    .giris-govde { padding: 1rem 1.1rem 1.3rem; background: var(--card); }
+    .geri { background: none; border: none; font-size: 1.5rem; color: var(--ink); cursor: pointer; padding: 0 0 .4rem; }
+    .giris-baslik h2 { margin: .2rem 0 .3rem; font-size: 1.4rem; }
+    .giris-baslik p { margin: 0 0 .9rem; color: var(--mute); font-size: .88rem; }
+    #sekmeYetkili { display: none; }
+    .yetkili-modu .sekmeler { display: none; }
+    .yetkili-modu .giris-baslik { text-align: center; }
+    .yetkili-modu .giris-baslik::before { content: "🛡️"; display: block; font-size: 3.2rem; }
+    .admin-modu .sekmeler { display: none; }
+    .admin-modu .giris-baslik { text-align: center; }
+    .admin-modu .giris-baslik::before { content: "👑"; display: block; font-size: 3.2rem; }
+    #sekmeAdmin { display: none; }
     .alan-etiket { display: block; font-size: 0.74rem; font-weight: 700; color: var(--mute); margin: 0 0 0.22rem 0.15rem; }
+    .adres-durum { font-size: 0.72rem; color: var(--mute); margin: -0.2rem 0 0.45rem 0.15rem; font-weight: 600; }
 
-    .bildir-kart { padding: 0; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(13, 148, 136, 0.22); }
-    .bildir-ust { background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #06b6d4 100%); color: #fff; padding: 0.95rem 1rem; display: flex; align-items: center; gap: 0.65rem; }
-    .bildir-ust-ikon { width: 2.3rem; height: 2.3rem; border-radius: 12px; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
+    .bildir-kart { padding: 0; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .bildir-ust { background: var(--card); color: var(--ink); justify-content: center; text-align: center; border-bottom: 3px solid var(--pri); padding: 0.95rem 1rem; display: flex; align-items: center; gap: 0.65rem; }
     .bildir-ust h3 { margin: 0; font-size: 1rem; font-weight: 800; }
     .bildir-ust p { margin: 0.12rem 0 0; font-size: 0.75rem; opacity: 0.9; }
-    .bildir-govde { padding: 0.95rem; background: var(--card); }
+    .bildir-govde { padding: 0.95rem; background: var(--card); display: flex; flex-direction: column; }
     .iki-kolon { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
-    .konum-satir { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; background: rgba(13, 148, 136, 0.06); border: 1px solid var(--line); border-radius: 13px; padding: 0.45rem 0.55rem; margin-bottom: 0.45rem; }
+    .konum-satir { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; background: rgba(148, 163, 184, .07); border: 1px solid var(--line); border-radius: 13px; padding: 0.45rem 0.55rem; margin-bottom: 0.45rem; }
     .konum-satir button { width: auto; padding: 0.46rem 0.7rem; font-size: 0.78rem; border-radius: 10px; margin: 0; white-space: nowrap; flex-shrink: 0; }
     .konum-durum { font-size: 0.75rem; color: var(--mute); font-weight: 600; width: 100%; }
 
-    .adres-secici {
-      background: rgba(13, 148, 136, 0.04);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 0.6rem;
-      margin-bottom: 0.5rem;
-    }
-    .adres-secici input,
-    .adres-secici select {
-      margin-bottom: 0.4rem;
-      font-size: 0.84rem;
-      padding: 0.55rem 0.7rem;
-    }
-    .adres-ozet {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--pri-d);
-      background: rgba(13, 148, 136, 0.1);
-      padding: 0.35rem 0.6rem;
-      border-radius: 10px;
-      margin-top: 0.15rem;
-      word-break: break-word;
-    }
-    body.dark-mode .adres-ozet { color: #5eead4; }
+    .adres-secici { background: rgba(148, 163, 184, .07); border: 1px solid var(--line); border-radius: 14px; padding: 0.6rem; margin-bottom: 0.5rem; }
+    .adres-secici input, .adres-secici select { margin-bottom: 0.4rem; font-size: 0.84rem; padding: 0.55rem 0.7rem; }
+    .adres-ozet { font-size: 0.74rem; font-weight: 700; color: var(--pri-d); background: #fff1e6; padding: 0.35rem 0.6rem; border-radius: 10px; margin-top: 0.15rem; word-break: break-word; }
+    body.dark-mode .adres-ozet, body.dark-mode .secim-btn.aktif { color: #fdba74; background: rgba(255, 106, 0, .15); }
 
-    /* Özel kaydırılabilir cadde öneri kutusu */
-    .cadde-wrap { position: relative; }
-    .cadde-oneriler {
-      position: absolute;
-      top: calc(100% - 0.35rem);
-      left: 0;
-      right: 0;
-      max-height: 210px;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--pri);
-      border-radius: 12px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
-      z-index: 60;
+    .oneri-wrap { position: relative; }
+    .oneri-liste {
+      position: absolute; top: calc(100% - 0.35rem); left: 0; right: 0; max-height: 210px; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--pri); border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); z-index: 60;
     }
-    .cadde-oneri-item {
-      padding: 0.55rem 0.75rem;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink);
-    }
-    .cadde-oneri-item:last-child { border-bottom: none; }
-    .cadde-oneri-item:active, .cadde-oneri-item:hover { background: rgba(13, 148, 136, 0.12); }
+    .oneri-item { padding: 0.55rem 0.75rem; font-size: 0.84rem; font-weight: 600; cursor: pointer; border-bottom: 1px solid var(--line); color: var(--ink); }
+    .oneri-item:last-child { border-bottom: none; }
+    .oneri-item:active, .oneri-item:hover { background: rgba(255, 106, 0, .12); }
 
-    .foto-alan { border: 1.5px dashed rgba(13, 148, 136, 0.45); border-radius: 16px; padding: 0.75rem; margin: 0.65rem 0 0.75rem; background: rgba(13, 148, 136, 0.04); text-align: center; }
+    .foto-alan { order: -1; border: 1.5px dashed rgba(255, 106, 0, .5); border-radius: 16px; padding: 0.75rem; margin: 0 0 0.75rem; background: rgba(255, 106, 0, .04); text-align: center; }
     .foto-sec-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; width: 100%; padding: 0.85rem 0.6rem; border-radius: 12px; border: none; background: transparent; color: var(--ink); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
     .foto-sec-btn .foto-alt { font-size: 0.72rem; color: var(--mute); font-weight: 500; }
     .foto-onizleme-kutu { margin-top: 0.55rem; }
-    #blurCanvas { width: 100%; max-height: 16rem; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); background: #0f172a; touch-action: none; cursor: crosshair; display: block; margin: 0 auto; }
+    #blurCanvas { width: auto; max-width: 100%; max-height: 16rem; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); background: transparent; touch-action: none; cursor: crosshair; display: block; margin: 0 auto; }
     .blur-araclar { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin-top: 0.45rem; }
     .blur-ipucu { font-size: 0.74rem; color: var(--mute); margin-top: 0.32rem; }
 
-    .ayar-profil { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem; background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #06b6d4 100%); color: #fff; border-radius: 16px; margin-bottom: 0.75rem; }
-    .ayar-avatar { width: 2.9rem; height: 2.9rem; border-radius: 50%; background: rgba(255, 255, 255, 0.22); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 900; flex-shrink: 0; }
+    #gorAyar .ayar-profil { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 0.75rem; }
+    .ayar-avatar { width: 2.9rem; height: 2.9rem; border-radius: 50%; background: #fff1e6; color: var(--pri); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 900; flex-shrink: 0; }
     .ayar-profil-ad { font-weight: 800; font-size: 0.96rem; line-height: 1.25; }
     .ayar-profil-alt { font-size: 0.75rem; opacity: 0.92; word-break: break-all; }
     .ayar-istatistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-bottom: 0.75rem; }
-    .ayar-stat { background: rgba(13, 148, 136, 0.06); border: 1px solid var(--line); border-radius: 13px; padding: 0.55rem 0.35rem; text-align: center; }
+    .ayar-stat { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 0.55rem 0.35rem; text-align: center; }
     .ayar-stat b { display: block; font-size: 1.05rem; color: var(--ink); }
     .ayar-stat span { font-size: 0.7rem; color: var(--mute); font-weight: 700; }
     .ayar-satir { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 13px; margin-bottom: 0.45rem; background: var(--card); }
     .ayar-satir-bilgi b { display: block; font-size: 0.84rem; }
     .ayar-satir-bilgi span { font-size: 0.72rem; color: var(--mute); }
+    .durum-kart { border: 1px solid var(--line); border-radius: 14px; padding: .7rem .8rem; margin-bottom: .5rem; font-size: .82rem; }
+    .durum-kart small { display: block; color: var(--mute); margin: .1rem 0 .4rem; }
+    .cubuk { height: 6px; background: var(--line); border-radius: 9px; overflow: hidden; }
+    .cubuk span { display: block; height: 100%; }
 
-    .secim-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.45rem;
-      margin-bottom: 0.75rem;
-    }
+    .secim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.8rem; }
     .secim-btn {
-      border: 1.5px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 0.65rem 0.55rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      transition: all 0.15s ease;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px;
+      padding: 0.72rem 0.35rem; font-size: 0.75rem; line-height: 1.25; font-weight: 700; cursor: pointer;
+      min-height: 4.9rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.35rem; text-align: center; transition: all 0.15s ease;
     }
-    .secim-btn.tam { grid-column: span 2; }
-    .secim-btn.aktif {
-      background: rgba(13, 148, 136, 0.12);
-      border-color: var(--pri);
-      color: var(--pri-d);
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.18);
+    .secim-btn i { font-style: normal; font-size: 1.5rem; line-height: 1; }
+    .secim-btn:active { transform: scale(0.97); }
+    .secim-btn.aktif { background: #fff1e6; border-color: var(--pri); color: var(--pri-d); box-shadow: 0 0 0 2px rgba(255, 106, 0, .14); }
+    .ai-durum-kutu {
+      margin-top: 0.5rem; padding: 0.5rem 0.7rem; border-radius: 11px;
+      border: 1px solid rgba(255, 106, 0, .35); background: #fff7ed; color: #9a3412;
+      font-size: 0.76rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between;
+      gap: 0.45rem; text-align: left;
     }
-    body.dark-mode .secim-btn.aktif { color: #5eead4; }
+    body.dark-mode .ai-durum-kutu { background: rgba(255, 106, 0, .14); color: #fdba74; }
+    .ai-durum-kutu.yukleniyor { border-color: rgba(14, 165, 233, .4); background: #e0f2fe; color: #0369a1; }
+    body.dark-mode .ai-durum-kutu.yukleniyor { background: rgba(14, 165, 233, .16); color: #7dd3fc; }
+    .ai-durum-kutu.basari { border-color: rgba(34, 197, 94, .4); background: #dcfce7; color: #166534; }
+    body.dark-mode .ai-durum-kutu.basari { background: rgba(34, 197, 94, .16); color: #86efac; }
+    .ai-key-ayar { margin-top: 0.45rem; font-size: 0.72rem; color: var(--mute); }
+    .ai-key-satir { display: flex; gap: 0.35rem; margin-top: 0.35rem; }
+    .ai-key-satir input { margin: 0; padding: 0.42rem 0.6rem; font-size: 0.76rem; border-radius: 9px; flex: 1; }
+    .ai-key-satir button { white-space: nowrap; }
 
-    .onem-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.45rem;
-      margin-bottom: 0.75rem;
-    }
+    .onem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-bottom: 0.75rem; }
     .onem-btn {
-      border: 1.5px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 0.55rem 0.35rem;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px;
+      padding: 0.55rem 0.35rem; font-size: 0.8rem; font-weight: 800; cursor: pointer; text-align: center; transition: all 0.15s ease;
     }
     .onem-btn.aktif[data-val*="Acil"] { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
     .onem-btn.aktif[data-val*="Orta"] { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
     .onem-btn.aktif[data-val*="Düşük"] { background: #e0f2fe; border-color: #0ea5e9; color: #0369a1; }
-
-    /* ===== YENİ TASARIM (turuncu tema) ===== */
-    :root{--bg:#f3f5f9;--ink:#0f172a;--line:#e2e8f0;--pri:#ff6a00;--pri-d:#e25b00;--grad:#ff6a00;--shadow:0 4px 16px -8px rgba(15,23,42,.16);}
-    body{background:#f3f5f9;}
-    body.dark-mode{--bg:#0f172a;--line:#334155;background:#0f172a;}
-    .logo svg{width:1.7rem;height:1.7rem;}
-    .logo b{color:var(--pri);font-size:1.25rem;}
-    input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(255,106,0,.18);}
-    input,select{padding:.8rem .9rem;}
-    .btn{padding:.85rem 1rem;}
-    .btn.yetkili-btn{background:#0f1d33;border:1.5px solid var(--pri);}
-    .giris-kart{box-shadow:var(--shadow);}
-    .karsilama{text-align:center;padding:1.6rem 1.1rem 1.1rem;background:linear-gradient(180deg,#fdeee0,#fff8f2);color:#0f172a;}
-    .uyg-ikon{width:5.2rem;height:5.2rem;margin:0 auto .7rem;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:.5rem;}
-    .karsilama h1{margin:0;font-size:2.2rem;}
-    .karsilama p{margin:.4rem 0 .6rem;line-height:1.4;}
-    .karsilama .sahne{width:100%;display:block;margin-bottom:.8rem;}
-    .karsilama .btn.ikincil{margin-top:.55rem;color:#0f172a;border-color:#334155;background:#fff;}
-    .link{background:none;border:none;color:var(--pri);font-weight:800;cursor:pointer;font-size:inherit;padding:0;}
-    .giris-govde{padding:1rem 1.1rem 1.3rem;}
-    .geri{background:none;border:none;font-size:1.5rem;color:var(--ink);cursor:pointer;padding:0 0 .4rem;}
-    .giris-baslik h2{margin:.2rem 0 .3rem;font-size:1.4rem;}
-    .giris-baslik p{margin:0 0 .9rem;color:var(--mute);font-size:.88rem;}
-    .sekmeler{background:none;border-radius:0;padding:0;border-bottom:2px solid var(--line);}
-    .sekmeler button{border-radius:0;font-size:.95rem;padding:.65rem;margin-bottom:-2px;border-bottom:3px solid transparent;}
-    .sekmeler button.aktif{background:none;box-shadow:none;color:var(--pri);border-bottom-color:var(--pri);}
-    #sekmeYetkili{display:none;}
-    .yetkili-modu .sekmeler{display:none;}
-    .yetkili-modu .giris-baslik{text-align:center;}
-    .yetkili-modu .giris-baslik::before{content:"🛡️";display:block;font-size:3.2rem;}
-    .captcha-kutu{background:#fff7ed;}
-    body.dark-mode .captcha-kutu{background:#1e293b;}
-    /* Harita ana ekranı */
-    #gorHarita{padding:0;overflow:hidden;}
-    #haritaAlani{height:46vh;border:none;border-radius:0;}
-    .alt-sayfa{padding:1rem;text-align:center;}
-    .alt-sayfa h3{margin:0 0 .7rem;}
-    .cipler{display:flex;gap:.4rem;overflow-x:auto;margin:.8rem 0;}
-    .cipler button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.4rem .75rem;font-size:.78rem;cursor:pointer;}
-    .yakin{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:.8rem;font-weight:800;cursor:pointer;}
-    /* Topluluk */
-    .akis-sekme button{font-size:.86rem;}
-    .kart-foto{max-height:13rem;}
-    .surucu-rozet{background:#fff1e6;color:#c2540a;}
-    .yetkili-tel{color:#c2540a;background:#fff1e6;}
-    .k-btn.aktif{background:#fff1e6;color:#c2540a;}
-    .yetkili-yanit{background:rgba(255,106,0,.1);}
-    /* Bildir */
-    .bildir-kart{box-shadow:var(--shadow);}
-    .bildir-ust{background:var(--card);color:var(--ink);justify-content:center;text-align:center;border-bottom:3px solid var(--pri);}
-    .bildir-ust-ikon{display:none;}
-    .bildir-govde{display:flex;flex-direction:column;}
-    .foto-alan{order:-1;margin-top:0;border-color:rgba(255,106,0,.5);background:rgba(255,106,0,.04);}
-    .secim-grid{grid-template-columns:repeat(4,1fr);}
-    .secim-btn{flex-direction:column;font-size:.7rem;padding:.6rem .2rem;line-height:1.2;}
-    .secim-btn i{font-style:normal;font-size:1.5rem;}
-    .secim-btn.tam{grid-column:span 4;flex-direction:row;}
-    .secim-btn.aktif{background:#fff1e6;box-shadow:none;}
-    .konum-satir,.adres-secici{background:rgba(148,163,184,.07);}
-    .adres-ozet{background:#fff1e6;}
-    body.dark-mode .adres-ozet,body.dark-mode .secim-btn.aktif{color:#fdba74;background:rgba(255,106,0,.15);}
-    .cadde-oneri-item:hover,.cadde-oneri-item:active{background:rgba(255,106,0,.12);}
-    /* Profil */
-    #gorAyar .ayar-profil{background:var(--card);color:var(--ink);border:1px solid var(--line);}
-    .ayar-avatar{background:#fff1e6;color:var(--pri);}
-    .ayar-stat{background:var(--card);}
-    .durum-kart{border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem;margin-bottom:.5rem;font-size:.82rem;}
-    .durum-kart small{display:block;color:var(--mute);margin:.1rem 0 .4rem;}
-    .cubuk{height:6px;background:var(--line);border-radius:9px;overflow:hidden;}
-    .cubuk span{display:block;height:100%;}
-    /* Alt menü */
-    .alt-nav{bottom:0;width:min(100%,540px);border-radius:18px 18px 0 0;}
-    .alt-nav button{flex:1;flex-direction:column;font-size:.7rem;gap:.1rem;}
-    .alt-nav button i{font-style:normal;font-size:1.15rem;}
-    .alt-nav button.aktif{background:none;color:var(--pri);}
-    #navCikis{display:none;}
+    .akis-sekme button { font-size: .86rem; }
   </style>
 </head>
 <body>
   <header class="ust-bar">
-    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 22 4 44h15l2-14zM35 22l9 22H29l-2-14z" fill="#334155"/><path d="M24 3c-7 0-12 5-12 12 0 9 12 21 12 21s12-12 12-21C36 8 31 3 24 3z" fill="#ff6a00"/><circle cx="24" cy="15" r="5" fill="#fff"/></svg><b>YolBildir</b> <span style="font-size:0.74rem;font-weight:700;color:var(--mute);">Balıkesir</span></div>
+    <div class="logo">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 22 4 44h15l2-14zM35 22l9 22H29l-2-14z" fill="#334155"/><path d="M24 3c-7 0-12 5-12 12 0 9 12 21 12 21s12-12 12-21C36 8 31 3 24 3z" fill="#ff6a00"/><circle cx="24" cy="15" r="5" fill="#fff"/></svg>
+      <b>YolBildir</b> <span style="font-size:0.74rem;font-weight:700;color:var(--mute);">Balıkesir</span>
+    </div>
     <button id="temaBtn" class="yenile-btn" type="button" title="Tema değiştir">🌙</button>
   </header>
 
@@ -633,12 +535,16 @@
         <h1>YolBildir</h1>
         <p>Yolları birlikte iyileştirelim.<br>Güvenli yollar, temiz Balıkesir.</p>
         <svg class="sahne" viewBox="0 0 320 150" aria-hidden="true">
-<g fill="#f6c89f"><path d="M0 40h55v80H0zM265 30h55v90h-55z"/></g><g fill="#f3d9c3"><path d="M60 62h40v52H60zM222 55h38v59h-38zM112 78h22v30h-22zM190 72h24v36h-24z"/></g>
-<path d="M125 105h70l80 45H45z" fill="#cbd5e1"/><path d="M158 108h4l3 16h-10zM154 140h12l1 10h-14z" fill="#fff"/>
-<path d="m130 135 14-7 18 3 20-4 10 9-17 6-12-3-15 5z" fill="#475569"/>
-<g fill="#ff6a00"><path d="m100 142 8-24 8 24zM206 142l8-24 8 24z"/></g></svg>
-        <button class="btn" type="button" data-ac="sekmeGiris">Vatandaş Olarak Giriş Yap</button>
-        <button class="btn ikincil" type="button" data-ac="sekmeYetkili">🛡️ Yetkili Girişi (Belediye &amp; Karayolları)</button>
+          <g fill="#f6c89f"><path d="M0 40h55v80H0zM265 30h55v90h-55z"/></g>
+          <g fill="#f3d9c3"><path d="M60 62h40v52H60zM222 55h38v59h-38zM112 78h22v30h-22zM190 72h24v36h-24z"/></g>
+          <path d="M125 105h70l80 45H45z" fill="#cbd5e1"/>
+          <path d="M158 108h4l3 16h-10zM154 140h12l1 10h-14z" fill="#fff"/>
+          <path d="m130 135 14-7 18 3 20-4 10 9-17 6-12-3-15 5z" fill="#475569"/>
+          <g fill="#ff6a00"><path d="m100 142 8-24 8 24zM206 142l8-24 8 24z"/></g>
+        </svg>
+        <button class="btn" type="button" data-ac="sekmeGiris">1. Vatandaş (Üye) Girişi</button>
+        <button class="btn ikincil" type="button" data-ac="sekmeYetkili">2. 🛡️ Yetkili Girişi (Belediye &amp; Karayolları)</button>
+        <button class="btn admin-btn" type="button" data-ac="sekmeAdmin">3. 👑 Admin Girişi (Yönetici Paneli)</button>
         <p style="font-size:.86rem;">Hesabın yok mu? <button class="link" type="button" data-ac="sekmeKayit">Kayıt Ol</button></p>
       </div>
 
@@ -649,9 +555,13 @@
             <button id="sekmeGiris" class="aktif" type="button">Giriş Yap</button>
             <button id="sekmeKayit" type="button">Kayıt Ol</button>
             <button id="sekmeYetkili" type="button">Yetkili</button>
+            <button id="sekmeAdmin" type="button">Admin</button>
           </div>
 
-          <div class="giris-baslik"><h2 id="gBaslik">Tekrar Hoş Geldiniz!</h2><p id="gAlt">Giriş yapın ve yol kusurlarını bildirmeye başlayın.</p></div>
+          <div class="giris-baslik">
+            <h2 id="gBaslik">Tekrar Hoş Geldiniz!</h2>
+            <p id="gAlt">Giriş yapın ve yol kusurlarını bildirmeye başlayın.</p>
+          </div>
 
           <div id="adWrap" class="gizli">
             <label class="alan-etiket" for="gAd">Ad Soyad</label>
@@ -668,7 +578,10 @@
             <input id="gMail" type="email" placeholder="ornek@mail.com">
           </div>
 
-          <label class="alan-etiket" for="gSifre">Şifre</label>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <label class="alan-etiket" for="gSifre" style="margin-bottom:0.22rem;">Şifre</label>
+            <button id="sifremiUnuttumBtn" class="link" type="button" style="font-size:0.76rem;margin-bottom:0.22rem;">Şifremi unuttum?</button>
+          </div>
           <input id="gSifre" type="password" placeholder="••••••••">
 
           <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.84rem;font-weight:700;margin:0.15rem 0 0.65rem;cursor:pointer;color:var(--ink);">
@@ -686,6 +599,7 @@
 
           <button id="girisBtn" class="btn" type="button">Giriş Yap</button>
           <button id="yetkiliGirisBtn" class="btn yetkili-btn gizli" type="button">🛡️ Yetkili Girişi</button>
+          <button id="adminGirisBtn" class="btn admin-btn gizli" type="button">👑 Admin Girişi</button>
           <button id="kayitBtn" class="btn gizli" type="button">Hesap Oluştur</button>
         </div>
 
@@ -701,6 +615,49 @@
             <button id="otpTekrarBtn" class="btn ikincil" type="button" style="font-size:0.8rem;">↻ Kodu Tekrar Gönder</button>
             <button id="otpGeriBtn" class="btn ikincil" type="button" style="font-size:0.8rem;">← Geri Dön</button>
           </div>
+        </div>
+
+        <div id="sifreSifirlaAlani" class="otp-kutu gizli">
+          <div style="font-size:2.2rem;margin-bottom:0.35rem;">🔑</div>
+          <h3 style="margin:0 0 0.35rem;">Şifremi Unuttum</h3>
+          <p style="font-size:0.82rem;color:var(--mute);margin:0 0 0.75rem;">
+            Kayıtlı e-posta adresinizi girin; size şifre sıfırlama bağlantısı / kodu gönderelim.
+          </p>
+          <div style="text-align:left;">
+            <label class="alan-etiket" for="resetMail">E-posta Adresi</label>
+            <input id="resetMail" type="email" placeholder="ornek@mail.com">
+          </div>
+          <button id="resetGonderBtn" class="btn" type="button">📩 Sıfırlama Kodu / Bağlantısı Gönder</button>
+
+          <div id="resetKodAdim" class="gizli" style="text-align:left;margin-top:0.85rem;padding-top:0.85rem;border-top:1px dashed var(--line);">
+            <p style="font-size:0.78rem;color:var(--mute);margin:0 0 0.5rem;">
+              E-postanıza gelen <b>bağlantıya tıklayabilir</b> ya da gelen <b>kodu</b> aşağıya girip yeni şifrenizi hemen belirleyebilirsiniz:
+            </p>
+            <label class="alan-etiket" for="resetKod">Doğrulama Kodu (6 veya 8 haneli)</label>
+            <input id="resetKod" class="otp-input" type="text" inputmode="numeric" maxlength="8" placeholder="••••••••" style="margin:0.25rem 0 0.55rem !important;">
+            <label class="alan-etiket" for="resetYeniSifre">Yeni Şifre (en az 6 karakter)</label>
+            <input id="resetYeniSifre" type="password" placeholder="••••••••">
+            <label class="alan-etiket" for="resetYeniSifre2">Yeni Şifre (Tekrar)</label>
+            <input id="resetYeniSifre2" type="password" placeholder="••••••••">
+            <button id="resetKaydetBtn" class="btn" type="button">✅ Şifreyi Güncelle</button>
+          </div>
+
+          <button id="resetGeriBtn" class="btn ikincil" type="button" style="font-size:0.8rem;margin-top:0.55rem;">← Giriş Ekranına Dön</button>
+        </div>
+
+        <div id="yeniSifreAlani" class="otp-kutu gizli">
+          <div style="font-size:2.2rem;margin-bottom:0.35rem;">🔐</div>
+          <h3 style="margin:0 0 0.35rem;">Yeni Şifre Belirle</h3>
+          <p style="font-size:0.82rem;color:var(--mute);margin:0 0 0.75rem;">
+            Doğrulama başarılı. Hesabınız için yeni bir şifre belirleyin.
+          </p>
+          <div style="text-align:left;">
+            <label class="alan-etiket" for="linkYeniSifre">Yeni Şifre (en az 6 karakter)</label>
+            <input id="linkYeniSifre" type="password" placeholder="••••••••">
+            <label class="alan-etiket" for="linkYeniSifre2">Yeni Şifre (Tekrar)</label>
+            <input id="linkYeniSifre2" type="password" placeholder="••••••••">
+          </div>
+          <button id="linkSifreKaydetBtn" class="btn" type="button">✅ Şifremi Güncelle ve Giriş Yap</button>
         </div>
       </div>
     </section>
@@ -735,10 +692,17 @@
             <select id="kategoriFiltre">
               <option value="tumu">📋 Tüm Kategoriler</option>
               <option value="Asfalt">🕳️ Asfalt çukuru</option>
-              <option value="tabela">🛑 Hasarlı tabela</option>
+              <option value="çizgi">〰️ Silik yol çizgisi</option>
+              <option value="tabela">🛑 Tabela / Bariyer</option>
+              <option value="Trafik">🚦 Trafik ışığı</option>
               <option value="Aydınlatma">💡 Aydınlatma</option>
               <option value="rögar">🌊 Su / Rögar</option>
+              <option value="Kaldırım">🧱 Kaldırım bozukluğu</option>
               <option value="engel">🚧 Yol engeli</option>
+              <option value="Yaya">🚶 Yaya geçidi</option>
+              <option value="Kasis">⚠️ Kasis / Tümsek</option>
+              <option value="bitki">🌿 Görüş engeli</option>
+              <option value="Diğer">❓ Diğer</option>
             </select>
           </div>
         </div>
@@ -758,10 +722,17 @@
           <button id="hizliBildirBtn" class="btn" type="button">＋ Kusur Bildir</button>
           <div class="cipler">
             <button type="button" data-tur="Asfalt">Çukur</button>
-            <button type="button" data-tur="tabela">Levha / İşaret</button>
+            <button type="button" data-tur="çizgi">Silik Çizgi</button>
+            <button type="button" data-tur="tabela">Tabela</button>
+            <button type="button" data-tur="Trafik">Trafik Işığı</button>
             <button type="button" data-tur="Aydınlatma">Aydınlatma</button>
             <button type="button" data-tur="rögar">Rögar</button>
+            <button type="button" data-tur="Kaldırım">Kaldırım</button>
             <button type="button" data-tur="engel">Yol Engeli</button>
+            <button type="button" data-tur="Yaya">Yaya Geçidi</button>
+            <button type="button" data-tur="Kasis">Kasis</button>
+            <button type="button" data-tur="bitki">Görüş Engeli</button>
+            <button type="button" data-tur="Diğer">Diğer</button>
           </div>
           <button id="yakinBtn" class="yakin" type="button"><span>⚠️ Açık Kusurlar (<span id="acikSayi">0</span>)</span><span>›</span></button>
         </div>
@@ -769,7 +740,6 @@
 
       <div id="gorBildir" class="kutu bildir-kart gizli">
         <div class="bildir-ust">
-          <div class="bildir-ust-ikon">➕</div>
           <div>
             <h3>Kusur Bildir</h3>
             <p>Konum ve fotoğraf ekleyerek ekiplerin hızlı ulaşmasını sağla.</p>
@@ -783,10 +753,17 @@
           <label class="alan-etiket">Ne Gördün?</label>
           <div class="secim-grid" id="turGrid">
             <button type="button" class="secim-btn aktif" data-val="🕳️ Asfalt çukuru"><i>🕳️</i>Asfalt Çukuru</button>
-            <button type="button" class="secim-btn" data-val="🛑 Hasarlı tabela / bariyer"><i>🛑</i>Hasarlı Tabela</button>
+            <button type="button" class="secim-btn" data-val="〰️ Silik yol çizgisi"><i>〰️</i>Silik Çizgi</button>
+            <button type="button" class="secim-btn" data-val="🛑 Hasarlı tabela / bariyer"><i>🛑</i>Tabela / Bariyer</button>
+            <button type="button" class="secim-btn" data-val="🚦 Trafik ışığı arızası"><i>🚦</i>Trafik Işığı</button>
             <button type="button" class="secim-btn" data-val="💡 Aydınlatma arızası"><i>💡</i>Aydınlatma</button>
             <button type="button" class="secim-btn" data-val="🌊 Su birikintisi / rögar"><i>🌊</i>Su / Rögar</button>
-            <button type="button" class="secim-btn tam" data-val="🚧 Kaldırım / yol engeli">🚧 Kaldırım / Yol Engeli</button>
+            <button type="button" class="secim-btn" data-val="🧱 Kaldırım bozukluğu"><i>🧱</i>Kaldırım</button>
+            <button type="button" class="secim-btn" data-val="🚧 Yol engeli / döküntü"><i>🚧</i>Yol Engeli</button>
+            <button type="button" class="secim-btn" data-val="🚶 Yaya geçidi sorunu"><i>🚶</i>Yaya Geçidi</button>
+            <button type="button" class="secim-btn" data-val="⚠️ Kasis / tümsek hasarı"><i>⚠️</i>Kasis / Tümsek</button>
+            <button type="button" class="secim-btn" data-val="🌿 Görüş kapatan bitki"><i>🌿</i>Görüş Engeli</button>
+            <button type="button" class="secim-btn" data-val="❓ Diğer"><i>❓</i>Diğer</button>
           </div>
 
           <label class="alan-etiket">Aciliyet Durumu</label>
@@ -796,6 +773,9 @@
             <button type="button" class="onem-btn" data-val="🔴 Acil">🔴 Acil</button>
           </div>
 
+          <label class="alan-etiket" for="bNot">Açıklama / Not (İsteğe bağlı)</label>
+          <textarea id="bNot" placeholder="Örn: Sağ şeritte derin çukur var, araç lastiği zarar görebilir..."></textarea>
+
           <label class="alan-etiket">Konum (Balıkesir)</label>
           <div class="konum-satir">
             <button id="gpsBtn" class="btn" type="button">📍 Konumumu Bul</button>
@@ -804,7 +784,7 @@
           </div>
 
           <div class="adres-secici">
-            <label class="alan-etiket" for="bIlce">1. İlçe Seçin</label>
+            <label class="alan-etiket" for="bIlce">1. İlçe Seçin (20 İlçe)</label>
             <select id="bIlce">
               <option value="">-- İlçe Seçin --</option>
               <option value="Altıeylül">Altıeylül</option>
@@ -829,21 +809,25 @@
               <option value="Susurluk">Susurluk</option>
             </select>
 
-            <label class="alan-etiket" for="bMahalle">2. Mahalle</label>
-            <input id="bMahalle" list="mahalleListesi" type="text" placeholder="Örn: Hasan Basri Çantay Mah.">
-            <datalist id="mahalleListesi"></datalist>
+            <div class="oneri-wrap">
+              <label class="alan-etiket" for="bMahalle">2. Mahalle (Tüm Mahalleler Canlı Yüklenir)</label>
+              <input id="bMahalle" type="text" autocomplete="off" placeholder="Önce ilçe seçin, sonra yazın veya listeden seçin...">
+              <div id="mahalleOneriler" class="oneri-liste gizli"></div>
+            </div>
+            <div id="mahalleDurum" class="adres-durum gizli"></div>
 
             <div class="iki-kolon">
-              <div class="cadde-wrap">
+              <div class="oneri-wrap">
                 <label class="alan-etiket" for="bCadde">3. Cadde / Sokak</label>
                 <input id="bCadde" type="text" autocomplete="off" placeholder="Ara veya seç...">
-                <div id="caddeOneriler" class="cadde-oneriler gizli"></div>
+                <div id="caddeOneriler" class="oneri-liste gizli"></div>
               </div>
               <div>
-                <label class="alan-etiket" for="bKapi">4. No / Bina</label>
+                <label class="alan-etiket" for="bKapi">4. No / Bina (Elle Girin)</label>
                 <input id="bKapi" type="text" placeholder="Örn: No: 12">
               </div>
             </div>
+            <div id="caddeDurum" class="adres-durum gizli"></div>
 
             <button id="adrestenHaritaBtn" class="btn ikincil" type="button" style="font-size:0.8rem;padding:0.5rem;">🗺️ Bu Adresi Haritada Göster ve Nokta İşaretle</button>
             <div id="adresOzet" class="adres-ozet gizli"></div>
@@ -860,17 +844,28 @@
             <label for="bFoto" class="foto-sec-btn">
               <span style="font-size:1.45rem;">📷</span>
               <span>Fotoğraf Seç veya Çek</span>
-              <span class="foto-alt">Yükledikten sonra plaka ve yüzleri blurlayabilirsin</span>
+              <span class="foto-alt">🤖 Yapay zeka kategoriyi otomatik seçer · Plaka ve yüzleri blurlayabilirsin</span>
             </label>
             <input id="bFoto" type="file" accept="image/*" class="gizli">
             <div id="fotoOnizlemeKutu" class="foto-onizleme-kutu gizli">
               <canvas id="blurCanvas"></canvas>
+              <div id="aiSonucKutu" class="ai-durum-kutu gizli">
+                <span id="aiSonucMetin">🤖 Fotoğraf analiz ediliyor...</span>
+              </div>
               <div class="blur-araclar">
+                <button id="aiTekrarBtn" class="k-btn" type="button">🤖 AI Analiz Et</button>
                 <button id="blurModBtn" class="k-btn aktif" type="button">🧽 Blurlama Açık</button>
                 <button id="blurSifirlaBtn" class="k-btn" type="button">↩️ Sıfırla</button>
                 <button id="fotoKaldirBtn" class="k-btn" type="button">🗑️ Kaldır</button>
               </div>
               <div class="blur-ipucu">Plaka veya yüzleri gizlemek için fotoğrafın üzerinde parmağınızla sürükleyin.</div>
+              <div class="ai-key-ayar">
+                <button id="aiKeyToggleBtn" class="link" type="button" style="font-size:0.72rem;">⚙️ Gemini AI Anahtarı (Daha hassas tespit için)</button>
+                <div id="aiKeyKutu" class="ai-key-satir gizli">
+                  <input id="geminiKeyInput" type="password" placeholder="AIza... (İsteğe bağlı)">
+                  <button id="aiKeyKaydetBtn" class="k-btn ok" type="button">Kaydet</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -931,9 +926,34 @@
         <button id="cikisBtn2" class="btn tehlike" type="button" style="margin-top:0.35rem;">🚪 Çıkış Yap</button>
       </div>
 
+      <div id="gorAdmin" class="kutu gizli">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.65rem;">
+          <h3 style="margin:0;font-size:1.05rem;font-weight:900;">👑 Admin Paneli</h3>
+          <span class="admin-rozet">Yönetici</span>
+        </div>
+        <p style="font-size:0.8rem;color:var(--mute);margin:0 0 0.75rem;">
+          Buraya eklediğin Gmail / e-posta adresleri <b>Yetkili Girişi</b> yapabilir ve tüm yetkili haklarına sahip olur (inceleme, çözüldü, yanıt, silme, WhatsApp/SMS).
+        </p>
+
+        <div style="background:rgba(124, 58, 237, .06);border:1px solid rgba(124, 58, 237, .25);border-radius:14px;padding:0.75rem;margin-bottom:0.85rem;">
+          <label class="alan-etiket" for="adminYetkiliMail">Yetkili E-posta / Gmail Adresi</label>
+          <input id="adminYetkiliMail" type="email" placeholder="ornek.yetkili@gmail.com">
+          <label class="alan-etiket" for="adminYetkiliNot">Kurum / İsim Notu (İsteğe bağlı)</label>
+          <input id="adminYetkiliNot" type="text" placeholder="Örn: Altıeylül Fen İşleri - Ahmet Bey">
+          <button id="adminYetkiliEkleBtn" class="btn admin-btn" type="button" style="margin-top:0.15rem;">＋ Yetkili Olarak Ekle</button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem;">
+          <h4 style="margin:0;font-size:0.9rem;">Kayıtlı Yetkili E-postalar (<span id="adminYetkiliSayi">0</span>)</h4>
+          <button id="adminYenileBtn" class="k-btn" type="button">🔄 Yenile</button>
+        </div>
+        <div id="adminDepoBilgi" style="font-size:0.72rem;color:var(--mute);margin-bottom:0.55rem;"></div>
+        <div id="adminYetkiliListe"></div>
+      </div>
+
       <div id="gorBildirimler" class="kutu gizli">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.7rem;">
-          <h3 style="margin:0;font-size:1rem;font-weight:900;">🔔 Bildirimler & Güncellemeler</h3>
+          <h3 style="margin:0;font-size:1rem;font-weight:900;">🔔 Bildirimler &amp; Güncellemeler</h3>
           <button id="notifOkunduBtn" class="k-btn" type="button">✓ Tümünü Okundu Say</button>
         </div>
         <div id="notifListe"></div>
@@ -946,6 +966,7 @@
     <button id="navAkis" type="button"><i>👥</i>Topluluk</button>
     <button id="navBildir" type="button"><i>➕</i>Bildir</button>
     <button id="navBildirimler" type="button"><i>🔔</i><span>Duyurular<span id="notifRozet" class="bildirim-rozet gizli">0</span></span></button>
+    <button id="navAdmin" type="button" class="gizli"><i>👑</i>Admin</button>
     <button id="navAyar" type="button"><i>👤</i>Profil</button>
     <button id="navCikis" type="button">🚪</button>
   </nav>
@@ -960,8 +981,9 @@
   <script>
     const SUPABASE_URL = 'https://qcsxnjvnlswwvwccfdng.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_XaQ-tv_Y82Tg0wZj7CTbNw_smXsziTi';
-    const YETKILI_EMAIL = 'smartibhakki@gmail.com';
+    const ADMIN_EMAIL = 'smartibhakki@gmail.com';
 
+    // İnternet / Overpass gecikirse anında gösterilecek yedek mahalle listesi
     const BALIKESIR_MAHALLELER = {
       'Altıeylül': ['1. Gündoğan Mah.', '2. Gündoğan Mah.', 'Altıeylül Mah.', 'Ayşebacı Mah.', 'Bahçelievler Mah.', 'Dinkçiler Mah.', 'Gaziosmanpaşa Mah.', 'Gümüşçeşme Mah.', 'Gündoğan Mah.', 'Hasan Basri Çantay Mah.', 'Kasaplar Mah.', 'Kızpınar Mah.', 'Köylüköyü Mah.', 'Paşaköy Mah.', 'Plevne Mah.', 'Sütlüce Mah.', 'Yakupköy Mah.', 'Yıldız Mah.'],
       'Karesi': ['1. Sakarya Mah.', '2. Sakarya Mah.', 'Adnan Menderes Mah.', 'Akpınar Mah.', 'Ali Hikmet Paşa Mah.', 'Atatürk Mah.', 'Dumlupınar Mah.', 'Ege Mah.', 'Eski Kuyumcular Mah.', 'Hacı İsmail Mah.', 'Hisariçi Mah.', 'Karesi Mah.', 'Kayabey Mah.', 'Kuvayi Milliye Mah.', 'Maltepe Mah.', 'Mirzabey Mah.', 'Oruçgazi Mah.', 'Paşaalanı Mah.', 'Şamlı Mah.', 'Toygar Mah.', 'Yıldırım Mah.'],
@@ -994,9 +1016,16 @@
 
     const $ = id => document.getElementById(id);
     const el = (t, txt) => { const n = document.createElement(t); if (txt !== undefined) n.textContent = txt; return n; };
+    const sbHazir = () => {
+      if (!sb) { toast('⚠️ Supabase bağlantısı kurulamadı. İnternetinizi kontrol edin.'); return false; }
+      return true;
+    };
 
     let kullanici = null;
     let yetkili = false;
+    let admin = false;
+    let yetkiliListesi = [];
+    let yetkiliTabloHazir = true;
     let kayitlar = [];
     let capSonuc = 0;
     let seciliGps = '';
@@ -1011,8 +1040,23 @@
     let bekleyenTelefon = '';
     let haritaAraTimer = null;
     let caddeAraTimer = null;
+    let tumMahalleler = [];
     let tumCaddeler = [];
+    const mahalleCache = {};
+    const caddeCache = {};
     const begenilenSet = new Set(JSON.parse(localStorage.getItem('yb_begen') || '[]'));
+
+    if (localStorage.getItem('yb_tema') === 'dark') {
+      document.body.classList.add('dark-mode');
+      if ($('temaBtn')) $('temaBtn').textContent = '☀️';
+    }
+
+    function akisSekmeSenkron() {
+      const s = $('sirala')?.value || 'yeni';
+      document.querySelectorAll('.akis-sekme button').forEach(b => {
+        b.classList.toggle('aktif', b.dataset.sira === s);
+      });
+    }
 
     function bildirimleriHesapla() {
       const uid = kullanici?.id;
@@ -1118,20 +1162,118 @@
       toast.t = setTimeout(() => t.classList.remove('goster'), 2400);
     }
 
+    function durumYazi(id, metin) {
+      const d = $(id);
+      if (!d) return;
+      if (!metin) {
+        d.textContent = '';
+        d.classList.add('gizli');
+      } else {
+        d.textContent = metin;
+        d.classList.remove('gizli');
+      }
+    }
+
+    function mahalleOnerileriniCiz(filtre = '') {
+      const kutu = $('mahalleOneriler');
+      if (!kutu) return;
+      if (!tumMahalleler.length) {
+        kutu.classList.add('gizli');
+        kutu.innerHTML = '';
+        return;
+      }
+      const q = filtre.trim().toLocaleLowerCase('tr');
+      const eslesen = q ? tumMahalleler.filter(ad => ad.toLocaleLowerCase('tr').includes(q)) : tumMahalleler;
+      if (!eslesen.length) {
+        kutu.classList.add('gizli');
+        kutu.innerHTML = '';
+        return;
+      }
+      kutu.innerHTML = '';
+      eslesen.forEach(ad => {
+        const item = document.createElement('div');
+        item.className = 'oneri-item';
+        item.textContent = ad;
+        item.onclick = () => {
+          if ($('bMahalle')) $('bMahalle').value = ad;
+          kutu.classList.add('gizli');
+          if ($('bCadde')) $('bCadde').value = '';
+          tumCaddeler = [];
+          caddeOnerileriniCiz('');
+          adresBirlestir();
+          caddeListesiGetir();
+          adrestenHaritaBul();
+        };
+        kutu.appendChild(item);
+      });
+      kutu.classList.remove('gizli');
+    }
+
+    async function mahalleListesiCanliGetir(ilce) {
+      if (!ilce) {
+        tumMahalleler = [];
+        mahalleOnerileriniCiz('');
+        durumYazi('mahalleDurum', '');
+        return;
+      }
+
+      if (mahalleCache[ilce]) {
+        tumMahalleler = mahalleCache[ilce];
+        durumYazi('mahalleDurum', `🏘️ ${ilce}: ${tumMahalleler.length} mahalle hazır`);
+        if (document.activeElement === $('bMahalle')) mahalleOnerileriniCiz($('bMahalle')?.value || '');
+        return;
+      }
+
+      // Önce yedek listeyi anında göster
+      tumMahalleler = [...(BALIKESIR_MAHALLELER[ilce] || [])].sort((a, b) => a.localeCompare(b, 'tr'));
+      durumYazi('mahalleDurum', `⏳ ${ilce} için tüm mahalleler canlı yükleniyor...`);
+
+      try {
+        const sorgu = `[out:json][timeout:25];
+          area["name"="Balıkesir"]["admin_level"="4"]->.il;
+          area["name"="${ilce}"]["admin_level"="6"](area.il)->.ilce;
+          (
+            relation["boundary"="administrative"]["admin_level"~"8|9|10"](area.ilce);
+            node["place"~"neighbourhood|suburb|quarter|village|hamlet"](area.ilce);
+            way["place"~"neighbourhood|suburb|quarter|village"](area.ilce);
+          );
+          out tags;`;
+
+        const res = await fetch('https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(sorgu));
+        const data = await res.json();
+        const ham = (data.elements || [])
+          .map(x => x.tags && x.tags.name)
+          .filter(Boolean)
+          .map(ad => ad.replace(/\s+Mahallesi$/i, ' Mah.').trim());
+
+        const birlesik = [...new Set([...ham, ...(BALIKESIR_MAHALLELER[ilce] || [])])]
+          .sort((a, b) => a.localeCompare(b, 'tr'));
+
+        if (birlesik.length) {
+          mahalleCache[ilce] = birlesik;
+          if ($('bIlce')?.value === ilce) {
+            tumMahalleler = birlesik;
+            durumYazi('mahalleDurum', `✅ ${ilce}: ${tumMahalleler.length} mahalle yüklendi`);
+            if (document.activeElement === $('bMahalle')) mahalleOnerileriniCiz($('bMahalle')?.value || '');
+          }
+        }
+      } catch (e) {
+        if ($('bIlce')?.value === ilce) {
+          durumYazi('mahalleDurum', `ℹ️ Canlı liste alınamadı (${tumMahalleler.length} hazır mahalle gösteriliyor, elle de yazabilirsiniz).`);
+        }
+      }
+    }
+
     function mahalleListesiGuncelle() {
       const ilce = $('bIlce')?.value || '';
-      const datalist = $('mahalleListesi');
-      if (!datalist) return;
-      datalist.innerHTML = '';
-      const optList = BALIKESIR_MAHALLELER[ilce] || [];
-      optList.forEach(m => {
-        const opt = document.createElement('option');
-        opt.value = m;
-        datalist.appendChild(opt);
-      });
+      if ($('bMahalle')) $('bMahalle').value = '';
+      if ($('bCadde')) $('bCadde').value = '';
       tumCaddeler = [];
       caddeOnerileriniCiz('');
+      durumYazi('caddeDurum', '');
       adresBirlestir();
+      mahalleListesiCanliGetir(ilce);
+      if (ilce) haritaOtomatikPlanla(true);
     }
 
     function caddeOnerileriniCiz(filtre = '') {
@@ -1152,7 +1294,7 @@
       kutu.innerHTML = '';
       eslesen.forEach(ad => {
         const item = document.createElement('div');
-        item.className = 'cadde-oneri-item';
+        item.className = 'oneri-item';
         item.textContent = ad;
         item.onclick = () => {
           if ($('bCadde')) $('bCadde').value = ad;
@@ -1168,30 +1310,53 @@
     async function caddeListesiGetir() {
       const ilce = ($('bIlce')?.value || '').trim();
       const mahalle = ($('bMahalle')?.value || '').trim();
-      if (!ilce || mahalle.length < 3) return;
+      if (!ilce || mahalle.length < 2) return;
+
+      const cacheKey = `${ilce}|${mahalle.toLocaleLowerCase('tr')}`;
+      if (caddeCache[cacheKey]) {
+        tumCaddeler = caddeCache[cacheKey];
+        durumYazi('caddeDurum', `🛣️ ${mahalle}: ${tumCaddeler.length} cadde/sokak hazır`);
+        if (document.activeElement === $('bCadde')) caddeOnerileriniCiz($('bCadde')?.value || '');
+        return;
+      }
 
       const nMah = mahalle.replace(/\bMah\.?\b/gi, 'Mahallesi').trim();
       const sorgu = `${nMah}, ${ilce}, Balıkesir, Türkiye`;
+      durumYazi('caddeDurum', `⏳ ${mahalle} sokakları yükleniyor...`);
 
       try {
+        // Önce mahalle sınır poligonu üzerinden tüm sokakları dene, bulunamazsa merkez + yarıçap kullan
         const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=tr&limit=1&q=${encodeURIComponent(sorgu)}`);
         const arr = await res.json();
-        if (!Array.isArray(arr) || !arr.length) return;
+        if (!Array.isArray(arr) || !arr.length) {
+          durumYazi('caddeDurum', 'ℹ️ Mahalle konumu bulunamadı, sokağı elle yazabilirsiniz.');
+          return;
+        }
         const lat = parseFloat(arr[0].lat);
         const lon = parseFloat(arr[0].lon);
 
-        const overpassQuery = `[out:json][timeout:15];way(around:1800,${lat},${lon})["highway"]["name"];out tags;`;
+        const overpassQuery = `[out:json][timeout:25];way(around:2000,${lat},${lon})["highway"]["name"];out tags;`;
         const ovRes = await fetch('https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(overpassQuery));
         const ovData = await ovRes.json();
 
-        tumCaddeler = [...new Set((ovData.elements || []).map(el => el.tags && el.tags.name).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
-        if (tumCaddeler.length) {
-          toast(`🛣️ ${tumCaddeler.length} cadde/sokak yüklendi!`);
-          if (document.activeElement === $('bCadde')) {
-            caddeOnerileriniCiz($('bCadde')?.value || '');
+        const liste = [...new Set((ovData.elements || []).map(x => x.tags && x.tags.name).filter(Boolean))]
+          .sort((a, b) => a.localeCompare(b, 'tr'));
+
+        caddeCache[cacheKey] = liste;
+        if (($('bIlce')?.value || '').trim() === ilce && ($('bMahalle')?.value || '').trim() === mahalle) {
+          tumCaddeler = liste;
+          if (tumCaddeler.length) {
+            durumYazi('caddeDurum', `✅ ${tumCaddeler.length} cadde/sokak yüklendi (Kapı numarasını elle yazın)`);
+            if (document.activeElement === $('bCadde')) {
+              caddeOnerileriniCiz($('bCadde')?.value || '');
+            }
+          } else {
+            durumYazi('caddeDurum', 'ℹ️ Bu bölge için kayıtlı sokak adı bulunamadı, elle yazabilirsiniz.');
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        durumYazi('caddeDurum', 'ℹ️ Sokaklar alınamadı, cadde/sokak adını elle yazabilirsiniz.');
+      }
     }
 
     function caddeOtomatikPlanla() {
@@ -1299,50 +1464,47 @@
       };
 
       if ($('gpsBilgi')) $('gpsBilgi').textContent = '🗺️ Adres haritada aranıyor...';
-      toast('🗺️ Harita açılıyor...');
-
       secimHaritaHazirla(39.6484, 27.8826, 13);
-      $('secimHaritaWrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
       try {
-        // 1. Aşama: Cadde + No + Mahalle + İlçe
         let sonuc = null;
         if (nCadde && nKapi) {
           sonuc = await araNominatim([`${nCadde} ${nKapi}`, nMahalle, nIlce, 'Balıkesir', 'Türkiye'].filter(Boolean).join(', '));
         }
-        // 2. Aşama: Cadde + Mahalle + İlçe
         if (!sonuc && nCadde) {
           sonuc = await araNominatim([nCadde, nMahalle, nIlce, 'Balıkesir', 'Türkiye'].filter(Boolean).join(', '));
         }
-        // 3. Aşama: Mahalle olmadan direkt Cadde + İlçe (OSM mahalle sınırı uyuşmazlığını aşar)
         if (!sonuc && nCadde) {
           sonuc = await araNominatim([nCadde, nIlce, 'Balıkesir', 'Türkiye'].filter(Boolean).join(', '));
         }
-        // 4. Aşama: Son çare sadece Mahalle + İlçe
         if (!sonuc && nMahalle) {
           sonuc = await araNominatim([nMahalle, nIlce, 'Balıkesir', 'Türkiye'].filter(Boolean).join(', '));
+        }
+        if (!sonuc && nIlce) {
+          sonuc = await araNominatim([nIlce, 'Balıkesir', 'Türkiye'].join(', '));
         }
 
         if (sonuc) {
           const lat = parseFloat(sonuc.lat);
           const lng = parseFloat(sonuc.lon);
-          const zoom = nCadde ? 17 : (nMahalle ? 15 : 13);
-          secimHaritaHazirla(lat, lng, zoom, true);
-          if ($('gpsBilgi')) $('gpsBilgi').textContent = '👆 Kırmızı nokta kondu. İsterseniz başka yere dokunup taşıyın.';
+          const zoom = nCadde ? 17 : (nMahalle ? 15 : 12);
+          secimHaritaHazirla(lat, lng, zoom, Boolean(nCadde || nMahalle));
+          if ($('gpsBilgi')) $('gpsBilgi').textContent = '👆 Konum gösterildi. Hasar noktasına dokunup işaretleyebilirsiniz.';
         } else {
-          if ($('gpsBilgi')) $('gpsBilgi').textContent = '⚠️ Tam sokak bulunamadı, haritadan elle işaretleyebilirsiniz.';
+          if ($('gpsBilgi')) $('gpsBilgi').textContent = '⚠️ Tam konum bulunamadı, haritadan elle işaretleyebilirsiniz.';
         }
       } catch {
         if ($('gpsBilgi')) $('gpsBilgi').textContent = '⚠️ Haritadan elle nokta işaretleyebilirsiniz.';
       }
     }
 
-    function haritaOtomatikPlanla() {
+    function haritaOtomatikPlanla(ilceZorla = false) {
       clearTimeout(haritaAraTimer);
+      const ilce = ($('bIlce')?.value || '').trim();
       const cadde = ($('bCadde')?.value || '').trim();
       const mahalle = ($('bMahalle')?.value || '').trim();
-      if (cadde.length >= 3 || mahalle.length >= 4) {
-        haritaAraTimer = setTimeout(adrestenHaritaBul, 900);
+      if ((ilceZorla && ilce) || cadde.length >= 3 || mahalle.length >= 4) {
+        haritaAraTimer = setTimeout(adrestenHaritaBul, ilceZorla ? 350 : 900);
       }
     }
 
@@ -1415,7 +1577,13 @@
           const mk = L.circleMarker([parts[0], parts[1]], {
             radius: 8, color: '#fff', weight: 2, fillColor: renk, fillOpacity: 0.9
           }).addTo(map);
-          mk.bindPopup(`<b>${k.tur}</b><br>${k.yer || ''}<br><small>${k.durum || 'Bekliyor'}</small>`);
+
+          const popupDiv = document.createElement('div');
+          popupDiv.append(el('b', k.tur || 'Yol kusuru'));
+          if (k.yer) { popupDiv.append(document.createElement('br'), document.createTextNode(k.yer)); }
+          popupDiv.append(document.createElement('br'), el('small', k.durum || 'Bekliyor'));
+          mk.bindPopup(popupDiv);
+
           markers.push(mk);
         });
         map.invalidateSize();
@@ -1423,12 +1591,14 @@
     }
 
     function gorunumAc(id) {
-      ['gorAkis', 'gorHarita', 'gorBildir', 'gorBildirimler', 'gorAyar'].forEach(g => $(g)?.classList.toggle('gizli', g !== id));
-      const eslesme = { gorAkis: 'navAkis', gorHarita: 'navHarita', gorBildir: 'navBildir', gorBildirimler: 'navBildirimler', gorAyar: 'navAyar' };
+      if (id === 'gorAdmin' && !admin) id = 'gorHarita';
+      ['gorAkis', 'gorHarita', 'gorBildir', 'gorBildirimler', 'gorAdmin', 'gorAyar'].forEach(g => $(g)?.classList.toggle('gizli', g !== id));
+      const eslesme = { gorAkis: 'navAkis', gorHarita: 'navHarita', gorBildir: 'navBildir', gorBildirimler: 'navBildirimler', gorAdmin: 'navAdmin', gorAyar: 'navAyar' };
       Object.values(eslesme).forEach(n => $(n)?.classList.remove('aktif'));
       if (eslesme[id]) $(eslesme[id])?.classList.add('aktif');
       if (id === 'gorHarita') haritaCiz();
       if (id === 'gorBildirimler') bildirimleriCiz();
+      if (id === 'gorAdmin') { yetkiliListesiYukle().then(adminYetkiliCiz); }
       if (id === 'gorAyar') ayarGuncelle();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1464,13 +1634,13 @@
 
         if ($('bIlce') && ilceAday) {
           const opt = [...$('bIlce').options].find(o => o.value && ilceAday.toLowerCase().includes(o.value.toLowerCase()));
-          if (opt) { $('bIlce').value = opt.value; mahalleListesiGuncelle(); }
+          if (opt) { $('bIlce').value = opt.value; mahalleListesiCanliGetir(opt.value); }
         }
         if ($('bMahalle') && mahAday) $('bMahalle').value = mahAday;
         if ($('bCadde') && cadAday) $('bCadde').value = cadAday;
         if ($('bKapi') && kapiAday) $('bKapi').value = 'No: ' + kapiAday;
         adresBirlestir();
-        secimHaritaHazirla(lat, lng, 16);
+        secimHaritaHazirla(lat, lng, 16, true);
 
         if ($('gpsBilgi')) $('gpsBilgi').textContent = `📍 Konum bulundu: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
         toast('📍 Adres otomatik dolduruldu!');
@@ -1479,33 +1649,22 @@
       }
     }
 
-    function fotoKategoriTahmin(img, dosyaAdi) {
-      const ad = (dosyaAdi || '').toLowerCase();
-      let tur = '';
-      let onem = '';
-      if (/lamba|isik|ışık|aydin|aydın|direk|gece|karanlik/.test(ad)) { tur = '💡 Aydınlatma arızası'; onem = '🟠 Orta'; }
-      else if (/su|rogar|rögar|baskın|baskin|göl|gol|mazgal/.test(ad)) { tur = '🌊 Su birikintisi / rögar'; onem = '🔴 Acil'; }
-      else if (/tabela|levha|bariyer|refuj|refüj/.test(ad)) { tur = '🛑 Hasarlı tabela / bariyer'; onem = '🟠 Orta'; }
-      else if (/kaldirim|kaldırım|engel|tas|taş|yaya/.test(ad)) { tur = '🚧 Kaldırım / yol engeli'; onem = '🟠 Orta'; }
-      else if (/cukur|çukur|asfalt|yol|yarik|yarık/.test(ad)) { tur = '🕳️ Asfalt çukuru'; onem = '🔴 Acil'; }
+    const AI_KATEGORILER = [
+      '🕳️ Asfalt çukuru',
+      '〰️ Silik yol çizgisi',
+      '🛑 Hasarlı tabela / bariyer',
+      '🚦 Trafik ışığı arızası',
+      '💡 Aydınlatma arızası',
+      '🌊 Su birikintisi / rögar',
+      '🧱 Kaldırım bozukluğu',
+      '🚧 Yol engeli / döküntü',
+      '🚶 Yaya geçidi sorunu',
+      '⚠️ Kasis / tümsek hasarı',
+      '🌿 Görüş kapatan bitki',
+      '❓ Diğer'
+    ];
 
-      if (!tur && blurCanvas && bCtx) {
-        try {
-          const w = Math.min(80, blurCanvas.width), h = Math.min(80, blurCanvas.height);
-          const tmp = document.createElement('canvas');
-          tmp.width = w; tmp.height = h;
-          const tctx = tmp.getContext('2d');
-          tctx.drawImage(img, 0, 0, w, h);
-          const data = tctx.getImageData(0, 0, w, h).data;
-          let rTop = 0, gTop = 0, bTop = 0, cnt = 0;
-          for (let i = 0; i < data.length; i += 4) {
-            rTop += data[i]; gTop += data[i + 1]; bTop += data[i + 2]; cnt++;
-          }
-          const parlaklik = ((rTop / cnt) + (gTop / cnt) + (bTop / cnt)) / 3;
-          if (parlaklik < 70) { tur = '💡 Aydınlatma arızası'; onem = '🟠 Orta'; }
-        } catch (e) {}
-      }
-
+    function kategoriSec(tur, onem = '') {
       if (tur && $('bTur')) {
         $('bTur').value = tur;
         document.querySelectorAll('#turGrid .secim-btn').forEach(b => b.classList.toggle('aktif', b.dataset.val === tur));
@@ -1514,7 +1673,132 @@
         $('bOnem').value = onem;
         document.querySelectorAll('#onemGrid .onem-btn').forEach(b => b.classList.toggle('aktif', b.dataset.val === onem));
       }
-      if (tur) toast(`🤖 Otomatik seçildi: ${tur}`);
+    }
+
+    function aiDurumGoster(tip, metin) {
+      const kutu = $('aiSonucKutu');
+      const yazi = $('aiSonucMetin');
+      if (!kutu || !yazi) return;
+      kutu.className = 'ai-durum-kutu ' + (tip || '');
+      yazi.textContent = metin;
+      kutu.classList.remove('gizli');
+    }
+
+    function yerelFotoAnaliz(img, dosyaAdi) {
+      const ad = (dosyaAdi || '').toLowerCase();
+      if (/silik|cizgi|çizgi|serit|şerit|boyas/.test(ad)) return { tur: '〰️ Silik yol çizgisi', onem: '🟠 Orta', sebep: 'dosya ipucu' };
+      if (/yaya|gecit|geçit|zebra/.test(ad)) return { tur: '🚶 Yaya geçidi sorunu', onem: '🟠 Orta', sebep: 'dosya ipucu' };
+      if (/trafik|sinyal|kirmizi|kırmızı/.test(ad)) return { tur: '🚦 Trafik ışığı arızası', onem: '🔴 Acil', sebep: 'dosya ipucu' };
+      if (/lamba|isik|ışık|aydin|aydın|direk|gece|karanlik/.test(ad)) return { tur: '💡 Aydınlatma arızası', onem: '🟠 Orta', sebep: 'dosya ipucu' };
+      if (/kasis|tumsek|tümsek|set/.test(ad)) return { tur: '⚠️ Kasis / tümsek hasarı', onem: '🟠 Orta', sebep: 'dosya ipucu' };
+      if (/bitki|agac|ağaç|dal|ot|calilik|çalılık|gorus|görüş/.test(ad)) return { tur: '🌿 Görüş kapatan bitki', onem: '🟠 Orta', sebep: 'dosya ipucu' };
+      if (/su|rogar|rögar|baskın|baskin|göl|gol|mazgal|sel|kanal/.test(ad)) return { tur: '🌊 Su birikintisi / rögar', onem: '🔴 Acil', sebep: 'dosya ipucu' };
+      if (/tabela|levha|bariyer|refuj|refüj|duba/.test(ad)) return { tur: '🛑 Hasarlı tabela / bariyer', onem: '🟠 Orta', sebep: 'dosya ipucu' };
+      if (/kaldirim|kaldırım|parke|bordur|bordür/.test(ad)) return { tur: '🧱 Kaldırım bozukluğu', onem: '🟠 Orta', sebep: 'dosya ipucu' };
+      if (/engel|moloz|dokuntu|döküntü|tas|taş|yigin|yığın/.test(ad)) return { tur: '🚧 Yol engeli / döküntü', onem: '🟠 Orta', sebep: 'dosya ipucu' };
+      if (/cukur|çukur|asfalt|yarik|yarık|catlak|çatlak|bozuk/.test(ad)) return { tur: '🕳️ Asfalt çukuru', onem: '🔴 Acil', sebep: 'dosya ipucu' };
+
+      try {
+        const w = 96, h = 96;
+        const tmp = document.createElement('canvas');
+        tmp.width = w; tmp.height = h;
+        const tctx = tmp.getContext('2d');
+        tctx.drawImage(img, 0, 0, w, h);
+        const data = tctx.getImageData(0, 0, w, h).data;
+        let toplam = 0, karanlik = 0, maviSu = 0, kirmizi = 0, turuncuSari = 0, yesil = 0, griAsfalt = 0, acikGri = 0;
+        const n = w * h;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const parlak = (r + g + b) / 3;
+          toplam += parlak;
+          if (parlak < 55) karanlik++;
+          if (b > r + 18 && b > g + 5 && parlak > 55) maviSu++;
+          if (r > g + 45 && r > b + 45 && r > 120) kirmizi++;
+          if (r > 150 && g > 100 && b < 90) turuncuSari++;
+          if (g > r + 18 && g > b + 15 && parlak > 45) yesil++;
+          if (Math.abs(r - g) < 16 && Math.abs(g - b) < 16 && parlak >= 55 && parlak <= 145) griAsfalt++;
+          if (Math.abs(r - g) < 18 && Math.abs(g - b) < 18 && parlak >= 165 && parlak <= 235) acikGri++;
+        }
+        const ort = toplam / n;
+        const karanlikOran = karanlik / n;
+        const maviOran = maviSu / n;
+        const kirmiziOran = kirmizi / n;
+        const turuncuOran = turuncuSari / n;
+        const yesilOran = yesil / n;
+        const griOran = griAsfalt / n;
+        const acikOran = acikGri / n;
+
+        if (ort < 68 || karanlikOran > 0.55) return { tur: '💡 Aydınlatma arızası', onem: '🟠 Orta', sebep: 'gece/karanlık görüntü' };
+        if (yesilOran > 0.25) return { tur: '🌿 Görüş kapatan bitki', onem: '🟠 Orta', sebep: 'yoğun bitki örtüsü' };
+        if (maviOran > 0.14) return { tur: '🌊 Su birikintisi / rögar', onem: '🔴 Acil', sebep: 'su/yansıma tonları' };
+        if (kirmiziOran > 0.06 || turuncuOran > 0.12) return { tur: '🛑 Hasarlı tabela / bariyer', onem: '🟠 Orta', sebep: 'uyarı işareti renkleri' };
+        if (griOran > 0.35 && acikOran > 0.08 && karanlikOran < 0.08) return { tur: '〰️ Silik yol çizgisi', onem: '🟠 Orta', sebep: 'asfalt üzerinde açık renkli çizgi izi' };
+        if (griOran > 0.48 && karanlikOran > 0.06) return { tur: '🕳️ Asfalt çukuru', onem: '🔴 Acil', sebep: 'asfalt ve koyu çukur kontrastı' };
+        if (griOran > 0.35) return { tur: '🧱 Kaldırım bozukluğu', onem: '🟠 Orta', sebep: 'yol/kaldırım dokusu' };
+      } catch (e) {}
+      return { tur: '❓ Diğer', onem: '🟠 Orta', sebep: 'genel görünüm' };
+    }
+
+    async function fotoKategoriTahmin(img, dosyaAdi = '') {
+      if (!img) return;
+      const geminiKey = (localStorage.getItem('yb_gemini_key') || '').trim();
+
+      if (geminiKey && blurCanvas) {
+        aiDurumGoster('yukleniyor', '🤖 Gemini AI fotoğrafı analiz ediyor...');
+        try {
+          const base64 = blurCanvas.toDataURL('image/jpeg', 0.72).split(',')[1];
+          const prompt = `Sen bir yol kusuru tespit asistanısın. Bu fotoğrafı incele ve sadece aşağıdaki JSON formatında cevap ver (başka hiçbir yazı ekleme):
+{"tur": "<seceneklerden tam biri>", "onem": "<🔵 Düşük | 🟠 Orta | 🔴 Acil>", "aciklama": "<kısa 4-6 kelimelik Türkçe özet>"}
+Seçenekler:
+- 🕳️ Asfalt çukuru
+- 〰️ Silik yol çizgisi
+- 🛑 Hasarlı tabela / bariyer
+- 🚦 Trafik ışığı arızası
+- 💡 Aydınlatma arızası
+- 🌊 Su birikintisi / rögar
+- 🧱 Kaldırım bozukluğu
+- 🚧 Yol engeli / döküntü
+- 🚶 Yaya geçidi sorunu
+- ⚠️ Kasis / tümsek hasarı
+- 🌿 Görüş kapatan bitki
+- ❓ Diğer`;
+
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inline_data: { mime_type: 'image/jpeg', data: base64 } }
+                ]
+              }]
+            })
+          });
+          if (!res.ok) throw new Error('API yanıt vermedi (' + res.status + ')');
+          const d = await res.json();
+          const ham = d?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const jsonEslesme = ham.match(/\{[\s\S]*\}/);
+          if (jsonEslesme) {
+            const parsed = JSON.parse(jsonEslesme[0]);
+            const secilenTur = AI_KATEGORILER.includes(parsed.tur) ? parsed.tur : '❓ Diğer';
+            const secilenOnem = ['🔵 Düşük', '🟠 Orta', '🔴 Acil'].includes(parsed.onem) ? parsed.onem : '🟠 Orta';
+            kategoriSec(secilenTur, secilenOnem);
+            const ozet = parsed.aciklama ? ` (${parsed.aciklama})` : '';
+            aiDurumGoster('basari', `🤖 Gemini AI seçti: ${secilenTur}${ozet}`);
+            toast(`🤖 AI seçti: ${secilenTur}`);
+            return;
+          }
+        } catch (err) {
+          console.warn('Gemini AI analiz hatası:', err);
+        }
+      }
+
+      const sonuc = yerelFotoAnaliz(img, dosyaAdi);
+      kategoriSec(sonuc.tur, sonuc.onem);
+      aiDurumGoster('basari', `🤖 AI Önerisi: ${sonuc.tur} (${sonuc.sebep})`);
+      toast(`🤖 AI seçti: ${sonuc.tur}`);
     }
 
     async function yukle() {
@@ -1629,6 +1913,7 @@
 
         const begenildiMi = begenilenSet.has(String(k.id));
         btn((begenildiMi ? '✓ ' : '👍 ') + 'Ben de gördüm (' + (k.destek || 0) + ')', async () => {
+          if (!sbHazir()) return;
           const key = String(k.id);
           const { data, error } = await sb.rpc('gordum', { bid: key });
           if (error) return toast('⚠️ ' + error.message);
@@ -1638,11 +1923,13 @@
 
         if (yetkili) {
           btn('🔍 İncelemeye al', async () => {
+            if (!sbHazir()) return;
             const { error } = await sb.from('bildirimler').update({ durum: 'İnceleniyor', bitti: false }).eq('id', k.id);
             if (error) return toast('⚠️ ' + error.message);
             k.durum = 'İnceleniyor'; k.bitti = 0; ciz(); toast('🔍 İncelemeye alındı');
           });
           btn(k.bitti ? '↩️ Yeniden aç' : '✅ Çözüldü yap', async () => {
+            if (!sbHazir()) return;
             const c = !k.bitti;
             const yeniDurum = c ? 'Çözüldü' : 'Bekliyor';
             const { error } = await sb.from('bildirimler').update({ bitti: c, durum: yeniDurum }).eq('id', k.id);
@@ -1687,6 +1974,7 @@
         const sahibiMi = Boolean(kullanici?.id && k.kullanici === kullanici.id);
         if (yetkili || sahibiMi) {
           btn('🗑️ Sil', async () => {
+            if (!sbHazir()) return;
             if (!confirm('Bu bildirimi silmek istediğinize emin misiniz?')) return;
             const { error } = await sb.from('bildirimler').delete().eq('id', k.id);
             if (error) return toast('⚠️ Silinemedi: ' + error.message);
@@ -1706,6 +1994,7 @@
           const yntInput = el('input'); yntInput.type = 'text'; yntInput.placeholder = '🏛️ Yetkili yanıtı / notu yaz...'; yntInput.value = k.yanit || '';
           const yntBtn = el('button', 'Kaydet'); yntBtn.type = 'button'; yntBtn.style.background = '#0f172a';
           const yanitKaydet = async () => {
+            if (!sbHazir()) return;
             const yeniYanit = yntInput.value.trim();
             const { error } = await sb.from('bildirimler').update({ yanit: yeniYanit }).eq('id', k.id);
             if (error) return toast('⚠️ Yanıt kaydedilemedi: ' + error.message);
@@ -1730,6 +2019,7 @@
         const yaz = el('input'); yaz.type = 'text'; yaz.placeholder = '💬 Yorum yaz...';
         const yBtn = el('button', 'Gönder'); yBtn.type = 'button';
         const yorumGonder = async () => {
+          if (!sbHazir()) return;
           const metin = yaz.value.trim();
           if (!metin) return;
           const yeni = { ad: (yetkili ? '🏛️ Yetkili' : (kullanici?.user_metadata?.ad || kullanici?.email?.split('@')[0] || 'Üye')), metin, z: Date.now() };
@@ -1752,52 +2042,173 @@
       });
     }
 
-    function oturumAc(user, yetkiliGiris = false) {
+    function yerelYetkiliAl() {
+      try {
+        const arr = JSON.parse(localStorage.getItem('yb_yetkililer') || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+
+    function yerelYetkiliKaydet(arr) {
+      localStorage.setItem('yb_yetkililer', JSON.stringify(arr));
+    }
+
+    async function yetkiliListesiYukle() {
+      if (sb) {
+        try {
+          const { data, error } = await sb.from('yetkililer').select('*').order('created_at', { ascending: false });
+          if (!error && Array.isArray(data)) {
+            yetkiliTabloHazir = true;
+            yetkiliListesi = data.map(r => ({
+              id: r.id,
+              email: String(r.email || '').trim().toLowerCase(),
+              not_bilgi: r.not_bilgi || ''
+            })).filter(r => r.email);
+            yerelYetkiliKaydet(yetkiliListesi);
+            return yetkiliListesi;
+          }
+          if (error) yetkiliTabloHazir = false;
+        } catch (e) {
+          yetkiliTabloHazir = false;
+        }
+      }
+      yetkiliListesi = yerelYetkiliAl();
+      return yetkiliListesi;
+    }
+
+    function emailYetkiliMi(email) {
+      const m = String(email || '').trim().toLowerCase();
+      if (!m) return false;
+      if (m === ADMIN_EMAIL) return true;
+      return yetkiliListesi.some(x => x.email === m);
+    }
+
+    function adminYetkiliCiz() {
+      const alan = $('adminYetkiliListe');
+      const sayiEl = $('adminYetkiliSayi');
+      const depoEl = $('adminDepoBilgi');
+      if (!alan) return;
+      if (sayiEl) sayiEl.textContent = String(yetkiliListesi.length + 1);
+      if (depoEl) {
+        depoEl.textContent = yetkiliTabloHazir
+          ? '✅ Supabase veritabanı ile tüm cihazlarda senkronize.'
+          : 'ℹ️ Supabase "yetkililer" tablosu henüz oluşturulmamış — kayıtlar şu an bu cihazda saklanıyor.';
+      }
+      alan.innerHTML = '';
+
+      // Ana Admin satırı (silinemez)
+      const adminSatir = el('div'); adminSatir.className = 'admin-kart-satir';
+      const adminBilgi = el('div'); adminBilgi.className = 'admin-kart-bilgi';
+      adminBilgi.append(el('b', ADMIN_EMAIL), el('span', 'Ana Yönetici (Admin) · Tüm yetkiler açık'));
+      const sabitRozet = el('span', '👑 Admin'); sabitRozet.className = 'admin-rozet';
+      adminSatir.append(adminBilgi, sabitRozet);
+      alan.append(adminSatir);
+
+      if (!yetkiliListesi.length) {
+        const bos = el('div', 'Henüz eklenmiş başka bir yetkili e-posta yok.');
+        bos.style.cssText = 'padding:0.9rem;text-align:center;color:var(--mute);font-size:0.8rem;';
+        alan.append(bos);
+        return;
+      }
+
+      yetkiliListesi.forEach(item => {
+        const satir = el('div'); satir.className = 'admin-kart-satir';
+        const bilgi = el('div'); bilgi.className = 'admin-kart-bilgi';
+        bilgi.append(el('b', item.email), el('span', item.not_bilgi || '🛡️ Yetkili'));
+        const silBtn = el('button', '🗑️ Kaldır');
+        silBtn.type = 'button';
+        silBtn.className = 'k-btn sil';
+        silBtn.onclick = async () => {
+          if (!confirm(`${item.email} adresinin yetkisini kaldırmak istiyor musunuz?`)) return;
+          if (sb && yetkiliTabloHazir) {
+            const { error } = await sb.from('yetkililer').delete().eq('email', item.email);
+            if (error) return toast('⚠️ Silinemedi: ' + error.message);
+          }
+          yetkiliListesi = yetkiliListesi.filter(x => x.email !== item.email);
+          yerelYetkiliKaydet(yetkiliListesi);
+          adminYetkiliCiz();
+          toast('🗑️ Yetkili kaldırıldı');
+        };
+        satir.append(bilgi, silBtn);
+        alan.append(satir);
+      });
+    }
+
+    function oturumAc(user, yetkiliGiris = false, adminGiris = false) {
       kullanici = user;
       const mail = (user?.email || '').toLowerCase();
-      yetkili = Boolean(yetkiliGiris && mail === YETKILI_EMAIL);
+      admin = Boolean(adminGiris && mail === ADMIN_EMAIL);
+      yetkili = admin || Boolean(yetkiliGiris && emailYetkiliMi(mail));
       if (user?.user_metadata?.telefon && mail) {
         telMapKaydet(user.user_metadata.telefon, mail);
       }
       if ($('oturumAcikTut')?.checked) {
         localStorage.setItem('yb_oturum_acik', '1');
         localStorage.setItem('yb_yetkili_mod', yetkili ? '1' : '0');
+        localStorage.setItem('yb_admin_mod', admin ? '1' : '0');
       } else {
         localStorage.removeItem('yb_oturum_acik');
         localStorage.removeItem('yb_yetkili_mod');
+        localStorage.removeItem('yb_admin_mod');
       }
       $('girisAlani')?.classList.add('gizli');
       $('girisFormAlani')?.classList.remove('gizli');
       $('otpAlani')?.classList.add('gizli');
+      $('sifreSifirlaAlani')?.classList.add('gizli');
+      $('yeniSifreAlani')?.classList.add('gizli');
       $('uygAlani')?.classList.remove('gizli');
       $('altNav')?.classList.remove('gizli');
+      $('navAdmin')?.classList.toggle('gizli', !admin);
       const ad = user?.user_metadata?.ad || mail.split('@')[0] || 'Üye';
       const telGoster = user?.user_metadata?.telefon || '';
+      const rolYazi = admin ? '👑 Admin' : (yetkili ? '🛡️ Yetkili' : '👤 Üye');
       if ($('ayarAvatar')) $('ayarAvatar').textContent = (ad[0] || 'Y').toUpperCase();
-      if ($('ayarAd')) $('ayarAd').textContent = `${ad} · ${yetkili ? '🛡️ Yetkili' : '👤 Üye'}`;
+      if ($('ayarAd')) $('ayarAd').textContent = `${ad} · ${rolYazi}`;
       if ($('profilBilgi')) $('profilBilgi').textContent = `${telGoster ? telGoster + ' · ' : ''}${user.email}`;
       ayarGuncelle();
-      gorunumAc('gorHarita');
+      gorunumAc(admin ? 'gorAdmin' : 'gorHarita');
       yukle();
     }
+
+    const govde = document.querySelector('.giris-govde');
+    const girisEkrani = acik => {
+      $('karsilama')?.classList.toggle('gizli', acik);
+      govde?.classList.toggle('gizli', !acik);
+    };
 
     async function cikisYap() {
       await sb?.auth.signOut();
       localStorage.removeItem('yb_oturum_acik');
       localStorage.removeItem('yb_yetkili_mod');
-      kullanici = null; yetkili = false;
+      localStorage.removeItem('yb_admin_mod');
+      kullanici = null; yetkili = false; admin = false;
+      $('navAdmin')?.classList.add('gizli');
+      if ($('gSifre')) $('gSifre').value = '';
       $('uygAlani')?.classList.add('gizli');
       $('altNav')?.classList.add('gizli');
       $('girisAlani')?.classList.remove('gizli');
       $('girisFormAlani')?.classList.remove('gizli');
       $('otpAlani')?.classList.add('gizli');
+      $('sifreSifirlaAlani')?.classList.add('gizli');
+      $('yeniSifreAlani')?.classList.add('gizli');
+      girisEkrani(false);
       captchaUret();
     }
 
     const bind = (id, ev, fn) => { const node = $(id); if (node) node[ev] = fn; };
 
     bind('bIlce', 'onchange', mahalleListesiGuncelle);
-    bind('bMahalle', 'oninput', () => { adresBirlestir(); caddeOtomatikPlanla(); haritaOtomatikPlanla(); });
+    bind('bMahalle', 'onfocus', () => {
+      const ilce = $('bIlce')?.value || '';
+      if (ilce && !tumMahalleler.length) mahalleListesiCanliGetir(ilce);
+      else mahalleOnerileriniCiz($('bMahalle')?.value || '');
+    });
+    bind('bMahalle', 'oninput', () => {
+      adresBirlestir();
+      mahalleOnerileriniCiz($('bMahalle')?.value || '');
+      caddeOtomatikPlanla();
+      haritaOtomatikPlanla();
+    });
     bind('bCadde', 'onfocus', () => {
       if (!tumCaddeler.length) caddeListesiGetir();
       else caddeOnerileriniCiz($('bCadde')?.value || '');
@@ -1808,7 +2219,8 @@
       haritaOtomatikPlanla();
     });
     document.addEventListener('click', (e) => {
-      if (!e.target.closest?.('.cadde-wrap')) {
+      if (!e.target.closest?.('.oneri-wrap')) {
+        $('mahalleOneriler')?.classList.add('gizli');
         $('caddeOneriler')?.classList.add('gizli');
       }
     });
@@ -1820,10 +2232,13 @@
 
     bind('temaBtn', 'onclick', () => {
       document.body.classList.toggle('dark-mode');
-      if ($('temaBtn')) $('temaBtn').textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+      const koyu = document.body.classList.contains('dark-mode');
+      localStorage.setItem('yb_tema', koyu ? 'dark' : 'light');
+      if ($('temaBtn')) $('temaBtn').textContent = koyu ? '☀️' : '🌙';
     });
     bind('ayarBenimBtn', 'onclick', () => {
       if ($('sirala')) $('sirala').value = 'benim';
+      akisSekmeSenkron();
       gorunumAc('gorAkis');
       ciz();
     });
@@ -1832,7 +2247,7 @@
     bind('ayarOnbellekBtn', 'onclick', () => { begenilenSet.clear(); begenilenSakla(); ciz(); toast('🧹 Önbellek temizlendi'); });
 
     bind('capYenile', 'onclick', captchaUret);
-    bind('sirala', 'onchange', ciz);
+    bind('sirala', 'onchange', () => { akisSekmeSenkron(); ciz(); });
     bind('kategoriFiltre', 'onchange', ciz);
     bind('araKutu', 'oninput', ciz);
     bind('yenileBtn', 'onclick', () => { toast('🔄 Akış yenileniyor...'); yukle(); });
@@ -1846,6 +2261,40 @@
       notifRozetGuncelle();
       toast('✓ Tüm bildirimler okundu sayıldı');
     });
+    bind('navAdmin', 'onclick', () => gorunumAc('gorAdmin'));
+    bind('adminYenileBtn', 'onclick', async () => {
+      await yetkiliListesiYukle();
+      adminYetkiliCiz();
+      toast('🔄 Yetkili listesi güncellendi');
+    });
+    bind('adminYetkiliEkleBtn', 'onclick', async () => {
+      if (!admin) return toast('⛔ Sadece admin yetkili ekleyebilir.');
+      const email = ($('adminYetkiliMail')?.value || '').trim().toLowerCase();
+      const notBilgi = ($('adminYetkiliNot')?.value || '').trim();
+      if (!email || !email.includes('@')) return toast('⚠️ Geçerli bir e-posta / Gmail adresi girin.');
+      if (email === ADMIN_EMAIL) return toast('ℹ️ Bu adres zaten Ana Admin.');
+      if (yetkiliListesi.some(x => x.email === email)) return toast('ℹ️ Bu e-posta zaten yetkili listesinde.');
+
+      const btn = $('adminYetkiliEkleBtn');
+      btn.disabled = true;
+      try {
+        if (sb && yetkiliTabloHazir) {
+          const { error } = await sb.from('yetkililer').insert([{ email, not_bilgi: notBilgi }]);
+          if (error) {
+            yetkiliTabloHazir = false;
+            toast('ℹ️ Tablo bulunamadı, bu cihaza kaydedildi.');
+          }
+        }
+        yetkiliListesi.unshift({ email, not_bilgi: notBilgi });
+        yerelYetkiliKaydet(yetkiliListesi);
+        if ($('adminYetkiliMail')) $('adminYetkiliMail').value = '';
+        if ($('adminYetkiliNot')) $('adminYetkiliNot').value = '';
+        adminYetkiliCiz();
+        toast('✅ Yetkili eklendi: ' + email);
+      } finally {
+        btn.disabled = false;
+      }
+    });
     bind('navAyar', 'onclick', () => gorunumAc('gorAyar'));
     bind('navCikis', 'onclick', cikisYap);
     bind('cikisBtn2', 'onclick', cikisYap);
@@ -1854,40 +2303,64 @@
       $('sekmeGiris')?.classList.add('aktif');
       $('sekmeKayit')?.classList.remove('aktif');
       $('sekmeYetkili')?.classList.remove('aktif');
+      $('sekmeAdmin')?.classList.remove('aktif');
       $('adWrap')?.classList.add('gizli');
       $('telWrap')?.classList.remove('gizli');
       $('mailWrap')?.classList.remove('gizli');
       $('girisBtn')?.classList.remove('gizli');
       $('yetkiliGirisBtn')?.classList.add('gizli');
+      $('adminGirisBtn')?.classList.add('gizli');
       $('kayitBtn')?.classList.add('gizli');
+      $('sifremiUnuttumBtn')?.classList.remove('gizli');
     });
 
     bind('sekmeKayit', 'onclick', () => {
       $('sekmeKayit')?.classList.add('aktif');
       $('sekmeGiris')?.classList.remove('aktif');
       $('sekmeYetkili')?.classList.remove('aktif');
+      $('sekmeAdmin')?.classList.remove('aktif');
       $('adWrap')?.classList.remove('gizli');
       $('telWrap')?.classList.remove('gizli');
       $('mailWrap')?.classList.remove('gizli');
       $('girisBtn')?.classList.add('gizli');
       $('yetkiliGirisBtn')?.classList.add('gizli');
+      $('adminGirisBtn')?.classList.add('gizli');
       $('kayitBtn')?.classList.remove('gizli');
+      $('sifremiUnuttumBtn')?.classList.add('gizli');
     });
 
     bind('sekmeYetkili', 'onclick', () => {
       $('sekmeYetkili')?.classList.add('aktif');
       $('sekmeGiris')?.classList.remove('aktif');
       $('sekmeKayit')?.classList.remove('aktif');
+      $('sekmeAdmin')?.classList.remove('aktif');
       $('adWrap')?.classList.add('gizli');
       $('telWrap')?.classList.add('gizli');
       $('mailWrap')?.classList.remove('gizli');
       $('girisBtn')?.classList.add('gizli');
       $('yetkiliGirisBtn')?.classList.remove('gizli');
+      $('adminGirisBtn')?.classList.add('gizli');
       $('kayitBtn')?.classList.add('gizli');
+      $('sifremiUnuttumBtn')?.classList.remove('gizli');
+    });
+
+    bind('sekmeAdmin', 'onclick', () => {
+      $('sekmeAdmin')?.classList.add('aktif');
+      $('sekmeGiris')?.classList.remove('aktif');
+      $('sekmeKayit')?.classList.remove('aktif');
+      $('sekmeYetkili')?.classList.remove('aktif');
+      $('adWrap')?.classList.add('gizli');
+      $('telWrap')?.classList.add('gizli');
+      $('mailWrap')?.classList.remove('gizli');
+      $('girisBtn')?.classList.add('gizli');
+      $('yetkiliGirisBtn')?.classList.add('gizli');
+      $('adminGirisBtn')?.classList.remove('gizli');
+      $('kayitBtn')?.classList.add('gizli');
+      $('sifremiUnuttumBtn')?.classList.remove('gizli');
     });
 
     bind('girisBtn', 'onclick', async () => {
-      if (!captchaKontrol()) return;
+      if (!sbHazir() || !captchaKontrol()) return;
       const tel = telTemizle($('gTel')?.value);
       const girilenMail = ($('gMail')?.value || '').trim().toLowerCase();
       const password = $('gSifre')?.value || '';
@@ -1912,19 +2385,35 @@
     });
 
     bind('yetkiliGirisBtn', 'onclick', async () => {
-      if (!captchaKontrol()) return;
+      if (!sbHazir() || !captchaKontrol()) return;
       const email = ($('gMail')?.value || '').trim().toLowerCase();
-      if (email !== YETKILI_EMAIL) { captchaUret(); return toast('⛔ Bu e-posta adresi yetkili girişi için yetkili değil.'); }
+      await yetkiliListesiYukle();
+      if (!emailYetkiliMi(email)) { captchaUret(); return toast('⛔ Bu e-posta adresi yetkili listesinde yok. Admin panelinden eklenmesi gerekir.'); }
       const password = $('gSifre')?.value || '';
+      if (!password) return toast('⚠️ Lütfen şifrenizi girin.');
       try {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) { captchaUret(); return toast('⚠️ ' + error.message); }
-        oturumAc(data.user, true);
+        oturumAc(data.user, true, email === ADMIN_EMAIL);
+      } catch (err) { captchaUret(); toast('⚠️ Bağlantı hatası: ' + (err?.message || err)); }
+    });
+
+    bind('adminGirisBtn', 'onclick', async () => {
+      if (!sbHazir() || !captchaKontrol()) return;
+      const email = ($('gMail')?.value || '').trim().toLowerCase();
+      if (email !== ADMIN_EMAIL) { captchaUret(); return toast('⛔ Bu e-posta adresi admin girişi için yetkili değil.'); }
+      const password = $('gSifre')?.value || '';
+      if (!password) return toast('⚠️ Lütfen şifrenizi girin.');
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) { captchaUret(); return toast('⚠️ ' + error.message); }
+        await yetkiliListesiYukle();
+        oturumAc(data.user, true, true);
       } catch (err) { captchaUret(); toast('⚠️ Bağlantı hatası: ' + (err?.message || err)); }
     });
 
     bind('kayitBtn', 'onclick', async () => {
-      if (!captchaKontrol()) return;
+      if (!sbHazir() || !captchaKontrol()) return;
       const email = ($('gMail')?.value || '').trim().toLowerCase();
       const password = $('gSifre')?.value || '';
       const ad = ($('gAd')?.value || '').trim();
@@ -1944,6 +2433,7 @@
     });
 
     bind('otpDogrulaBtn', 'onclick', async () => {
+      if (!sbHazir()) return;
       const kod = ($('otpKodu')?.value || '').trim();
       if (kod.length < 6 || kod.length > 8) return toast('⚠️ Lütfen doğrulama kodunu eksiksiz girin (6 veya 8 haneli).');
       const { data, error } = await sb.auth.verifyOtp({ email: bekleyenEmail, token: kod, type: 'signup' });
@@ -1954,14 +2444,139 @@
     });
 
     bind('otpTekrarBtn', 'onclick', async () => {
-      if (!bekleyenEmail) return;
+      if (!sbHazir() || !bekleyenEmail) return;
       const { error } = await sb.auth.resend({ type: 'signup', email: bekleyenEmail });
       if (error) return toast('⚠️ ' + error.message);
       toast('📩 Yeni doğrulama kodu gönderildi!');
     });
 
+
+    bind('sifremiUnuttumBtn', 'onclick', () => {
+      const mevcutMail = ($('gMail')?.value || '').trim();
+      if ($('resetMail') && mevcutMail) $('resetMail').value = mevcutMail;
+      $('resetKodAdim')?.classList.add('gizli');
+      $('girisFormAlani')?.classList.add('gizli');
+      $('otpAlani')?.classList.add('gizli');
+      $('yeniSifreAlani')?.classList.add('gizli');
+      $('sifreSifirlaAlani')?.classList.remove('gizli');
+    });
+
+    bind('resetGeriBtn', 'onclick', () => {
+      $('sifreSifirlaAlani')?.classList.add('gizli');
+      $('girisFormAlani')?.classList.remove('gizli');
+      captchaUret();
+    });
+
+    bind('resetGonderBtn', 'onclick', async () => {
+      if (!sbHazir()) return;
+      const email = ($('resetMail')?.value || '').trim().toLowerCase();
+      if (!email || !email.includes('@')) return toast('⚠️ Lütfen geçerli bir e-posta adresi girin.');
+      const btn = $('resetGonderBtn');
+      btn.disabled = true;
+      const eski = btn.textContent;
+      btn.textContent = 'Gönderiliyor...';
+      try {
+        const redirectTo = window.location.origin.startsWith('http')
+          ? window.location.origin + window.location.pathname
+          : undefined;
+        const { error } = await sb.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : undefined);
+        if (error) return toast('⚠️ ' + error.message);
+        $('resetKodAdim')?.classList.remove('gizli');
+        toast('📩 Şifre sıfırlama bağlantısı / kodu e-postanıza gönderildi!');
+      } catch (err) {
+        toast('⚠️ Hata: ' + (err?.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = eski;
+      }
+    });
+
+    bind('resetKaydetBtn', 'onclick', async () => {
+      if (!sbHazir()) return;
+      const email = ($('resetMail')?.value || '').trim().toLowerCase();
+      const kod = ($('resetKod')?.value || '').trim();
+      const s1 = $('resetYeniSifre')?.value || '';
+      const s2 = $('resetYeniSifre2')?.value || '';
+      if (!email) return toast('⚠️ E-posta adresinizi girin.');
+      if (kod.length < 6 || kod.length > 8) return toast('⚠️ E-postanıza gelen doğrulama kodunu eksiksiz girin.');
+      if (s1.length < 6) return toast('⚠️ Yeni şifre en az 6 karakter olmalıdır.');
+      if (s1 !== s2) return toast('⚠️ Şifreler birbiriyle eşleşmiyor.');
+      const btn = $('resetKaydetBtn');
+      btn.disabled = true;
+      const eski = btn.textContent;
+      btn.textContent = 'Güncelleniyor...';
+      try {
+        const { error: otpErr } = await sb.auth.verifyOtp({ email, token: kod, type: 'recovery' });
+        if (otpErr) return toast('⚠️ Kod hatalı veya süresi dolmuş.');
+        const { data, error: upErr } = await sb.auth.updateUser({ password: s1 });
+        if (upErr) return toast('⚠️ Şifre güncellenemedi: ' + upErr.message);
+        toast('✅ Şifreniz başarıyla güncellendi!');
+        if ($('resetKod')) $('resetKod').value = '';
+        if ($('resetYeniSifre')) $('resetYeniSifre').value = '';
+        if ($('resetYeniSifre2')) $('resetYeniSifre2').value = '';
+        if (data?.user) {
+          oturumAc(data.user, (data.user.email || '').toLowerCase() === ADMIN_EMAIL);
+        } else {
+          $('sifreSifirlaAlani')?.classList.add('gizli');
+          $('girisFormAlani')?.classList.remove('gizli');
+        }
+      } catch (err) {
+        toast('⚠️ Hata: ' + (err?.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = eski;
+      }
+    });
+
+    bind('linkSifreKaydetBtn', 'onclick', async () => {
+      if (!sbHazir()) return;
+      const s1 = $('linkYeniSifre')?.value || '';
+      const s2 = $('linkYeniSifre2')?.value || '';
+      if (s1.length < 6) return toast('⚠️ Yeni şifre en az 6 karakter olmalıdır.');
+      if (s1 !== s2) return toast('⚠️ Şifreler birbiriyle eşleşmiyor.');
+      const btn = $('linkSifreKaydetBtn');
+      btn.disabled = true;
+      const eski = btn.textContent;
+      btn.textContent = 'Güncelleniyor...';
+      try {
+        const { data, error } = await sb.auth.updateUser({ password: s1 });
+        if (error) return toast('⚠️ Şifre güncellenemedi: ' + error.message);
+        toast('✅ Şifreniz güncellendi, giriş yapılıyor!');
+        if ($('linkYeniSifre')) $('linkYeniSifre').value = '';
+        if ($('linkYeniSifre2')) $('linkYeniSifre2').value = '';
+        if (data?.user) {
+          oturumAc(data.user, (data.user.email || '').toLowerCase() === ADMIN_EMAIL);
+        } else {
+          $('yeniSifreAlani')?.classList.add('gizli');
+          $('girisFormAlani')?.classList.remove('gizli');
+        }
+      } catch (err) {
+        toast('⚠️ Hata: ' + (err?.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = eski;
+      }
+    });
+
+    if (sb?.auth?.onAuthStateChange) {
+      sb.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          $('uygAlani')?.classList.add('gizli');
+          $('altNav')?.classList.add('gizli');
+          $('girisAlani')?.classList.remove('gizli');
+          girisEkrani(true);
+          $('girisFormAlani')?.classList.add('gizli');
+          $('otpAlani')?.classList.add('gizli');
+          $('sifreSifirlaAlani')?.classList.add('gizli');
+          $('yeniSifreAlani')?.classList.remove('gizli');
+        }
+      });
+    }
+
     bind('otpGeriBtn', 'onclick', () => {
       $('otpAlani')?.classList.add('gizli');
+      $('sifreSifirlaAlani')?.classList.add('gizli');
+      $('yeniSifreAlani')?.classList.add('gizli');
       $('girisFormAlani')?.classList.remove('gizli');
       captchaUret();
     });
@@ -2069,66 +2684,122 @@
       if ($('blurModBtn')) $('blurModBtn').textContent = blurModu ? '🧽 Blurlama Açık' : '⏸️ Blurlama Kapalı';
     });
     bind('blurSifirlaBtn', 'onclick', () => { if (yuklenenResim) { resmiCanvasaCiz(yuklenenResim); toast('↩️ Fotoğraf sıfırlandı'); } });
-    bind('fotoKaldirBtn', 'onclick', () => { yuklenenResim = null; if ($('bFoto')) $('bFoto').value = ''; $('fotoOnizlemeKutu')?.classList.add('gizli'); });
-
-    bind('bGonder', 'onclick', async () => {
-      adresBirlestir();
-      let fotoData = '';
-      if (yuklenenResim && blurCanvas) fotoData = blurCanvas.toDataURL('image/jpeg', 0.78);
-      const payload = {
-        kullanici: kullanici?.id || null,
-        ad: kullanici?.user_metadata?.ad || kullanici?.email?.split('@')[0] || 'Vatandaş',
-        telefon: kullanici?.user_metadata?.telefon || '',
-        tur: $('bTur')?.value || 'Yol kusuru',
-        onem: $('bOnem')?.value || '🟠 Orta',
-        yer: ($('bYer')?.value || '').trim(),
-        gps: seciliGps,
-        foto: fotoData,
-        durum: 'Bekliyor',
-        bitti: false,
-        destek: 0,
-        yorumlar: []
-      };
-      const { error } = await sb.from('bildirimler').insert([payload]);
-      if (error) return toast('⚠️ ' + error.message);
-      if ($('bIlce')) $('bIlce').value = '';
-      if ($('bMahalle')) $('bMahalle').value = '';
-      if ($('bCadde')) $('bCadde').value = '';
-      if ($('bKapi')) $('bKapi').value = '';
-      if ($('bYer')) $('bYer').value = '';
-      $('adresOzet')?.classList.add('gizli');
-      $('caddeOneriler')?.classList.add('gizli');
+    bind('aiTekrarBtn', 'onclick', () => {
+      if (!yuklenenResim) return toast('⚠️ Önce bir fotoğraf seçin.');
+      fotoKategoriTahmin(yuklenenResim, $('bFoto')?.files?.[0]?.name || '');
+    });
+    bind('aiKeyToggleBtn', 'onclick', () => {
+      const kutu = $('aiKeyKutu');
+      if (!kutu) return;
+      kutu.classList.toggle('gizli');
+      if ($('geminiKeyInput')) $('geminiKeyInput').value = localStorage.getItem('yb_gemini_key') || '';
+    });
+    bind('aiKeyKaydetBtn', 'onclick', () => {
+      const k = ($('geminiKeyInput')?.value || '').trim();
+      if (k) {
+        localStorage.setItem('yb_gemini_key', k);
+        toast('✅ Gemini AI anahtarı kaydedildi!');
+        $('aiKeyKutu')?.classList.add('gizli');
+        if (yuklenenResim) fotoKategoriTahmin(yuklenenResim, $('bFoto')?.files?.[0]?.name || '');
+      } else {
+        localStorage.removeItem('yb_gemini_key');
+        toast('ℹ️ Gemini AI anahtarı temizlendi (yerel analiz kullanılacak).');
+      }
+    });
+    bind('fotoKaldirBtn', 'onclick', () => {
+      yuklenenResim = null;
       if ($('bFoto')) $('bFoto').value = '';
-      yuklenenResim = null; $('fotoOnizlemeKutu')?.classList.add('gizli');
-      $('secimHaritaWrap')?.classList.add('gizli');
-      seciliGps = ''; if ($('gpsBilgi')) $('gpsBilgi').textContent = 'Adresi seçtiğinde harita aşağıda otomatik açılır';
-      toast('✅ Bildirim paylaşıldı!');
-      gorunumAc('gorAkis');
-      yukle();
+      $('fotoOnizlemeKutu')?.classList.add('gizli');
+      $('aiSonucKutu')?.classList.add('gizli');
     });
 
-    // Yeni tasarım: ekran geçişleri
-    const govde = document.querySelector('.giris-govde');
-    const girisEkrani = acik => { $('karsilama').classList.toggle('gizli', acik); govde.classList.toggle('gizli', !acik); };
+    bind('bGonder', 'onclick', async () => {
+      if (!sbHazir()) return;
+      adresBirlestir();
+      const yer = ($('bYer')?.value || '').trim();
+      const notMetni = ($('bNot')?.value || '').trim();
+      if (!yer && !seciliGps && !yuklenenResim && !notMetni) {
+        return toast('⚠️ Lütfen en az bir konum, açıklama veya fotoğraf ekleyin.');
+      }
+
+      const gonderBtn = $('bGonder');
+      gonderBtn.disabled = true;
+      const eskiYazi = gonderBtn.textContent;
+      gonderBtn.textContent = 'Gönderiliyor...';
+
+      try {
+        let fotoData = '';
+        if (yuklenenResim && blurCanvas) fotoData = blurCanvas.toDataURL('image/jpeg', 0.78);
+        const payload = {
+          kullanici: kullanici?.id || null,
+          ad: kullanici?.user_metadata?.ad || kullanici?.email?.split('@')[0] || 'Vatandaş',
+          telefon: kullanici?.user_metadata?.telefon || '',
+          tur: $('bTur')?.value || 'Yol kusuru',
+          onem: $('bOnem')?.value || '🟠 Orta',
+          yer,
+          gps: seciliGps,
+          not: notMetni,
+          foto: fotoData,
+          durum: 'Bekliyor',
+          bitti: false,
+          destek: 0,
+          yorumlar: []
+        };
+        const { error } = await sb.from('bildirimler').insert([payload]);
+        if (error) return toast('⚠️ ' + error.message);
+
+        if ($('bIlce')) $('bIlce').value = '';
+        if ($('bMahalle')) $('bMahalle').value = '';
+        if ($('bCadde')) $('bCadde').value = '';
+        if ($('bKapi')) $('bKapi').value = '';
+        if ($('bYer')) $('bYer').value = '';
+        if ($('bNot')) $('bNot').value = '';
+        tumMahalleler = [];
+        tumCaddeler = [];
+        durumYazi('mahalleDurum', '');
+        durumYazi('caddeDurum', '');
+        $('adresOzet')?.classList.add('gizli');
+        $('mahalleOneriler')?.classList.add('gizli');
+        $('caddeOneriler')?.classList.add('gizli');
+        if ($('bFoto')) $('bFoto').value = '';
+        yuklenenResim = null; $('fotoOnizlemeKutu')?.classList.add('gizli'); $('aiSonucKutu')?.classList.add('gizli');
+        $('secimHaritaWrap')?.classList.add('gizli');
+        seciliGps = ''; if ($('gpsBilgi')) $('gpsBilgi').textContent = 'Adresi seçtiğinde harita aşağıda otomatik açılır';
+        toast('✅ Bildirim paylaşıldı!');
+        gorunumAc('gorAkis');
+        yukle();
+      } catch (err) {
+        toast('⚠️ Gönderim hatası: ' + (err?.message || err));
+      } finally {
+        gonderBtn.disabled = false;
+        gonderBtn.textContent = eskiYazi;
+      }
+    });
+
     const basliklar = {
       sekmeGiris: ['Tekrar Hoş Geldiniz!', 'Giriş yapın ve yol kusurlarını bildirmeye başlayın.'],
       sekmeKayit: ['Hesap Oluştur', 'Topluluğa katılın, güvenli yollara katkıda bulunun.'],
-      sekmeYetkili: ['Belediye & Karayolları Girişi', 'Bu panel yalnızca yetkili personel içindir.']
+      sekmeYetkili: ['Belediye & Karayolları Girişi', 'Bu panel yalnızca admin tarafından eklenen yetkili personel içindir.'],
+      sekmeAdmin: ['Admin Paneli Girişi', 'Bu bölüm sadece uygulama yöneticisi içindir.']
     };
-    Object.entries(basliklar).forEach(([id, [baslik, alt]]) => $(id).addEventListener('click', () => {
-      $('gBaslik').textContent = baslik; $('gAlt').textContent = alt;
-      govde.classList.toggle('yetkili-modu', id === 'sekmeYetkili');
+    Object.entries(basliklar).forEach(([id, [baslik, alt]]) => $(id)?.addEventListener('click', () => {
+      if ($('gBaslik')) $('gBaslik').textContent = baslik;
+      if ($('gAlt')) $('gAlt').textContent = alt;
+      govde?.classList.toggle('yetkili-modu', id === 'sekmeYetkili');
+      govde?.classList.toggle('admin-modu', id === 'sekmeAdmin');
     }));
-    document.querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { $(b.dataset.ac).click(); girisEkrani(true); });
+    document.querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { $(b.dataset.ac)?.click(); girisEkrani(true); });
     bind('karsilamaGeri', 'onclick', () => girisEkrani(false));
 
     bind('hizliBildirBtn', 'onclick', () => gorunumAc('gorBildir'));
     const akisAc = (sira, tur = 'tumu') => {
-      $('sirala').value = sira; $('kategoriFiltre').value = tur;
-      document.querySelectorAll('.akis-sekme button').forEach(b => b.classList.toggle('aktif', b.dataset.sira === sira));
-      gorunumAc('gorAkis'); ciz();
+      if ($('sirala')) $('sirala').value = sira;
+      if ($('kategoriFiltre')) $('kategoriFiltre').value = tur;
+      akisSekmeSenkron();
+      gorunumAc('gorAkis');
+      ciz();
     };
-    document.querySelectorAll('.akis-sekme button').forEach(b => b.onclick = () => akisAc(b.dataset.sira, $('kategoriFiltre').value));
+    document.querySelectorAll('.akis-sekme button').forEach(b => b.onclick = () => akisAc(b.dataset.sira, $('kategoriFiltre')?.value || 'tumu'));
     document.querySelectorAll('.cipler button').forEach(b => b.onclick = () => akisAc('yeni', b.dataset.tur));
     bind('yakinBtn', 'onclick', () => akisAc('acik'));
 
@@ -2139,8 +2810,10 @@
         try {
           const { data } = await sb.auth.getSession();
           if (data?.session?.user) {
+            await yetkiliListesiYukle();
             const yetkiliKayit = localStorage.getItem('yb_yetkili_mod') === '1';
-            oturumAc(data.session.user, yetkiliKayit);
+            const adminKayit = localStorage.getItem('yb_admin_mod') === '1';
+            oturumAc(data.session.user, yetkiliKayit, adminKayit);
           }
         } catch (e) {}
       }
