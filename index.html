@@ -1,3 +1,5 @@
+
+</html>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -540,34 +542,116 @@
     .onem-btn.aktif[data-val*="Acil"] { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
     .onem-btn.aktif[data-val*="Orta"] { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
     .onem-btn.aktif[data-val*="Düşük"] { background: #e0f2fe; border-color: #0ea5e9; color: #0369a1; }
+
+    /* ===== YENİ TASARIM (turuncu tema) ===== */
+    :root{--bg:#f3f5f9;--ink:#0f172a;--line:#e2e8f0;--pri:#ff6a00;--pri-d:#e25b00;--grad:#ff6a00;--shadow:0 4px 16px -8px rgba(15,23,42,.16);}
+    body{background:#f3f5f9;}
+    body.dark-mode{--bg:#0f172a;--line:#334155;background:#0f172a;}
+    .logo svg{width:1.7rem;height:1.7rem;}
+    .logo b{color:var(--pri);font-size:1.25rem;}
+    input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(255,106,0,.18);}
+    input,select{padding:.8rem .9rem;}
+    .btn{padding:.85rem 1rem;}
+    .btn.yetkili-btn{background:#0f1d33;border:1.5px solid var(--pri);}
+    .giris-kart{box-shadow:var(--shadow);}
+    .karsilama{text-align:center;padding:1.6rem 1.1rem 1.1rem;background:linear-gradient(180deg,#fdeee0,#fff8f2);color:#0f172a;}
+    .uyg-ikon{width:5.2rem;height:5.2rem;margin:0 auto .7rem;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:.5rem;}
+    .karsilama h1{margin:0;font-size:2.2rem;}
+    .karsilama p{margin:.4rem 0 .6rem;line-height:1.4;}
+    .karsilama .sahne{width:100%;display:block;margin-bottom:.8rem;}
+    .karsilama .btn.ikincil{margin-top:.55rem;color:#0f172a;border-color:#334155;background:#fff;}
+    .link{background:none;border:none;color:var(--pri);font-weight:800;cursor:pointer;font-size:inherit;padding:0;}
+    .giris-govde{padding:1rem 1.1rem 1.3rem;}
+    .geri{background:none;border:none;font-size:1.5rem;color:var(--ink);cursor:pointer;padding:0 0 .4rem;}
+    .giris-baslik h2{margin:.2rem 0 .3rem;font-size:1.4rem;}
+    .giris-baslik p{margin:0 0 .9rem;color:var(--mute);font-size:.88rem;}
+    .sekmeler{background:none;border-radius:0;padding:0;border-bottom:2px solid var(--line);}
+    .sekmeler button{border-radius:0;font-size:.95rem;padding:.65rem;margin-bottom:-2px;border-bottom:3px solid transparent;}
+    .sekmeler button.aktif{background:none;box-shadow:none;color:var(--pri);border-bottom-color:var(--pri);}
+    #sekmeYetkili{display:none;}
+    .yetkili-modu .sekmeler{display:none;}
+    .yetkili-modu .giris-baslik{text-align:center;}
+    .yetkili-modu .giris-baslik::before{content:"🛡️";display:block;font-size:3.2rem;}
+    .captcha-kutu{background:#fff7ed;}
+    body.dark-mode .captcha-kutu{background:#1e293b;}
+    /* Harita ana ekranı */
+    #gorHarita{padding:0;overflow:hidden;}
+    #haritaAlani{height:46vh;border:none;border-radius:0;}
+    .alt-sayfa{padding:1rem;text-align:center;}
+    .alt-sayfa h3{margin:0 0 .7rem;}
+    .cipler{display:flex;gap:.4rem;overflow-x:auto;margin:.8rem 0;}
+    .cipler button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.4rem .75rem;font-size:.78rem;cursor:pointer;}
+    .yakin{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:.8rem;font-weight:800;cursor:pointer;}
+    /* Topluluk */
+    .akis-sekme button{font-size:.86rem;}
+    .kart-foto{max-height:13rem;}
+    .surucu-rozet{background:#fff1e6;color:#c2540a;}
+    .yetkili-tel{color:#c2540a;background:#fff1e6;}
+    .k-btn.aktif{background:#fff1e6;color:#c2540a;}
+    .yetkili-yanit{background:rgba(255,106,0,.1);}
+    /* Bildir */
+    .bildir-kart{box-shadow:var(--shadow);}
+    .bildir-ust{background:var(--card);color:var(--ink);justify-content:center;text-align:center;border-bottom:3px solid var(--pri);}
+    .bildir-ust-ikon{display:none;}
+    .bildir-govde{display:flex;flex-direction:column;}
+    .foto-alan{order:-1;margin-top:0;border-color:rgba(255,106,0,.5);background:rgba(255,106,0,.04);}
+    .secim-grid{grid-template-columns:repeat(4,1fr);}
+    .secim-btn{flex-direction:column;font-size:.7rem;padding:.6rem .2rem;line-height:1.2;}
+    .secim-btn i{font-style:normal;font-size:1.5rem;}
+    .secim-btn.tam{grid-column:span 4;flex-direction:row;}
+    .secim-btn.aktif{background:#fff1e6;box-shadow:none;}
+    .konum-satir,.adres-secici{background:rgba(148,163,184,.07);}
+    .adres-ozet{background:#fff1e6;}
+    body.dark-mode .adres-ozet,body.dark-mode .secim-btn.aktif{color:#fdba74;background:rgba(255,106,0,.15);}
+    .cadde-oneri-item:hover,.cadde-oneri-item:active{background:rgba(255,106,0,.12);}
+    /* Profil */
+    #gorAyar .ayar-profil{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+    .ayar-avatar{background:#fff1e6;color:var(--pri);}
+    .ayar-stat{background:var(--card);}
+    .durum-kart{border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem;margin-bottom:.5rem;font-size:.82rem;}
+    .durum-kart small{display:block;color:var(--mute);margin:.1rem 0 .4rem;}
+    .cubuk{height:6px;background:var(--line);border-radius:9px;overflow:hidden;}
+    .cubuk span{display:block;height:100%;}
+    /* Alt menü */
+    .alt-nav{bottom:0;width:min(100%,540px);border-radius:18px 18px 0 0;}
+    .alt-nav button{flex:1;flex-direction:column;font-size:.7rem;gap:.1rem;}
+    .alt-nav button i{font-style:normal;font-size:1.15rem;}
+    .alt-nav button.aktif{background:none;color:var(--pri);}
+    #navCikis{display:none;}
   </style>
 </head>
 <body>
   <header class="ust-bar">
-    <div class="logo">🛣️ Yol Bildir <span style="font-size:0.74rem;font-weight:700;color:var(--mute);">Balıkesir</span></div>
+    <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 22 4 44h15l2-14zM35 22l9 22H29l-2-14z" fill="#334155"/><path d="M24 3c-7 0-12 5-12 12 0 9 12 21 12 21s12-12 12-21C36 8 31 3 24 3z" fill="#ff6a00"/><circle cx="24" cy="15" r="5" fill="#fff"/></svg><b>YolBildir</b> <span style="font-size:0.74rem;font-weight:700;color:var(--mute);">Balıkesir</span></div>
     <button id="temaBtn" class="yenile-btn" type="button" title="Tema değiştir">🌙</button>
   </header>
 
   <main class="kap">
     <section id="girisAlani" class="kutu giris-kart">
-      <div class="giris-hero">
-        <div class="giris-ikon">🛣️</div>
-        <h2>Yol Bildir</h2>
-        <p>Balıkesir'deki yol kusurlarını saniyeler içinde bildir, ekipleri anlık takip et.</p>
-        <div class="giris-ozellikler">
-          <span>📍 Konumlu Bildirim</span>
-          <span>📷 Blur Destekli Fotoğraf</span>
-          <span>⚡ Anlık Takip</span>
-        </div>
+      <div id="karsilama" class="karsilama">
+        <div class="uyg-ikon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 22 4 44h15l2-14zM35 22l9 22H29l-2-14z" fill="#334155"/><path d="M24 3c-7 0-12 5-12 12 0 9 12 21 12 21s12-12 12-21C36 8 31 3 24 3z" fill="#ff6a00"/><circle cx="24" cy="15" r="5" fill="#fff"/></svg></div>
+        <h1>YolBildir</h1>
+        <p>Yolları birlikte iyileştirelim.<br>Güvenli yollar, temiz Balıkesir.</p>
+        <svg class="sahne" viewBox="0 0 320 150" aria-hidden="true">
+<g fill="#f6c89f"><path d="M0 40h55v80H0zM265 30h55v90h-55z"/></g><g fill="#f3d9c3"><path d="M60 62h40v52H60zM222 55h38v59h-38zM112 78h22v30h-22zM190 72h24v36h-24z"/></g>
+<path d="M125 105h70l80 45H45z" fill="#cbd5e1"/><path d="M158 108h4l3 16h-10zM154 140h12l1 10h-14z" fill="#fff"/>
+<path d="m130 135 14-7 18 3 20-4 10 9-17 6-12-3-15 5z" fill="#475569"/>
+<g fill="#ff6a00"><path d="m100 142 8-24 8 24zM206 142l8-24 8 24z"/></g></svg>
+        <button class="btn" type="button" data-ac="sekmeGiris">Vatandaş Olarak Giriş Yap</button>
+        <button class="btn ikincil" type="button" data-ac="sekmeYetkili">🛡️ Yetkili Girişi (Belediye &amp; Karayolları)</button>
+        <p style="font-size:.86rem;">Hesabın yok mu? <button class="link" type="button" data-ac="sekmeKayit">Kayıt Ol</button></p>
       </div>
 
-      <div class="giris-govde">
+      <div class="giris-govde gizli">
         <div id="girisFormAlani">
+          <button id="karsilamaGeri" class="geri" type="button" aria-label="Geri">←</button>
           <div class="sekmeler">
             <button id="sekmeGiris" class="aktif" type="button">Giriş Yap</button>
             <button id="sekmeKayit" type="button">Kayıt Ol</button>
             <button id="sekmeYetkili" type="button">Yetkili</button>
           </div>
+
+          <div class="giris-baslik"><h2 id="gBaslik">Tekrar Hoş Geldiniz!</h2><p id="gAlt">Giriş yapın ve yol kusurlarını bildirmeye başlayın.</p></div>
 
           <div id="adWrap" class="gizli">
             <label class="alan-etiket" for="gAd">Ad Soyad</label>
@@ -631,11 +715,19 @@
           <button id="yenileBtn" class="yenile-btn" type="button">🔄 Yenile</button>
         </div>
 
+        <h2 style="margin:.2rem 0 .4rem;">Topluluk</h2>
+        <div class="sekmeler akis-sekme">
+          <button type="button" class="aktif" data-sira="yeni">Tümü</button>
+          <button type="button" data-sira="cok">Popüler</button>
+          <button type="button" data-sira="cozulen">Çözülenler</button>
+        </div>
+
         <div class="filtre-panel">
           <input id="araKutu" type="search" placeholder="🔍 Mahalle, sokak veya açıklama ara...">
           <div class="filtre-iki">
             <select id="sirala">
               <option value="yeni">🕒 En Yeniler</option>
+              <option value="cozulen">✅ Çözülenler</option>
               <option value="acik">⏳ Sadece Açıklar</option>
               <option value="cok">🔥 En Desteklenen</option>
               <option value="benim">👤 Bildirimlerim</option>
@@ -645,8 +737,8 @@
               <option value="Asfalt">🕳️ Asfalt çukuru</option>
               <option value="tabela">🛑 Hasarlı tabela</option>
               <option value="Aydınlatma">💡 Aydınlatma</option>
-              <option value="Su">🌊 Su / Rögar</option>
-              <option value="Kaldırım">🚧 Yol engeli</option>
+              <option value="rögar">🌊 Su / Rögar</option>
+              <option value="engel">🚧 Yol engeli</option>
             </select>
           </div>
         </div>
@@ -661,13 +753,25 @@
           <span style="color:#eab308;">● İnceleniyor</span>
           <span style="color:#22c55e;">● Çözüldü</span>
         </div>
+        <div class="alt-sayfa">
+          <h3>Yolda kusur mu gördün?</h3>
+          <button id="hizliBildirBtn" class="btn" type="button">＋ Kusur Bildir</button>
+          <div class="cipler">
+            <button type="button" data-tur="Asfalt">Çukur</button>
+            <button type="button" data-tur="tabela">Levha / İşaret</button>
+            <button type="button" data-tur="Aydınlatma">Aydınlatma</button>
+            <button type="button" data-tur="rögar">Rögar</button>
+            <button type="button" data-tur="engel">Yol Engeli</button>
+          </div>
+          <button id="yakinBtn" class="yakin" type="button"><span>⚠️ Açık Kusurlar (<span id="acikSayi">0</span>)</span><span>›</span></button>
+        </div>
       </div>
 
       <div id="gorBildir" class="kutu bildir-kart gizli">
         <div class="bildir-ust">
           <div class="bildir-ust-ikon">➕</div>
           <div>
-            <h3>Yeni Yol Kusuru Bildir</h3>
+            <h3>Kusur Bildir</h3>
             <p>Konum ve fotoğraf ekleyerek ekiplerin hızlı ulaşmasını sağla.</p>
           </div>
         </div>
@@ -678,10 +782,10 @@
 
           <label class="alan-etiket">Ne Gördün?</label>
           <div class="secim-grid" id="turGrid">
-            <button type="button" class="secim-btn aktif" data-val="🕳️ Asfalt çukuru">🕳️ Asfalt Çukuru</button>
-            <button type="button" class="secim-btn" data-val="🛑 Hasarlı tabela / bariyer">🛑 Hasarlı Tabela</button>
-            <button type="button" class="secim-btn" data-val="💡 Aydınlatma arızası">💡 Aydınlatma</button>
-            <button type="button" class="secim-btn" data-val="🌊 Su birikintisi / rögar">🌊 Su / Rögar</button>
+            <button type="button" class="secim-btn aktif" data-val="🕳️ Asfalt çukuru"><i>🕳️</i>Asfalt Çukuru</button>
+            <button type="button" class="secim-btn" data-val="🛑 Hasarlı tabela / bariyer"><i>🛑</i>Hasarlı Tabela</button>
+            <button type="button" class="secim-btn" data-val="💡 Aydınlatma arızası"><i>💡</i>Aydınlatma</button>
+            <button type="button" class="secim-btn" data-val="🌊 Su birikintisi / rögar"><i>🌊</i>Su / Rögar</button>
             <button type="button" class="secim-btn tam" data-val="🚧 Kaldırım / yol engeli">🚧 Kaldırım / Yol Engeli</button>
           </div>
 
@@ -770,7 +874,7 @@
             </div>
           </div>
 
-          <button id="bGonder" class="btn" type="button" style="padding:0.82rem 1rem;font-size:0.95rem;border-radius:14px;">🚀 Bildirimi Paylaş</button>
+          <button id="bGonder" class="btn" type="button" style="padding:0.82rem 1rem;font-size:0.95rem;border-radius:14px;">Bildirimi Gönder</button>
         </div>
       </div>
 
@@ -788,6 +892,9 @@
           <div class="ayar-stat"><b id="statAcik" style="color:#d97706;">0</b><span>Bekleyen</span></div>
           <div class="ayar-stat"><b id="statCozulen" style="color:#16a34a;">0</b><span>Çözülen</span></div>
         </div>
+
+        <h4 style="margin:.4rem 0 .5rem;">Bildirimlerin Durumu</h4>
+        <div id="durumListe"></div>
 
         <div class="ayar-satir">
           <div class="ayar-satir-bilgi">
@@ -835,11 +942,11 @@
   </main>
 
   <nav id="altNav" class="alt-nav gizli">
-    <button id="navAkis" class="aktif" type="button">📋 Akış</button>
-    <button id="navHarita" type="button">🗺️ Harita</button>
-    <button id="navBildir" type="button">➕ Bildir</button>
-    <button id="navBildirimler" type="button">🔔<span id="notifRozet" class="bildirim-rozet gizli">0</span></button>
-    <button id="navAyar" type="button">⚙️</button>
+    <button id="navHarita" type="button" class="aktif"><i>🗺️</i>Harita</button>
+    <button id="navAkis" type="button"><i>👥</i>Topluluk</button>
+    <button id="navBildir" type="button"><i>➕</i>Bildir</button>
+    <button id="navBildirimler" type="button"><i>🔔</i><span>Duyurular<span id="notifRozet" class="bildirim-rozet gizli">0</span></span></button>
+    <button id="navAyar" type="button"><i>👤</i>Profil</button>
     <button id="navCikis" type="button">🚪</button>
   </nav>
 
@@ -1267,8 +1374,24 @@
     }
 
     function ayarGuncelle() {
-      const toplam = kayitlar.length;
-      const cozulen = kayitlar.filter(k => k.bitti || k.durum === 'Çözüldü').length;
+      const benimkiler = kayitlar.filter(k => yetkili || (kullanici?.id && k.kullanici === kullanici.id));
+      const toplam = benimkiler.length;
+      const dl = $('durumListe');
+      if (dl) {
+        dl.innerHTML = '';
+        if (!toplam) dl.append(el('small', 'Henüz bildirimin yok.'));
+        [...benimkiler].sort((a, b) => b.z - a.z).slice(0, 3).forEach(k => {
+          const [yuzde, renk, yazi] = (k.bitti || k.durum === 'Çözüldü') ? [100, '#22c55e', 'Çözüldü']
+            : k.durum === 'İnceleniyor' ? [65, '#ff6a00', 'İnceleniyor'] : [30, '#94a3b8', 'Bekliyor'];
+          const kart = el('div'); kart.className = 'durum-kart';
+          const cubuk = el('div'); cubuk.className = 'cubuk';
+          const dolu = el('span'); dolu.style.width = yuzde + '%'; dolu.style.background = renk;
+          cubuk.append(dolu);
+          kart.append(el('b', k.tur), el('small', [yazi, k.yer].filter(Boolean).join(' · ')), cubuk);
+          dl.append(kart);
+        });
+      }
+      const cozulen = benimkiler.filter(k => k.bitti || k.durum === 'Çözüldü').length;
       const acik = toplam - cozulen;
       if ($('statToplam')) $('statToplam').textContent = toplam;
       if ($('statAcik')) $('statAcik').textContent = acik;
@@ -1430,6 +1553,9 @@
         setDurum('bagli', 'Supabase bağlı');
         ciz();
         notifRozetGuncelle();
+        ayarGuncelle();
+        if ($('acikSayi')) $('acikSayi').textContent = kayitlar.filter(k => !k.bitti && k.durum !== 'Çözüldü').length;
+        if (!$('gorHarita')?.classList.contains('gizli')) haritaCiz();
       } catch (err) {
         setDurum('hata', 'Supabase bağlı değil');
         toast('⚠️ Bağlantı kurulamadı');
@@ -1443,6 +1569,7 @@
 
       let liste = [...kayitlar];
       if (s === 'acik') liste = liste.filter(k => !k.bitti && k.durum !== 'Çözüldü');
+      if (s === 'cozulen') liste = liste.filter(k => k.bitti || k.durum === 'Çözüldü');
       if (s === 'benim') liste = liste.filter(k => kullanici?.id && k.kullanici === kullanici.id);
       if (kat !== 'tumu') liste = liste.filter(k => (k.tur || '').toLowerCase().includes(kat.toLowerCase()));
       if (ara) {
@@ -1650,7 +1777,7 @@
       if ($('ayarAd')) $('ayarAd').textContent = `${ad} · ${yetkili ? '🛡️ Yetkili' : '👤 Üye'}`;
       if ($('profilBilgi')) $('profilBilgi').textContent = `${telGoster ? telGoster + ' · ' : ''}${user.email}`;
       ayarGuncelle();
-      gorunumAc('gorAkis');
+      gorunumAc('gorHarita');
       yukle();
     }
 
@@ -1979,6 +2106,31 @@
       gorunumAc('gorAkis');
       yukle();
     });
+
+    // Yeni tasarım: ekran geçişleri
+    const govde = document.querySelector('.giris-govde');
+    const girisEkrani = acik => { $('karsilama').classList.toggle('gizli', acik); govde.classList.toggle('gizli', !acik); };
+    const basliklar = {
+      sekmeGiris: ['Tekrar Hoş Geldiniz!', 'Giriş yapın ve yol kusurlarını bildirmeye başlayın.'],
+      sekmeKayit: ['Hesap Oluştur', 'Topluluğa katılın, güvenli yollara katkıda bulunun.'],
+      sekmeYetkili: ['Belediye & Karayolları Girişi', 'Bu panel yalnızca yetkili personel içindir.']
+    };
+    Object.entries(basliklar).forEach(([id, [baslik, alt]]) => $(id).addEventListener('click', () => {
+      $('gBaslik').textContent = baslik; $('gAlt').textContent = alt;
+      govde.classList.toggle('yetkili-modu', id === 'sekmeYetkili');
+    }));
+    document.querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { $(b.dataset.ac).click(); girisEkrani(true); });
+    bind('karsilamaGeri', 'onclick', () => girisEkrani(false));
+
+    bind('hizliBildirBtn', 'onclick', () => gorunumAc('gorBildir'));
+    const akisAc = (sira, tur = 'tumu') => {
+      $('sirala').value = sira; $('kategoriFiltre').value = tur;
+      document.querySelectorAll('.akis-sekme button').forEach(b => b.classList.toggle('aktif', b.dataset.sira === sira));
+      gorunumAc('gorAkis'); ciz();
+    };
+    document.querySelectorAll('.akis-sekme button').forEach(b => b.onclick = () => akisAc(b.dataset.sira, $('kategoriFiltre').value));
+    document.querySelectorAll('.cipler button').forEach(b => b.onclick = () => akisAc('yeni', b.dataset.tur));
+    bind('yakinBtn', 'onclick', () => akisAc('acik'));
 
     captchaUret();
 
